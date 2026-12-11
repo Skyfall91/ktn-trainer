@@ -86,7 +86,7 @@ export const defaults: AppConfig = {
     { label: 'QR-Code', href: '#/teilen' },
     { label: 'Quellcode (MIT)', href: 'https://github.com/Skyfall91/ktn-trainer' },
   ],
-  license: 'Software: MIT · Inhalte nur zum eigenen Lernen',
+  license: 'Software: MIT',
   repo: 'Skyfall91/ktn-trainer',
   branch: 'main',
   analyticsUrl: '',

@@ -3,7 +3,7 @@
   "id": "o03-1pqle2w",
   "chapter": "03",
   "topicId": "03-subnetze",
-  "question": "Warum hat dein Rechner mehrere IP-Adressen und was bedeuten sie?",
+  "question": "An einem einzigen Gerät findest du viele IP-Adressen. Woher kommen sie und wofür ist jede da?",
   "answer": "Je Schnittstelle eigene Adressen: Loopback (127.0.0.1, ::1), LAN/WLAN (private IPv4), IPv6 Link-Local (fe80::) und globale/ULA-Adressen."
  },
  {
@@ -24,7 +24,7 @@
   "id": "o04-1h14p19",
   "chapter": "04",
   "topicId": "04-arp",
-  "question": "Erkläre das Zusammenspiel von MAC- und IP-Adresse: Warum reicht eine nicht?",
+  "question": "Wozu braucht ein Netz Hardwareadressen und IP-Adressen nebeneinander? Zeige es am Weg eines Pakets.",
   "answer": "MAC gilt nur im lokalen Netz (Schicht 2) und wechselt je Teilstrecke. IP (Schicht 3) bleibt Ende-zu-Ende und ermöglicht Routing."
  },
  {
@@ -109,7 +109,7 @@
   "chapter": "06",
   "topicId": "06-tcp",
   "question": "Erkläre den Three-Way-Handshake mit den Flags.",
-  "answer": "SYN (seq=x), SYN+ACK (seq=y, ack=x+1), ACK (ack=y+1). Beide Seiten stimmen Startnummern ab. FIN gehört zum Abbau, nicht zum Aufbau."
+  "answer": "Zuerst SYN mit eigener Startnummer x, dann antwortet die Gegenseite mit SYN und ACK (eigene Nummer y, Quittung x+1), zuletzt folgt ein ACK mit y+1. So kennen beide die Startnummern. FIN wird erst beim Abbau genutzt."
  },
  {
   "id": "o04-1wu20xc",
@@ -165,7 +165,7 @@
   "chapter": "03",
   "topicId": "03-header",
   "question": "Nenne Definition, Aufgabe und Einheit der TTL.",
-  "answer": "Feld im IP-Header, begrenzt die Lebensdauer in Hops; jeder Router zieht 1 ab, bei 0 verwerfen + ICMP Time Exceeded. Verhindert endlose Schleifen."
+  "answer": "Die TTL steht im IP-Header und zählt in Hops. Router verringern sie jeweils um eins; erreicht sie null, wird verworfen und per ICMP Time Exceeded gemeldet. So kreist kein Paket ewig."
  },
  {
   "id": "o02-1o44ix9",

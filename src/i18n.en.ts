@@ -208,6 +208,6 @@ export const en: Record<string, string> = {
   'ping, traceroute, nslookup, dig und Wireshark-Filter zum Nachschlagen.': 'ping, traceroute, nslookup, dig and Wireshark filters for reference.',
   'Netze, Subnetze, Protokolle und Befehle gezielt für Prüfung und Praktikumsabnahme üben': 'Practise networks, subnets, protocols and commands for the exam and lab sign-off',
   'Die Module folgen den Vorlesungskapiteln. Keine Anmeldung im Trainer, kein Tracking.': 'The modules follow the lecture chapters. No login, no tracking.',
-  'Software: MIT · Inhalte nur zum eigenen Lernen': 'Software: MIT · Content for personal study only',
+  'Software: MIT': 'Software: MIT',
   'Quellcode-Basis: db-trainer (MIT)': 'Based on db-trainer (MIT)',
 };

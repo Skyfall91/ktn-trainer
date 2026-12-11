@@ -721,7 +721,7 @@
   "topicId": "03-header",
   "question": "Was passiert mit der TTL?",
   "options": [
-   "Jeder Router verringert sie um 1; bei 0 wird das Paket verworfen und der Absender per ICMP informiert",
+   "Router zählen sie je Hop um eins herunter; bei null verwerfen sie das Paket und melden das per ICMP",
    "Sie wird vom Empfänger erhöht",
    "Sie zählt Sekunden bis zum Verfall",
    "Sie wird nur vom Switch verringert"
@@ -2268,7 +2268,7 @@
   "id": "11-z85dh5",
   "chapter": "11",
   "topicId": "11-befehle",
-  "question": "Was ist der Unterschied zwischen ping -R und traceroute?",
+  "question": "Worin unterscheiden sich Record Route (ping -R) und traceroute?",
   "options": [
    "ping -R sammelt Adressen in der IP-Option (max. 9); traceroute arbeitet mit steigender TTL",
    "ping -R nutzt DNS, traceroute ARP",
