@@ -210,4 +210,5 @@ export const en: Record<string, string> = {
   'Die Module folgen den Vorlesungskapiteln. Keine Anmeldung im Trainer, kein Tracking.': 'The modules follow the lecture chapters. No login, no tracking.',
   'Software: MIT': 'Software: MIT',
   'Quellcode-Basis: db-trainer (MIT)': 'Based on db-trainer (MIT)',
+  'Nach oben': 'Back to top',
 };
