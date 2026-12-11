@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest';
+import { buildExam, buildPool, gradeItem, type Answer, type ExamItem } from '../exam/exam';
+import { calcKinds, calcTasks, fieldRight, shortIpv6, VARIANTS } from './calc';
+import { FULL_EXAM_CHAPTERS, mcQuestions } from './mcQuestions';
+import { openQuestions } from './open';
+import { topicById, topics } from './topics';
+
+const rightAnswer = (i: ExamItem): Answer =>
+  i.kind === 'mc' ? i.q.correct : i.kind === 'tf' ? { tf: i.q.options.map((_, k) => i.q.correct.includes(k)) } : { fields: i.task.fields.map((f) => f.answer) };
+
+describe('Inhalte', () => {
+  it('Fragen sind eindeutig und vollständig', () => {
+    expect(new Set(mcQuestions.map((q) => q.id)).size).toBe(mcQuestions.length);
+    for (const q of mcQuestions) {
+      expect(q.options.length).toBeGreaterThan(q.correct.length);
+      expect(new Set(q.options).size).toBe(q.options.length);
+      expect(topicById(q.topicId)?.chapter).toBe(q.chapter);
+    }
+    for (const q of openQuestions) expect(topicById(q.topicId)?.chapter).toBe(q.chapter);
+    for (const t of topics) expect(mcQuestions.some((q) => q.topicId === t.id)).toBe(true);
+  });
+
+  it('Rechenaufgaben haben richtige Lösungen und wechselnde Zahlen', () => {
+    for (const t of calcTasks) for (const f of t.fields) expect(fieldRight(f, f.answer), t.id).toBe(true);
+    for (const t of calcTasks) for (const f of t.fields) if (f.options) expect(f.options).toContain(f.answer);
+    for (const k of calcKinds) expect(new Set(calcTasks.filter((t) => t.kind === k.id).map((t) => JSON.stringify([t.text, t.code]))).size, k.id).toBeGreaterThan(VARIANTS / 2);
+  });
+
+  it('kürzt IPv6 und prüft Eingaben tolerant', () => {
+    expect(shortIpv6('2001:0db8:0000:0000:0000:0000:0000:0001')).toBe('2001:db8::1');
+    expect(shortIpv6('2001:0db8:0000:0001:0000:0000:0000:0001')).toBe('2001:db8:0:1::1');
+    expect(fieldRight({ label: '', answer: '2,5' }, ' 2.5 ms')).toBe(true);
+    expect(fieldRight({ label: '', answer: '10.0.0.0' }, '10.0.0.1')).toBe(false);
+  });
+});
+
+describe('Prüfung', () => {
+  const online = { format: 'online' as const, chapters: FULL_EXAM_CHAPTERS, minutes: 45 };
+
+  it('Online-Test hat 41 Aufgaben ohne Doppelte und ist reproduzierbar', () => {
+    for (let seed = 1; seed <= 50; seed++) {
+      const items = buildExam({ ...online, seed });
+      expect(items).toHaveLength(41);
+      expect(new Set(items.map((i) => (i.kind === 'calc' ? i.id : i.q.id))).size).toBe(41);
+      expect(buildExam({ ...online, seed }).map((i) => i.id)).toEqual(items.map((i) => i.id));
+    }
+  });
+
+  it('Probeklausur enthält nur gewählte Kapitel', () => {
+    const items = buildExam({ chapters: ['03', '04'], minutes: 60, seed: 3 });
+    expect(items.length).toBeGreaterThan(10);
+    expect(items.every((i) => i.chapter === '03' || i.chapter === '04')).toBe(true);
+  });
+
+  it('volle Punkte für richtige, keine für leere Antworten', () => {
+    for (const i of buildPool()) {
+      expect(gradeItem(i, rightAnswer(i)).points, i.id).toBe(i.points);
+      expect(gradeItem(i, undefined).points, i.id).toBe(0);
+    }
+  });
+});

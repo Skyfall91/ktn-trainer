@@ -1,0 +1,3177 @@
+[
+ {
+  "id": "01-bbogkv",
+  "chapter": "01",
+  "topicId": "01-uebertragung",
+  "question": "Welche Phasen hat eine verbindungsorientierte Datenübertragung?",
+  "options": [
+   "Adressierung, Routing, Zustellung",
+   "Verbindungsaufbau, Nutzdatenübertragung, Verbindungsabbau",
+   "Nur die Nutzdatenübertragung",
+   "Anfrage, Antwort"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Verbindungslos gibt es nur die Nutzdatenübertragung."
+ },
+ {
+  "id": "01-g6d97j",
+  "chapter": "01",
+  "topicId": "01-uebertragung",
+  "question": "Welche Beispiele sind verbindungslos?",
+  "options": [
+   "Telefonat",
+   "Brief",
+   "SSH-Sitzung",
+   "SMS",
+   "Türklingel"
+  ],
+  "correct": [
+   1,
+   3,
+   4
+  ],
+  "multi": true,
+  "explanation": "Verbindungslos: Man sendet, ohne zu prüfen, ob der Empfänger bereit ist."
+ },
+ {
+  "id": "01-c2kekh",
+  "chapter": "01",
+  "topicId": "01-uebertragung",
+  "question": "Was beschreibt Halbduplex?",
+  "options": [
+   "Ein Sender, viele Empfänger",
+   "Nur eine Richtung, immer",
+   "Beide Richtungen gleichzeitig",
+   "Beide Richtungen, aber nur abwechselnd"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Simplex = eine Richtung, Duplex = gleichzeitig."
+ },
+ {
+  "id": "01-1uk36xc",
+  "chapter": "01",
+  "topicId": "01-uebertragung",
+  "question": "Ein Sender erreicht eine definierte Gruppe, aber nicht alle. Wie heißt das?",
+  "options": [
+   "Unicast",
+   "Broadcast",
+   "Multicast",
+   "Simplex"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Unicast = 1 Empfänger, Broadcast = alle erreichbaren."
+ },
+ {
+  "id": "01-1u2u7x5",
+  "chapter": "01",
+  "topicId": "01-dienste",
+  "question": "Was legt ein Protokoll fest?",
+  "options": [
+   "Wo ein Dienst im Programm aufgerufen wird",
+   "Die Regeln, nach denen Partner kommunizieren",
+   "Welche Leistung angeboten wird",
+   "Die Hardware des Netzadapters"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Protokoll = Regeln, Dienst = was, Schnittstelle = wie man zugreift."
+ },
+ {
+  "id": "01-p2azm3",
+  "chapter": "01",
+  "topicId": "01-dienste",
+  "question": "Was beschreibt ein Dienst?",
+  "options": [
+   "Was angeboten wird (die Leistung)",
+   "Nur die Portnummer",
+   "Welches Kabel benutzt wird",
+   "Welche Regeln einzuhalten sind"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Ein Dienst wird auf Basis eines Protokolls realisiert und über eine Schnittstelle genutzt."
+ },
+ {
+  "id": "01-x44d7q",
+  "chapter": "01",
+  "topicId": "01-dienste",
+  "question": "Welche sind Infrastrukturdienste?",
+  "options": [
+   "Webseite im Browser öffnen",
+   "Online-Spiel",
+   "DNS",
+   "NTP",
+   "DHCP"
+  ],
+  "correct": [
+   2,
+   3,
+   4
+  ],
+  "multi": true,
+  "explanation": "Infrastrukturdienste laufen automatisch im Hintergrund."
+ },
+ {
+  "id": "01-catlkt",
+  "chapter": "01",
+  "topicId": "01-dienste",
+  "question": "Was bedeutet „best effort“?",
+  "options": [
+   "Fehlerfreie Zustellung",
+   "Garantierte maximale Verzögerung",
+   "Garantierte Reihenfolge",
+   "Bestmögliche Übertragung ohne Garantien"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Typische Dienstklasse im Internet."
+ },
+ {
+  "id": "01-1yc7zi6",
+  "chapter": "01",
+  "topicId": "01-uebertragung",
+  "question": "In welchen Dokumenten stehen Internet-Standards?",
+  "options": [
+   "ITU-Verträge",
+   "IEEE-802-Gesetzen",
+   "DIN-Normblätter",
+   "RFC (Request for Comments)"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Erarbeitet von der IETF, veröffentlicht vom RFC-Editor."
+ },
+ {
+  "id": "01-143sul5",
+  "chapter": "01",
+  "topicId": "01-dienste",
+  "question": "Wer erarbeitet die RFCs?",
+  "options": [
+   "IETF",
+   "DIN",
+   "ISO",
+   "ICANN"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "ICANN verwaltet DNS, IP-Adressen und Protokollnummern."
+ },
+ {
+  "id": "01-rq3dxa",
+  "chapter": "01",
+  "topicId": "01-dienste",
+  "question": "Welche Aufgaben koordiniert die ICANN (inkl. IANA)?",
+  "options": [
+   "Web-Standards wie HTML",
+   "IP-Adressen und Protokollnummern",
+   "DNS und Top-Level-Domains",
+   "WLAN-Standards 802.11"
+  ],
+  "correct": [
+   1,
+   2
+  ],
+  "multi": true,
+  "explanation": "802.11 kommt von der IEEE, HTML vom W3C."
+ },
+ {
+  "id": "02-4j947m",
+  "chapter": "02",
+  "topicId": "02-schichten",
+  "question": "Wie viele Schichten hat das OSI-Referenzmodell?",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Das TCP/IP-Modell hat 4 Ebenen."
+ },
+ {
+  "id": "02-1jd47qb",
+  "chapter": "02",
+  "topicId": "02-schichten",
+  "question": "Welche Reihenfolge der OSI-Schichten 1 bis 4 stimmt?",
+  "options": [
+   "Transport, Vermittlung, Sicherung, Bitübertragung",
+   "Bitübertragung, Sicherung, Vermittlung, Transport",
+   "Bitübertragung, Vermittlung, Sicherung, Transport",
+   "Sicherung, Bitübertragung, Transport, Vermittlung"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Darüber: Sitzung (5), Darstellung (6), Anwendung (7)."
+ },
+ {
+  "id": "02-14eznx9",
+  "chapter": "02",
+  "topicId": "02-schichten",
+  "question": "Welche OSI-Schichten fasst die TCP/IP-Anwendungsebene zusammen?",
+  "options": [
+   "Sitzung, Darstellung, Anwendung (5–7)",
+   "Transport und Anwendung",
+   "Vermittlung bis Anwendung",
+   "Nur Anwendung"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "TCP/IP: Netzschnittstelle, Internet, Transport, Anwendung."
+ },
+ {
+  "id": "02-6kcuyh",
+  "chapter": "02",
+  "topicId": "02-schichten",
+  "question": "Wie heißt die Dateneinheit auf der Internetebene?",
+  "options": [
+   "Frame",
+   "Datagramm",
+   "Segment",
+   "Stream"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Stream (Anwendung) → Segment (Transport) → Datagramm (Internet) → Frame (Netzschnittstelle)."
+ },
+ {
+  "id": "02-mj6u5c",
+  "chapter": "02",
+  "topicId": "02-schichten",
+  "question": "Wie heißt die Dateneinheit auf der Netzschnittstelle?",
+  "options": [
+   "Stream",
+   "Segment",
+   "Frame",
+   "Datagramm"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Frames gelten zwischen Knoten, Datagramme zwischen Hosts, Segmente zwischen Anwendungen."
+ },
+ {
+  "id": "02-28oun8",
+  "chapter": "02",
+  "topicId": "02-schichten",
+  "question": "Was passiert beim Kapseln (Encapsulation) auf der Senderseite?",
+  "options": [
+   "Jede Schicht fügt ihre Kontrollinformation (Header) hinzu",
+   "Jede Schicht entfernt einen Header",
+   "Die Daten werden immer verschlüsselt",
+   "Nur die unterste Schicht fügt einen Header an"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "PDU = PCI (Header) + SDU (Nutzdaten)."
+ },
+ {
+  "id": "02-1m5vwpa",
+  "chapter": "02",
+  "topicId": "02-schichten",
+  "question": "Wofür steht SDU?",
+  "options": [
+   "Segment Delivery Unit",
+   "System Data Update",
+   "Source Data Unit",
+   "Service Data Unit (Nutzdaten)"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "PCI = Kontrollinformation, PDU = ganzes Paket."
+ },
+ {
+  "id": "02-1h55efe",
+  "chapter": "02",
+  "topicId": "02-schichten",
+  "question": "Welche sind die vier Dienstprimitive?",
+  "options": [
+   "Request, Indication, Response, Confirmation",
+   "SYN, ACK, FIN, RST",
+   "Offer, Request, ACK, Discover",
+   "Connect, Data, Disconnect, Abort"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "CONNECT, DATA, DISCONNECT, ABORT sind Beispiele für Dienste."
+ },
+ {
+  "id": "02-1hxv88s",
+  "chapter": "02",
+  "topicId": "02-schichten",
+  "question": "Welche Designprinzipien hat das Internet?",
+  "options": [
+   "Garantierte Dienstgüte",
+   "Dezentrale Kontrolle",
+   "Minimalismus und Autonomie der Netze",
+   "Best-Effort-Dienste",
+   "Zentrale Administration aller Teilnetze",
+   "Zustandslose Router"
+  ],
+  "correct": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "multi": true,
+  "explanation": "Nach Cerf und Kahn, 1973."
+ },
+ {
+  "id": "02-8swy36",
+  "chapter": "02",
+  "topicId": "02-messen",
+  "question": "Ein Paket mit 1500 Byte braucht 10 ms. Wie hoch ist die Übertragungsrate?",
+  "options": [
+   "150 kbit/s",
+   "1,2 Mbit/s",
+   "12 Mbit/s",
+   "1,5 Mbit/s"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "1500·8 bit / 0,01 s = 1 200 000 bit/s."
+ },
+ {
+  "id": "02-579tv7",
+  "chapter": "02",
+  "topicId": "02-messen",
+  "question": "Was misst die RTT?",
+  "options": [
+   "Zeit vom Absenden der Anfrage bis zum Empfang der Antwort",
+   "Maximale Paketgröße",
+   "Reine Übertragungszeit in eine Richtung",
+   "Anzahl der Router"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Grob gilt: Übertragungszeit ≈ RTT/2."
+ },
+ {
+  "id": "02-1t5pnom",
+  "chapter": "02",
+  "topicId": "02-messen",
+  "question": "Müssen Hin- und Rückweg im Internet gleich sein?",
+  "options": [
+   "Nein, Pakete können verschiedene Routen nehmen",
+   "Nur bei IPv6 nicht",
+   "Ja, immer",
+   "Ja, bei TCP immer"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Router entscheiden pro Paket."
+ },
+ {
+  "id": "03-b46h5z",
+  "chapter": "03",
+  "topicId": "03-header",
+  "question": "Wie lang ist eine IPv4-Adresse?",
+  "options": [
+   "32 Bit",
+   "48 Bit",
+   "64 Bit",
+   "128 Bit"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "MAC = 48 Bit, IPv6 = 128 Bit."
+ },
+ {
+  "id": "03-1nw4zp0",
+  "chapter": "03",
+  "topicId": "03-header",
+  "question": "Worauf bezieht sich eine IP-Adresse?",
+  "options": [
+   "Auf ein Programm",
+   "Auf eine Netzwerkschnittstelle",
+   "Auf den ganzen Computer",
+   "Auf einen Benutzer"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Deshalb hat ein Rechner mit mehreren Adaptern mehrere Adressen."
+ },
+ {
+  "id": "03-2zvpi0",
+  "chapter": "03",
+  "topicId": "03-dhcp",
+  "question": "Welche Bereiche sind privat (RFC 1918)?",
+  "options": [
+   "224.0.0.0/4",
+   "127.0.0.0/8",
+   "172.16.0.0/12",
+   "10.0.0.0/8",
+   "192.168.0.0/16",
+   "169.254.0.0/16"
+  ],
+  "correct": [
+   2,
+   3,
+   4
+  ],
+  "multi": true,
+  "explanation": "169.254/16 ist link-local, 127/8 Loopback, 224/4 Multicast."
+ },
+ {
+  "id": "03-17iaz55",
+  "chapter": "03",
+  "topicId": "03-dhcp",
+  "question": "Dein Rechner hat plötzlich 169.254.x.x. Was heißt das?",
+  "options": [
+   "Er ist der Router",
+   "Er nutzt Loopback",
+   "Er hat sich selbst eine Link-Local-Adresse gegeben, weil kein DHCP-Server geantwortet hat",
+   "Er hat eine öffentliche Adresse"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "APIPA / Link-Local."
+ },
+ {
+  "id": "03-s4qt4r",
+  "chapter": "03",
+  "topicId": "03-dhcp",
+  "question": "Wofür ist 127.0.0.1?",
+  "options": [
+   "Loopback: der Rechner spricht mit sich selbst",
+   "DNS-Server im Internet",
+   "Default-Gateway",
+   "Broadcast im LAN"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Funktioniert auch ohne Netzadapter."
+ },
+ {
+  "id": "03-fs72m3",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Was ist die Broadcast-Adresse eines Netzes?",
+  "options": [
+   "Immer 255.0.0.0",
+   "Alle Host-Bits sind 0",
+   "Alle Host-Bits sind 1",
+   "Alle Netz-Bits sind 1"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Alle Host-Bits 0 = Netzadresse."
+ },
+ {
+  "id": "03-ptl831",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Netz 192.168.178.0/24: Wie viele Hosts sind adressierbar?",
+  "options": [
+   "126",
+   "254",
+   "255",
+   "256"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "2^8 minus Netz- und Broadcast-Adresse."
+ },
+ {
+  "id": "03-13doa8t",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Netz /26: Wie viele nutzbare Host-Adressen?",
+  "options": [
+   "126",
+   "26",
+   "62",
+   "64"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "32−26 = 6 Host-Bits, 2^6−2."
+ },
+ {
+  "id": "03-1ct4voe",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Welche Netzadresse hat 139.6.65.190/26?",
+  "options": [
+   "139.6.65.0",
+   "139.6.65.128",
+   "139.6.65.192",
+   "139.6.65.64"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Blockgröße 64: 128–191."
+ },
+ {
+  "id": "03-shckfs",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Liegen 192.168.1.100 und 192.168.1.200 bei /25 im selben Subnetz?",
+  "options": [
+   "Nein",
+   "Nur mit gleichem Gateway ja",
+   "Ja, weil die ersten 24 Bit gleich sind",
+   "Ja, immer"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "/25 teilt bei .128."
+ },
+ {
+  "id": "03-khnpjw",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Welche Maske entspricht /17?",
+  "options": [
+   "255.255.128.0",
+   "255.255.192.0",
+   "255.255.0.0",
+   "255.255.255.128"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "16 + 1 Bit."
+ },
+ {
+  "id": "03-1c8by79",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Was bewirkt es, den Netzanteil zu vergrößern?",
+  "options": [
+   "Mehr Netze mit jeweils weniger Hosts",
+   "Nichts an der Aufteilung",
+   "Weniger Netze mit mehr Hosts",
+   "Mehr Hosts pro Netz"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Netz- und Host-Bits teilen sich 32 Bit."
+ },
+ {
+  "id": "03-h1itn0",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Wozu dient Supernetting/CIDR?",
+  "options": [
+   "MAC-Adressen auflösen",
+   "Namen auflösen",
+   "Pakete verschlüsseln",
+   "Netze zusammenfassen und die starren Adressklassen ablösen"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Entlastet auch die Routingtabellen."
+ },
+ {
+  "id": "03-e38nzg",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Welche Klasse hat 139.6.10.199 (historisch)?",
+  "options": [
+   "Klasse A",
+   "Klasse B",
+   "Klasse C",
+   "Klasse D"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Erstes Byte 128–191. Klassen sind veraltet."
+ },
+ {
+  "id": "03-1hicjwf",
+  "chapter": "03",
+  "topicId": "03-dhcp",
+  "question": "Was liefert DHCP typischerweise?",
+  "options": [
+   "Netzmaske",
+   "DNS-Server",
+   "Default-Gateway",
+   "MAC-Adresse",
+   "IP-Adresse"
+  ],
+  "correct": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "multi": true,
+  "explanation": "Die MAC-Adresse kommt vom Hersteller bzw. Betriebssystem."
+ },
+ {
+  "id": "03-1cjpiki",
+  "chapter": "03",
+  "topicId": "03-dhcp",
+  "question": "Reihenfolge der DHCP-Nachrichten?",
+  "options": [
+   "Request, Offer, Discover, ACK",
+   "Offer, Discover, ACK, Request",
+   "Discover, Offer, Request, ACK",
+   "SYN, SYN-ACK, ACK"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Merke: DORA."
+ },
+ {
+  "id": "03-i4csy0",
+  "chapter": "03",
+  "topicId": "03-dhcp",
+  "question": "Welches Protokoll und welche Ports nutzt DHCP?",
+  "options": [
+   "UDP, Server 53, Client 53",
+   "UDP, Server 67, Client 68",
+   "TCP 80",
+   "TCP, Server 67, Client 68"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Der Client hat noch keine Adresse und nutzt Broadcast."
+ },
+ {
+  "id": "03-8fd0ga",
+  "chapter": "03",
+  "topicId": "03-dhcp",
+  "question": "Quell- und Zieladresse beim DHCP-Discover?",
+  "options": [
+   "255.255.255.255 → 0.0.0.0",
+   "127.0.0.1 → Router",
+   "0.0.0.0 → 255.255.255.255",
+   "eigene IP → Server-IP"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Der Client kennt weder sich noch den Server."
+ },
+ {
+  "id": "03-zrdhco",
+  "chapter": "03",
+  "topicId": "03-header",
+  "question": "Welche Aussagen zu IP (IPv4) stimmen?",
+  "options": [
+   "Stellt die Reihenfolge sicher",
+   "Verbindungslos",
+   "Wiederholt verlorene Pakete selbst",
+   "Best Effort, keine Zustellgarantie"
+  ],
+  "correct": [
+   1,
+   3
+  ],
+  "multi": true,
+  "explanation": "Zuverlässigkeit macht TCP."
+ },
+ {
+  "id": "03-1ix9sjr",
+  "chapter": "03",
+  "topicId": "03-header",
+  "question": "Was ist die Mindestlänge des IPv4-Headers?",
+  "options": [
+   "40 Byte",
+   "8 Byte",
+   "64 Byte",
+   "20 Byte"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "IHL = 5 (·4 Byte); maximal 60 Byte."
+ },
+ {
+  "id": "03-17pzjr1",
+  "chapter": "03",
+  "topicId": "03-header",
+  "question": "Was passiert mit der TTL?",
+  "options": [
+   "Jeder Router verringert sie um 1; bei 0 wird das Paket verworfen und der Absender per ICMP informiert",
+   "Sie wird vom Empfänger erhöht",
+   "Sie zählt Sekunden bis zum Verfall",
+   "Sie wird nur vom Switch verringert"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Einheit: Hops, keine Zeit."
+ },
+ {
+  "id": "03-mvb49p",
+  "chapter": "03",
+  "topicId": "03-header",
+  "question": "Wofür steht Protocol = 6 bzw. 17 im IP-Header?",
+  "options": [
+   "6 = IPv6, 17 = ICMP",
+   "6 = ARP, 17 = DNS",
+   "6 = UDP, 17 = TCP",
+   "6 = TCP, 17 = UDP"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "ICMP = 1."
+ },
+ {
+  "id": "03-1wkif8e",
+  "chapter": "03",
+  "topicId": "03-header",
+  "question": "Warum muss ein Router die Header-Prüfsumme neu berechnen?",
+  "options": [
+   "Muss er nicht",
+   "Weil sich die Ziel-IP ändert",
+   "Weil die Nutzdaten verschlüsselt werden",
+   "Weil sich die TTL ändert"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Die Prüfsumme deckt nur den Header ab."
+ },
+ {
+  "id": "04-1fp7rrg",
+  "chapter": "04",
+  "topicId": "04-frag",
+  "question": "Welche IPv4-Header-Felder dienen der Fragmentierung?",
+  "options": [
+   "Fragment Offset",
+   "Protocol",
+   "Flags",
+   "TOS",
+   "TTL",
+   "Identification"
+  ],
+  "correct": [
+   0,
+   2,
+   5
+  ],
+  "multi": true,
+  "explanation": "Identification bleibt in allen Fragmenten gleich."
+ },
+ {
+  "id": "04-8vl1sj",
+  "chapter": "04",
+  "topicId": "04-frag",
+  "question": "In welcher Einheit wird der Fragment Offset angegeben?",
+  "options": [
+   "8-Byte-Blöcke",
+   "Bit",
+   "32-Bit-Worte",
+   "Byte"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "13 Bit reichen sonst nicht für 65535 Byte."
+ },
+ {
+  "id": "04-gbyzin",
+  "chapter": "04",
+  "topicId": "04-frag",
+  "question": "MTU 1500, 20 Byte Header: Welchen Offset hat das zweite Fragment?",
+  "options": [
+   "185",
+   "187",
+   "1480",
+   "1500"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "1480 Byte Nutzdaten / 8 = 185."
+ },
+ {
+  "id": "04-1xyl2gt",
+  "chapter": "04",
+  "topicId": "04-frag",
+  "question": "2000 Byte Nutzdaten, MTU 768: Wie viele Nutzdaten trägt das erste Fragment?",
+  "options": [
+   "744 Byte",
+   "748 Byte",
+   "764 Byte",
+   "768 Byte"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "748 abgerundet auf ein Vielfaches von 8."
+ },
+ {
+  "id": "04-vcvxaa",
+  "chapter": "04",
+  "topicId": "04-frag",
+  "question": "Woran erkennt man das letzte Fragment?",
+  "options": [
+   "Offset = 0",
+   "Neue Identification",
+   "MF-Flag = 0 und Offset > 0",
+   "DF-Flag = 1"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "MF = more fragments."
+ },
+ {
+  "id": "04-xcavi5",
+  "chapter": "04",
+  "topicId": "04-frag",
+  "question": "Wer setzt die Fragmente wieder zusammen?",
+  "options": [
+   "Jeder Router",
+   "Der Empfänger",
+   "Der Absender",
+   "Der letzte Switch"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Reassemblierung nur am Ziel."
+ },
+ {
+  "id": "04-1wnrmpz",
+  "chapter": "04",
+  "topicId": "04-frag",
+  "question": "Was passiert, wenn ein zu großes Paket das DF-Flag hat?",
+  "options": [
+   "Es wird ohne Meldung über einen anderen Weg gesendet",
+   "Der Router kürzt es",
+   "Es wird verworfen und per ICMP gemeldet",
+   "Es wird trotzdem fragmentiert"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Grundlage der Path-MTU-Ermittlung."
+ },
+ {
+  "id": "04-rpu5zs",
+  "chapter": "04",
+  "topicId": "04-icmp",
+  "question": "Wofür ist ICMP da?",
+  "options": [
+   "Fehlermeldungen und Diagnose auf der Internetebene",
+   "MAC-Auflösung",
+   "Zuverlässige Datenübertragung",
+   "Namensauflösung"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "ICMP wird direkt in IP transportiert."
+ },
+ {
+  "id": "04-ajyobo",
+  "chapter": "04",
+  "topicId": "04-icmp",
+  "question": "Welche ICMP-Nachrichten nutzt ping?",
+  "options": [
+   "Time Exceeded",
+   "Echo Request und Echo Reply",
+   "Source Quench",
+   "Redirect"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Time Exceeded nutzt traceroute."
+ },
+ {
+  "id": "04-1d7tcg7",
+  "chapter": "04",
+  "topicId": "04-icmp",
+  "question": "Wie findet traceroute die Router auf dem Weg?",
+  "options": [
+   "Es erhöht die TTL ab 1 und wertet „Time Exceeded“ aus",
+   "Es fragt den DNS-Server",
+   "Es sendet ARP-Anfragen",
+   "Es lässt jeden Router seine Adresse ins Paket schreiben"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "ping -R nutzt dagegen die IP-Option Record Route."
+ },
+ {
+  "id": "04-1g5gke1",
+  "chapter": "04",
+  "topicId": "04-arp",
+  "question": "Wofür ist ARP?",
+  "options": [
+   "IP-Adressen vergeben",
+   "Zu einer MAC einen Namen finden",
+   "Zu einer IPv4-Adresse im eigenen Netz die MAC-Adresse finden",
+   "Zu einem Namen die IP finden"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Namen → DNS, Vergabe → DHCP."
+ },
+ {
+  "id": "04-107suri",
+  "chapter": "04",
+  "topicId": "04-arp",
+  "question": "Wie werden ARP-Anfrage und -Antwort gesendet?",
+  "options": [
+   "Anfrage als Broadcast, Antwort als Unicast",
+   "Anfrage Unicast, Antwort Broadcast",
+   "Beides als Broadcast",
+   "Beides an den DNS-Server"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Ziel-MAC der Anfrage: ff:ff:ff:ff:ff:ff."
+ },
+ {
+  "id": "04-1hj58dk",
+  "chapter": "04",
+  "topicId": "04-arp",
+  "question": "Ziel liegt im fremden Netz. Wessen MAC steht im Frame?",
+  "options": [
+   "Die Broadcast-MAC",
+   "Die des Zielrechners",
+   "Die des Default-Gateways",
+   "Keine"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Die Ziel-IP bleibt die des Zielrechners."
+ },
+ {
+  "id": "04-ae3f4r",
+  "chapter": "04",
+  "topicId": "04-arp",
+  "question": "Wie ist eine MAC-Adresse aufgebaut?",
+  "options": [
+   "48 Bit: 24 Bit Herstellerkennung (OUI) + 24 Bit Gerätenummer",
+   "128 Bit: Präfix + Interface-ID",
+   "32 Bit: Netz + Host",
+   "16 Bit Port + 32 Bit IP"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Die OUI vergibt die IEEE."
+ },
+ {
+  "id": "04-nqr7c1",
+  "chapter": "04",
+  "topicId": "04-arp",
+  "question": "Warum braucht man MAC- und IP-Adresse?",
+  "options": [
+   "MAC adressiert im lokalen Netz, IP über Netzgrenzen hinweg",
+   "IP ersetzt MAC nur bei WLAN",
+   "Doppelte Sicherheit",
+   "MAC ist für den Rückweg, IP für den Hinweg"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Schicht 2 gegenüber Schicht 3."
+ },
+ {
+  "id": "05-4m6jl1",
+  "chapter": "05",
+  "topicId": "05-adressen",
+  "question": "Wie lang ist eine IPv6-Adresse?",
+  "options": [
+   "128 Bit",
+   "256 Bit",
+   "64 Bit",
+   "96 Bit"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "8 Gruppen zu je 16 Bit in Hex."
+ },
+ {
+  "id": "05-yae4fb",
+  "chapter": "05",
+  "topicId": "05-adressen",
+  "question": "Kurzform von 2001:0db8:0000:0000:0000:0000:0000:0001?",
+  "options": [
+   "21:db8::1",
+   "2001::db8::1",
+   "2001:db8:1",
+   "2001:db8::1"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Führende Nullen weg, :: nur einmal."
+ },
+ {
+  "id": "05-i9wfum",
+  "chapter": "05",
+  "topicId": "05-adressen",
+  "question": "Warum darf :: nur einmal vorkommen?",
+  "options": [
+   "Wegen der Prüfsumme",
+   "Aus historischem Zufall ohne Funktion",
+   "Sonst ist nicht eindeutig, wie viele Nullgruppen wo stehen",
+   "Wegen DNS"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Die Länge jedes :: ergibt sich nur aus dem Rest der Adresse."
+ },
+ {
+  "id": "05-dwyzg9",
+  "chapter": "05",
+  "topicId": "05-adressen",
+  "question": "Woran erkennt man eine Link-Local-Adresse?",
+  "options": [
+   "Präfix fe80::/10",
+   "Präfix fc00::/7",
+   "Präfix 2000::/3",
+   "Präfix ff00::/8"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Wird nicht geroutet."
+ },
+ {
+  "id": "05-gtad6p",
+  "chapter": "05",
+  "topicId": "05-adressen",
+  "question": "Was kennzeichnet das Präfix ff00::/8?",
+  "options": [
+   "Unique-Local",
+   "Multicast",
+   "Loopback",
+   "Link-Local"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "fc00::/7 = Unique-Local, ::1 = Loopback."
+ },
+ {
+  "id": "05-vpv1zd",
+  "chapter": "05",
+  "topicId": "05-adressen",
+  "question": "Gibt es Broadcast in IPv6?",
+  "options": [
+   "Nur mit DHCPv6",
+   "Ja, wie bei IPv4",
+   "Nein, stattdessen Multicast (z. B. ff02::1)",
+   "Ja, ff:ff::1"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "ff02::1 = alle Knoten, ff02::2 = alle Router."
+ },
+ {
+  "id": "05-1q40sxl",
+  "chapter": "05",
+  "topicId": "05-protokolle",
+  "question": "Welche Änderungen hat der IPv6-Header?",
+  "options": [
+   "Router fragmentieren weiterhin",
+   "Optionen als Erweiterungs-Header",
+   "TTL heißt Hop Limit",
+   "Feste Länge von 40 Byte",
+   "Keine Header-Prüfsumme"
+  ],
+  "correct": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "multi": true,
+  "explanation": "„Protocol“ heißt jetzt Next Header."
+ },
+ {
+  "id": "05-1h2zuub",
+  "chapter": "05",
+  "topicId": "05-protokolle",
+  "question": "Wer darf bei IPv6 fragmentieren?",
+  "options": [
+   "Nur der Absender",
+   "Jeder Router",
+   "Niemand, auch nicht der Absender",
+   "Nur Switches"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Router melden „Packet Too Big“ per ICMPv6."
+ },
+ {
+  "id": "05-u07zam",
+  "chapter": "05",
+  "topicId": "05-protokolle",
+  "question": "Was ersetzt ARP bei IPv6?",
+  "options": [
+   "NDP (Neighbor Discovery) über ICMPv6",
+   "IGMP",
+   "DNSv6",
+   "DHCPv6"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Nutzt Multicast statt Broadcast."
+ },
+ {
+  "id": "05-1bseqq6",
+  "chapter": "05",
+  "topicId": "05-protokolle",
+  "question": "Was prüft DAD?",
+  "options": [
+   "Ob der DNS-Server erreichbar ist",
+   "Ob IPsec aktiv ist",
+   "Ob das Paket zu groß ist",
+   "Ob die selbst gewählte Adresse schon benutzt wird"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Duplicate Address Detection."
+ },
+ {
+  "id": "05-11yvgf9",
+  "chapter": "05",
+  "topicId": "05-protokolle",
+  "question": "Was liefert der Router bei der Autokonfiguration (SLAAC)?",
+  "options": [
+   "Die komplette Hostadresse samt MAC",
+   "Einen Portbereich",
+   "Die MAC-Adresse",
+   "Das Netz-Präfix"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Die Interface-ID bildet der Host selbst."
+ },
+ {
+  "id": "05-dzgbd7",
+  "chapter": "05",
+  "topicId": "05-adressen",
+  "question": "Wie arbeitet modifiziertes EUI-64?",
+  "options": [
+   "Interface-ID aus der MAC, ff:fe in der Mitte, 7. Bit invertiert",
+   "MAC wird komplett umgedreht",
+   "IPv4 wird vorangestellt",
+   "Zufallszahl ohne Bezug zur MAC"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Aus Datenschutzgründen sind heute Zufalls-IDs verbreitet."
+ },
+ {
+  "id": "05-1jk2nca",
+  "chapter": "05",
+  "topicId": "05-protokolle",
+  "question": "Welche Übergangstechniken gibt es von IPv4 zu IPv6?",
+  "options": [
+   "Tunneling",
+   "IPv6 über ARP",
+   "Umbenennen der Adressen",
+   "Dual Stack",
+   "Übersetzung (NAT64)"
+  ],
+  "correct": [
+   0,
+   3,
+   4
+  ],
+  "multi": true,
+  "explanation": "Dual Stack = beide parallel."
+ },
+ {
+  "id": "05-p2u1p8",
+  "chapter": "05",
+  "topicId": "05-protokolle",
+  "question": "Welche Modi hat IPsec?",
+  "options": [
+   "Transport- und Tunnelmodus",
+   "Aktiv- und Passivmodus",
+   "Client- und Servermodus",
+   "Simplex und Duplex"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "AH sichert Integrität/Authentizität, ESP verschlüsselt."
+ },
+ {
+  "id": "06-1imecyi",
+  "chapter": "06",
+  "topicId": "06-ports",
+  "question": "Was adressiert ein Port?",
+  "options": [
+   "Ein Netz",
+   "Eine Anwendung bzw. einen Prozess auf einem Host",
+   "Einen Router",
+   "Einen Netzadapter"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "IP-Adresse + Port = Socket."
+ },
+ {
+  "id": "06-16m7b1o",
+  "chapter": "06",
+  "topicId": "06-ports",
+  "question": "Wie groß ist eine Portnummer?",
+  "options": [
+   "8 Bit",
+   "16 Bit (0–65535)",
+   "32 Bit",
+   "48 Bit"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Deshalb 2^16 Werte."
+ },
+ {
+  "id": "06-5k9poh",
+  "chapter": "06",
+  "topicId": "06-ports",
+  "question": "Welcher Bereich sind die Well-Known-Ports?",
+  "options": [
+   "49152–65535",
+   "0–1023",
+   "1024–49151",
+   "0–255"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "1024–49151 registriert, ab 49152 dynamisch."
+ },
+ {
+  "id": "06-ta67tg",
+  "chapter": "06",
+  "topicId": "06-ports",
+  "question": "Welche Port-Zuordnungen stimmen?",
+  "options": [
+   "SMTP 25",
+   "DNS 53",
+   "IMAP 110",
+   "SSH 22",
+   "HTTPS 443",
+   "POP3 143"
+  ],
+  "correct": [
+   0,
+   1,
+   3,
+   4
+  ],
+  "multi": true,
+  "explanation": "POP3 = 110, IMAP = 143."
+ },
+ {
+  "id": "06-1w044d4",
+  "chapter": "06",
+  "topicId": "06-ports",
+  "question": "Welche Ports hat FTP klassisch?",
+  "options": [
+   "21 Steuerung, 20 Daten",
+   "80 und 443",
+   "25 und 110",
+   "23 Steuerung, 22 Daten"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Im passiven Modus nennt der Server einen Datenport."
+ },
+ {
+  "id": "06-1u4lt3i",
+  "chapter": "06",
+  "topicId": "06-ports",
+  "question": "Welche Eigenschaften hat UDP?",
+  "options": [
+   "Hält die Reihenfolge ein",
+   "Keine Wiederholung verlorener Daten",
+   "Verbindungslos",
+   "Flusskontrolle",
+   "8 Byte Header"
+  ],
+  "correct": [
+   1,
+   2,
+   4
+  ],
+  "multi": true,
+  "explanation": "Gut für DNS, DHCP, Echtzeit."
+ },
+ {
+  "id": "06-1u4l5da",
+  "chapter": "06",
+  "topicId": "06-tcp",
+  "question": "Welche Eigenschaften hat TCP?",
+  "options": [
+   "8 Byte Header",
+   "Verbindungsorientiert",
+   "Fluss- und Überlastkontrolle",
+   "Unterstützt Multicast",
+   "Sequenz- und Quittungsnummern"
+  ],
+  "correct": [
+   1,
+   2,
+   4
+  ],
+  "multi": true,
+  "explanation": "TCP-Header mindestens 20 Byte, nur Punkt-zu-Punkt."
+ },
+ {
+  "id": "06-1hytyqd",
+  "chapter": "06",
+  "topicId": "06-tcp",
+  "question": "Ablauf des Three-Way-Handshake?",
+  "options": [
+   "SYN → SYN → ACK",
+   "SYN → ACK → FIN",
+   "ACK → SYN → SYN+ACK",
+   "SYN → SYN+ACK → ACK"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Beide Seiten tauschen Startnummern aus."
+ },
+ {
+  "id": "06-16m1370",
+  "chapter": "06",
+  "topicId": "06-tcp",
+  "question": "Client sendet SYN mit SEQ=100. Welche Quittungsnummer kommt zurück?",
+  "options": [
+   "0",
+   "100",
+   "101",
+   "102"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "SYN zählt wie ein Byte."
+ },
+ {
+  "id": "06-1wenkvy",
+  "chapter": "06",
+  "topicId": "06-tcp",
+  "question": "Ein Segment mit SEQ=101 und 25 Byte Daten kommt an. Quittungsnummer?",
+  "options": [
+   "25",
+   "102",
+   "125",
+   "126"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Nächstes erwartetes Byte."
+ },
+ {
+  "id": "06-r17kmq",
+  "chapter": "06",
+  "topicId": "06-tcp",
+  "question": "Wie wird eine TCP-Verbindung normal abgebaut?",
+  "options": [
+   "Mit einem einzigen SYN",
+   "Immer mit RST",
+   "Durch Warten ohne Nachricht",
+   "Jede Richtung einzeln mit FIN und ACK"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "RST ist der harte Abbruch."
+ },
+ {
+  "id": "06-b67njf",
+  "chapter": "06",
+  "topicId": "06-tcp",
+  "question": "Wozu dient die Fenstergröße?",
+  "options": [
+   "Flusskontrolle: so viel darf ohne Quittung unterwegs sein",
+   "Länge des Headers",
+   "Portbereich",
+   "Maximale Zahl der Router"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Schützt den Empfangspuffer."
+ },
+ {
+  "id": "06-1dhuilh",
+  "chapter": "06",
+  "topicId": "06-tcp",
+  "question": "Wie behandelt TCP verlorene Segmente?",
+  "options": [
+   "ICMP liefert die Daten nach",
+   "Timeout oder Duplikat-ACKs führen zum erneuten Senden",
+   "Gar nicht",
+   "Der Router speichert und wiederholt"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Drei Duplikat-ACKs → schnelles Neusenden."
+ },
+ {
+  "id": "06-52cy1w",
+  "chapter": "06",
+  "topicId": "06-tcp",
+  "question": "Was kennzeichnet Go-Back-N gegenüber Selective Repeat?",
+  "options": [
+   "Nach jedem Paket wird gewartet",
+   "Ab dem Fehler wird alles erneut gesendet",
+   "Es gibt keine Quittungen",
+   "Nur das fehlerhafte Paket wird wiederholt"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Stop-and-Wait wartet nach jedem Paket."
+ },
+ {
+  "id": "06-1mfhtnv",
+  "chapter": "06",
+  "topicId": "06-ports",
+  "question": "Woraus besteht ein Socket-Endpunkt?",
+  "options": [
+   "Port und Protokollname",
+   "MAC und IP",
+   "IP-Adresse und Port",
+   "Name und MAC"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Ein Endpunkt der Kommunikation."
+ },
+ {
+  "id": "06-1xwp5sv",
+  "chapter": "06",
+  "topicId": "06-tcp",
+  "question": "Welche Socket-Aufrufe sind typisch nur für einen TCP-Server?",
+  "options": [
+   "connect()",
+   "sendto()",
+   "listen()",
+   "accept()"
+  ],
+  "correct": [
+   2,
+   3
+  ],
+  "multi": true,
+  "explanation": "connect() macht der Client; sendto() ist UDP."
+ },
+ {
+  "id": "07-ktobax",
+  "chapter": "07",
+  "topicId": "07-aufloesung",
+  "question": "Was macht DNS?",
+  "options": [
+   "IP-Adressen an Hosts vergeben",
+   "IP in MAC auflösen",
+   "Namen in Daten wie IP-Adressen auflösen, verteilt und hierarchisch",
+   "E-Mails zustellen"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Infrastrukturdienst des Internets."
+ },
+ {
+  "id": "07-59yfgw",
+  "chapter": "07",
+  "topicId": "07-aufloesung",
+  "question": "Welche Port/Protokoll-Kombination nutzt DNS?",
+  "options": [
+   "Nur TCP 25",
+   "Nur UDP 67",
+   "Port 53, meist UDP, TCP für große Antworten und Zonentransfer",
+   "TCP 80"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Beide Transportprotokolle auf Port 53."
+ },
+ {
+  "id": "07-1aiwcif",
+  "chapter": "07",
+  "topicId": "07-aufloesung",
+  "question": "Reihenfolge der Auflösung von www.th-koeln.de ohne Cache?",
+  "options": [
+   ".de → Root → th-koeln.de",
+   "www → th-koeln → Root",
+   "th-koeln.de → .de → Root",
+   "Root → .de → th-koeln.de"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Jede Ebene verweist auf die nächste."
+ },
+ {
+  "id": "07-vi2qys",
+  "chapter": "07",
+  "topicId": "07-records",
+  "question": "Welche Record-Zuordnungen stimmen?",
+  "options": [
+   "PTR: IP → Name",
+   "A: Name → IPv4",
+   "NS: Name → Portnummer",
+   "MX: Mailserver der Domain",
+   "AAAA: Name → IPv6",
+   "CNAME: Name → MAC"
+  ],
+  "correct": [
+   0,
+   1,
+   3,
+   4
+  ],
+  "multi": true,
+  "explanation": "NS nennt Nameserver, CNAME ist ein Alias."
+ },
+ {
+  "id": "07-13nbck7",
+  "chapter": "07",
+  "topicId": "07-records",
+  "question": "Zwei MX-Records mit Präferenz 10 und 20. Welcher wird zuerst genutzt?",
+  "options": [
+   "Der zuletzt geänderte",
+   "Der mit 10",
+   "Der mit 20",
+   "Beide gleichzeitig"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Kleinere Zahl = höhere Priorität."
+ },
+ {
+  "id": "07-1qkjys6",
+  "chapter": "07",
+  "topicId": "07-records",
+  "question": "Unterschied zwischen Primary und Secondary Nameserver?",
+  "options": [
+   "Secondary ist nur ein Cache ohne Zone",
+   "Primary pflegt die Zone, Secondary hält eine Kopie per Zonentransfer",
+   "Secondary antwortet nie",
+   "Primary ist nur für IPv4"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Beide antworten autoritativ."
+ },
+ {
+  "id": "07-1h2x75k",
+  "chapter": "07",
+  "topicId": "07-records",
+  "question": "Was steht im SOA-Record?",
+  "options": [
+   "Alle Hostadressen",
+   "Verwaltungsdaten der Zone wie Seriennummer, Refresh, Retry, Expire",
+   "Die MAC des Servers",
+   "Der Mailserver"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Die Seriennummer zeigt die letzte Änderung (oft Datum)."
+ },
+ {
+  "id": "07-15gy9gy",
+  "chapter": "07",
+  "topicId": "07-aufloesung",
+  "question": "Was heißt „Non-authoritative answer“ bei nslookup?",
+  "options": [
+   "DNSSEC ist aktiv",
+   "Die Antwort ist falsch",
+   "Der Name existiert nicht",
+   "Die Antwort stammt aus einem Cache bzw. nicht vom zuständigen Server"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Autoritativ antwortet nur ein Server der Zone."
+ },
+ {
+  "id": "07-q1ixfm",
+  "chapter": "07",
+  "topicId": "07-records",
+  "question": "Was ist eine Zone?",
+  "options": [
+   "Ein WLAN-Bereich",
+   "Ein IP-Subnetz",
+   "Der Teil des Namensraums, den ein Nameserver verwaltet",
+   "Eine Firewall-Regel"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Teilbereiche können an eigene Zonen delegiert werden."
+ },
+ {
+  "id": "07-1khj9yd",
+  "chapter": "07",
+  "topicId": "07-aufloesung",
+  "question": "Was sichert DNSSEC?",
+  "options": [
+   "Echtheit und Unverändertheit der Antworten durch Signaturen",
+   "Versteckt die Client-IP",
+   "Verhindert jedes Caching",
+   "Verschlüsselt die Anfragen"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Vertraulichkeit liefern DoT/DoH."
+ },
+ {
+  "id": "07-1cehwu5",
+  "chapter": "07",
+  "topicId": "07-records",
+  "question": "Wozu dient die TTL eines DNS-Records?",
+  "options": [
+   "Wie lange er im Cache bleiben darf",
+   "Länge des Namens",
+   "Anzahl erlaubter Router",
+   "Gültigkeit der Domain-Registrierung"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Hier Sekunden, anders als bei IP."
+ },
+ {
+  "id": "08-yzl6ms",
+  "chapter": "08",
+  "topicId": "08-aufbau",
+  "question": "Welches Protokoll sendet und leitet E-Mails weiter?",
+  "options": [
+   "IMAP",
+   "POP3",
+   "SMTP",
+   "FTP"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "POP3/IMAP holen nur ab."
+ },
+ {
+  "id": "08-1e2p26t",
+  "chapter": "08",
+  "topicId": "08-protokolle",
+  "question": "Unterschied zwischen POP3 und IMAP?",
+  "options": [
+   "POP3 sendet, IMAP empfängt",
+   "IMAP verwaltet die Mails auf dem Server, POP3 lädt sie typischerweise herunter",
+   "IMAP nutzt UDP",
+   "POP3 ist immer verschlüsselt"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "POP3 110/995, IMAP 143/993."
+ },
+ {
+  "id": "08-19rscrx",
+  "chapter": "08",
+  "topicId": "08-protokolle",
+  "question": "Richtige Reihenfolge beim manuellen SMTP-Versand?",
+  "options": [
+   "MAIL FROM, HELO, DATA, RCPT TO",
+   "USER, PASS, RETR, QUIT",
+   "HELO, MAIL FROM, RCPT TO, DATA, Punkt, QUIT",
+   "HELO, DATA, MAIL FROM, QUIT"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Die Nachricht endet mit einer Zeile, die nur einen Punkt enthält."
+ },
+ {
+  "id": "08-hjgrz5",
+  "chapter": "08",
+  "topicId": "08-protokolle",
+  "question": "Welche Befehle gehören zu POP3?",
+  "options": [
+   "RCPT TO",
+   "DELE",
+   "EHLO",
+   "PASS",
+   "RETR",
+   "USER"
+  ],
+  "correct": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "multi": true,
+  "explanation": "LIST zeigt die Nachrichten."
+ },
+ {
+  "id": "08-1ex6aq2",
+  "chapter": "08",
+  "topicId": "08-aufbau",
+  "question": "Wie findet ein Mailserver den Zielserver für name@firma.de?",
+  "options": [
+   "Über ARP",
+   "Über DHCP",
+   "Über den PTR-Record des Absenders",
+   "Über den MX-Record von firma.de"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "DNS liefert den Mailserver der Domain."
+ },
+ {
+  "id": "08-kad11z",
+  "chapter": "08",
+  "topicId": "08-aufbau",
+  "question": "Was sind MUA und MTA?",
+  "options": [
+   "DNS-Record-Typen",
+   "Beides Verschlüsselungsverfahren",
+   "MUA = Server, MTA = Client",
+   "MUA = Mailprogramm, MTA = Transport-Server"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "User Agent und Transfer Agent."
+ },
+ {
+  "id": "08-8s5vbf",
+  "chapter": "08",
+  "topicId": "08-aufbau",
+  "question": "Wozu dient MIME?",
+  "options": [
+   "Spam sperren",
+   "E-Mails abrufen",
+   "E-Mails verschlüsseln",
+   "Anhänge und andere Zeichensätze in E-Mails"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "SMTP kann ursprünglich nur 7-Bit-Text."
+ },
+ {
+  "id": "08-12ur73a",
+  "chapter": "08",
+  "topicId": "08-aufbau",
+  "question": "Du siehst Absender, Text und Passwort in Wireshark im Klartext. Warum?",
+  "options": [
+   "Wegen UDP",
+   "Die Verbindung ist nicht verschlüsselt (kein TLS)",
+   "SMTP ist immer verschlüsselt",
+   "Wireshark entschlüsselt alles"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Abhilfe: SMTPS/STARTTLS, POP3S, IMAPS; Ende-zu-Ende mit S/MIME oder PGP."
+ },
+ {
+  "id": "09-18k9n5d",
+  "chapter": "09",
+  "topicId": "09-lan",
+  "question": "Wie entscheidet ein Switch, wohin ein Frame geht?",
+  "options": [
+   "Anhand der Ziel-MAC in seiner MAC-Tabelle",
+   "Anhand des TCP-Ports",
+   "Er sendet immer an alle",
+   "Anhand der Ziel-IP in der Routingtabelle"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Unbekanntes Ziel wird geflutet."
+ },
+ {
+  "id": "09-juxvxt",
+  "chapter": "09",
+  "topicId": "09-routing",
+  "question": "Welche Aussagen zum Router stimmen?",
+  "options": [
+   "Verbindet verschiedene Netze",
+   "Entscheidet anhand der Ziel-IP",
+   "Arbeitet nur auf Schicht 2",
+   "Trennt Broadcast-Domänen",
+   "Leitet Broadcasts ins Internet weiter"
+  ],
+  "correct": [
+   0,
+   1,
+   3
+  ],
+  "multi": true,
+  "explanation": "Schicht-3-Gerät."
+ },
+ {
+  "id": "09-1fnjja9",
+  "chapter": "09",
+  "topicId": "09-routing",
+  "question": "Wie viele IP-Adressen braucht ein Router mindestens?",
+  "options": [
+   "2, eine je angeschlossenem Netz",
+   "254",
+   "0",
+   "1"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Er verbindet mindestens zwei Netze."
+ },
+ {
+  "id": "09-divtmj",
+  "chapter": "09",
+  "topicId": "09-lan",
+  "question": "Wozu hat ein managed Switch eine IP-Adresse?",
+  "options": [
+   "Ersetzt seine MAC-Tabelle",
+   "Zum Routen",
+   "Damit Frames ankommen",
+   "Nur zur Verwaltung, nicht zum Weiterleiten"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Weitergeleitet wird per MAC."
+ },
+ {
+  "id": "09-1hnreb8",
+  "chapter": "09",
+  "topicId": "09-lan",
+  "question": "Welches Zugriffsverfahren nutzt klassisches Ethernet mit geteiltem Medium?",
+  "options": [
+   "Token Passing",
+   "TDMA",
+   "CSMA/CA",
+   "CSMA/CD"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "WLAN nutzt CSMA/CA, weil Kollisionen beim Funk nicht erkennbar sind."
+ },
+ {
+  "id": "09-5ytx2p",
+  "chapter": "09",
+  "topicId": "09-lan",
+  "question": "Welche Topologie haben heutige Ethernet-LANs meist?",
+  "options": [
+   "Stern (bzw. erweiterter Stern/Baum)",
+   "Bus",
+   "Ring",
+   "Vollvermaschung"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Zentrum ist der Switch."
+ },
+ {
+  "id": "09-lwgu59",
+  "chapter": "09",
+  "topicId": "09-lan",
+  "question": "Wozu dient das Spanning Tree Protocol?",
+  "options": [
+   "Schleifen zwischen Switches verhindern",
+   "WLAN verschlüsseln",
+   "Adressen vergeben",
+   "IP-Routen berechnen"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Redundante Wege werden abgeschaltet."
+ },
+ {
+  "id": "09-10z6i0m",
+  "chapter": "09",
+  "topicId": "09-lan",
+  "question": "Welche Zuordnungen stimmen?",
+  "options": [
+   "ARP: Routing im Internet",
+   "RIP: Distanzvektor mit Hop-Zahl",
+   "OSPF: Link-State innerhalb eines Netzes",
+   "BGP: Routing zwischen autonomen Systemen"
+  ],
+  "correct": [
+   1,
+   2,
+   3
+  ],
+  "multi": true,
+  "explanation": "OSPF nutzt Dijkstra; bei RIP gelten 16 Hops als unerreichbar."
+ },
+ {
+  "id": "09-110fmo6",
+  "chapter": "09",
+  "topicId": "09-routing",
+  "question": "Wann wird die Default-Route genutzt?",
+  "options": [
+   "Nur im eigenen Subnetz",
+   "Immer zuerst",
+   "Wenn kein speziellerer Eintrag zum Ziel passt",
+   "Nur bei IPv6"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "0.0.0.0/0; es gewinnt der längste passende Präfix."
+ },
+ {
+  "id": "09-1ao5msb",
+  "chapter": "09",
+  "topicId": "09-routing",
+  "question": "Was macht NAT im Heimrouter?",
+  "options": [
+   "Übersetzt private Adressen und Ports auf die öffentliche Adresse",
+   "Fragmentiert Pakete",
+   "Übersetzt Namen in IP",
+   "Übersetzt IP in MAC"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Die Zuordnung steht in einer Tabelle im Router."
+ },
+ {
+  "id": "09-1rv4qv8",
+  "chapter": "09",
+  "topicId": "09-lan",
+  "question": "Welche Geräte sind der richtigen OSI-Schicht zugeordnet?",
+  "options": [
+   "Switch: Schicht 2",
+   "Router: Schicht 2",
+   "Router: Schicht 3",
+   "Hub: Schicht 1",
+   "Hub: Schicht 3"
+  ],
+  "correct": [
+   0,
+   2,
+   3
+  ],
+  "multi": true,
+  "explanation": "Je höher die Schicht, desto mehr wertet das Gerät aus."
+ },
+ {
+  "id": "10-14f2uuo",
+  "chapter": "10",
+  "topicId": "10-sicherheit",
+  "question": "Welche sind Schutzziele?",
+  "options": [
+   "Verfügbarkeit",
+   "Fragmentierung",
+   "Authentizität",
+   "Integrität",
+   "Vertraulichkeit",
+   "Skalierung"
+  ],
+  "correct": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "multi": true,
+  "explanation": "Die klassischen Ziele der IT-Sicherheit."
+ },
+ {
+  "id": "10-10lokdu",
+  "chapter": "10",
+  "topicId": "10-sicherheit",
+  "question": "Was unterscheidet symmetrische von asymmetrischer Verschlüsselung?",
+  "options": [
+   "Symmetrisch: ein gemeinsamer Schlüssel; asymmetrisch: öffentlicher und privater Schlüssel",
+   "Symmetrisch braucht keinen Schlüssel",
+   "Asymmetrisch ist immer schneller",
+   "Nur symmetrisch kann signieren"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Praxis (TLS): asymmetrisch aushandeln, symmetrisch übertragen."
+ },
+ {
+  "id": "10-qk1cfa",
+  "chapter": "10",
+  "topicId": "10-sicherheit",
+  "question": "Womit verschlüsselst du eine vertrauliche Nachricht an Bob asymmetrisch?",
+  "options": [
+   "Mit Bobs öffentlichem Schlüssel",
+   "Mit deinem öffentlichen Schlüssel",
+   "Mit Bobs privatem Schlüssel",
+   "Mit deinem privaten Schlüssel"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Signieren: mit deinem privaten Schlüssel."
+ },
+ {
+  "id": "10-ac5a3c",
+  "chapter": "10",
+  "topicId": "10-sicherheit",
+  "question": "Was leistet eine Firewall?",
+  "options": [
+   "Vergibt IP-Adressen",
+   "Filtert Verkehr nach Regeln",
+   "Löst Namen auf",
+   "Verschlüsselt alle Daten"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Zum Beispiel nach Adressen und Ports."
+ },
+ {
+  "id": "10-1qcd9ed",
+  "chapter": "10",
+  "topicId": "10-sicherheit",
+  "question": "Was ist ein VPN?",
+  "options": [
+   "Ein zweites physisches Kabel",
+   "Ein WLAN-Standard",
+   "Ein DNS-Verfahren",
+   "Ein verschlüsselter Tunnel über ein unsicheres Netz"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Virtuelles privates Netz."
+ },
+ {
+  "id": "10-6iy442",
+  "chapter": "10",
+  "topicId": "10-sicherheit",
+  "question": "Warum ist Telnet gegenüber SSH problematisch?",
+  "options": [
+   "Es überträgt auch Passwörter im Klartext",
+   "Es nutzt UDP",
+   "Es hat keinen Port",
+   "Es funktioniert nur lokal"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "SSH: Port 22, Telnet: 23."
+ },
+ {
+  "id": "10-1i7k78k",
+  "chapter": "10",
+  "topicId": "10-sicherheit",
+  "question": "Was ist ARP-Spoofing?",
+  "options": [
+   "Überlasten eines DNS-Servers",
+   "Raten von Passwörtern",
+   "Falsche ARP-Antworten lenken Verkehr zum Angreifer",
+   "Fälschen einer E-Mail-Adresse"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "ARP prüft nicht, wer antwortet."
+ },
+ {
+  "id": "10-eyfzr9",
+  "chapter": "10",
+  "topicId": "10-sicherheit",
+  "question": "Welcher Paragraf betrifft das Vorbereiten des Abfangens von Daten?",
+  "options": [
+   "§ 823 BGB",
+   "§ 242 StGB",
+   "§ 202c StGB",
+   "§ 1 UWG"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Deshalb nur in eigenen bzw. freigegebenen Netzen mitschneiden."
+ },
+ {
+  "id": "11-94yisd",
+  "chapter": "11",
+  "topicId": "11-wireshark",
+  "question": "Welcher Wireshark-Anzeigefilter zeigt nur DNS?",
+  "options": [
+   "proto == dns",
+   "dns",
+   "port 53",
+   "filter dns"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "„port 53“ ist die Mitschnittfilter-Syntax."
+ },
+ {
+  "id": "11-1weeba8",
+  "chapter": "11",
+  "topicId": "11-wireshark",
+  "question": "Welcher Filter ist ein Mitschnittfilter (Capture Filter)?",
+  "options": [
+   "arp.opcode == 2",
+   "ip.addr == 192.168.178.1",
+   "tcp.flags.syn == 1",
+   "host 192.168.178.1"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Capture-Filter nutzen BPF-Syntax und wirken vor dem Speichern."
+ },
+ {
+  "id": "11-61tae6",
+  "chapter": "11",
+  "topicId": "11-wireshark",
+  "question": "Wie filterst du nur die Verbindungsanfragen (erstes SYN)?",
+  "options": [
+   "tcp.flags.syn == 1 && tcp.flags.ack == 0",
+   "tcp.port == syn",
+   "tcp.syn",
+   "tcp.flags.ack == 1"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Das SYN+ACK hat das ACK-Flag gesetzt."
+ },
+ {
+  "id": "11-yexqem",
+  "chapter": "11",
+  "topicId": "11-wireshark",
+  "question": "Welche drei Hauptbereiche hat Wireshark?",
+  "options": [
+   "Menü, Konsole, Editor",
+   "Sender, Router, Empfänger",
+   "Capture, Router, Terminal",
+   "Paketliste, Paketdetails, Paketbytes"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Von oben nach unten."
+ },
+ {
+  "id": "11-lzqfs4",
+  "chapter": "11",
+  "topicId": "11-befehle",
+  "question": "Welcher Linux-Befehl zeigt Schnittstellen mit IP- und MAC-Adressen?",
+  "options": [
+   "ip a (bzw. ifconfig)",
+   "ip route",
+   "nslookup",
+   "traceroute"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "ip route zeigt Routen, ip neigh den ARP-/Neighbor-Cache."
+ },
+ {
+  "id": "11-ppxieo",
+  "chapter": "11",
+  "topicId": "11-befehle",
+  "question": "Womit zeigst du die Routingtabelle?",
+  "options": [
+   "ip neigh",
+   "arp -d",
+   "dig",
+   "ip route (bzw. netstat -rn)"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Die default-Zeile nennt das Gateway."
+ },
+ {
+  "id": "11-ztnpew",
+  "chapter": "11",
+  "topicId": "11-befehle",
+  "question": "Womit fragst du die Mailserver einer Domain ab?",
+  "options": [
+   "arp -a domain.de",
+   "ping mx domain.de",
+   "dig MX domain.de",
+   "nslookup -type=mx domain.de"
+  ],
+  "correct": [
+   2,
+   3
+  ],
+  "multi": true,
+  "explanation": "Beide fragen den MX-Record ab."
+ },
+ {
+  "id": "11-z85dh5",
+  "chapter": "11",
+  "topicId": "11-befehle",
+  "question": "Was ist der Unterschied zwischen ping -R und traceroute?",
+  "options": [
+   "ping -R sammelt Adressen in der IP-Option (max. 9); traceroute arbeitet mit steigender TTL",
+   "ping -R nutzt DNS, traceroute ARP",
+   "traceroute braucht keine Antworten",
+   "Beide arbeiten identisch"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Viele Router ignorieren Record Route."
+ },
+ {
+  "id": "11-z8ud02",
+  "chapter": "11",
+  "topicId": "11-befehle",
+  "question": "Was bedeutet * * * in traceroute?",
+  "options": [
+   "Von diesem Hop kam keine Antwort in der Wartezeit",
+   "TTL ist negativ",
+   "Fehler im eigenen Kabel",
+   "Das Ziel ist sicher offline"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Oft filtern Router oder Firewalls."
+ },
+ {
+  "id": "11-1hyzc6a",
+  "chapter": "11",
+  "topicId": "11-befehle",
+  "question": "Wie hoch ist die Standard-Maximalzahl an Hops bei traceroute?",
+  "options": [
+   "15",
+   "30",
+   "64",
+   "255"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Per Option änderbar; das TTL-Feld erlaubt höchstens 255."
+ },
+ {
+  "id": "11-1pdl2qt",
+  "chapter": "11",
+  "topicId": "11-befehle",
+  "question": "Welcher Parameter setzt bei Linux-ping die Datengröße?",
+  "options": [
+   "-R",
+   "-c",
+   "-s",
+   "-t"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "-c = Anzahl. Windows nutzt -l für die Größe."
+ },
+ {
+  "id": "01-ablwt0",
+  "chapter": "01",
+  "topicId": "01-uebertragung",
+  "question": "Wie viele Ebenen hat das einfachste Kommunikationsmodell aus Kapitel 1?",
+  "options": [
+   "1",
+   "2",
+   "4",
+   "7"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Anwendungsebene und Transportebene."
+ },
+ {
+  "id": "01-1spqam8",
+  "chapter": "01",
+  "topicId": "01-dienste",
+  "question": "Welche Aussagen zu Nachricht, Information und Protokoll stimmen?",
+  "options": [
+   "Ein Protokoll legt fest, wie Nachricht und Information zusammenhängen",
+   "Eine Nachricht beinhaltet bzw. transportiert Information",
+   "Information ist die physikalische Darstellung einer Nachricht",
+   "Eine Nachricht ist der Inhalt einer Information"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Information ist der Inhalt; Protokolle sind Regeln zur Kommunikation."
+ },
+ {
+  "id": "01-be3mkt",
+  "chapter": "01",
+  "topicId": "01-uebertragung",
+  "question": "Beide Richtungen gleichzeitig: Welche Übertragungsart ist das?",
+  "options": [
+   "Halbduplex",
+   "Multiplex",
+   "Vollduplex",
+   "Simplex"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Halbduplex = abwechselnd."
+ },
+ {
+  "id": "01-f49xho",
+  "chapter": "01",
+  "topicId": "01-uebertragung",
+  "question": "Welcher Begriff ist eine Kommunikationsbeziehung im Transportsystem?",
+  "options": [
+   "Singlecast",
+   "Simplecast",
+   "Multicast",
+   "Manycast"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Unicast, Multicast, Broadcast."
+ },
+ {
+  "id": "01-hhq4oj",
+  "chapter": "01",
+  "topicId": "01-uebertragung",
+  "question": "Welche zwei Verbindungsarten hat ein Transportsystem?",
+  "options": [
+   "verbindungssuchend",
+   "verbindungsorientiert",
+   "verbindungsvoll",
+   "verbindungslos"
+  ],
+  "correct": [
+   1,
+   3
+  ],
+  "multi": true,
+  "explanation": "Die zwei Grundarten aus Kapitel 1."
+ },
+ {
+  "id": "02-2xsfj2",
+  "chapter": "02",
+  "topicId": "02-schichten",
+  "question": "Welche Aussagen zum OSI-Referenzmodell stimmen?",
+  "options": [
+   "Es teilt die Datenkommunikationsaufgabe in Schichten auf",
+   "Es entspricht unmittelbar dem TCP/IP-Modell",
+   "Es ist ein Rahmenwerk für Protokollstapel",
+   "Es ist vollständig durch RFCs spezifiziert"
+  ],
+  "correct": [
+   0,
+   2
+  ],
+  "multi": true,
+  "explanation": "OSI stammt von der ISO, RFCs gehören zum Internet."
+ },
+ {
+  "id": "02-1dgjlbv",
+  "chapter": "02",
+  "topicId": "02-schichten",
+  "question": "Welche sind Schichten des OSI-Modells?",
+  "options": [
+   "Vermittlungsschicht",
+   "Internetschicht",
+   "Sicherheitsschicht",
+   "Bitübertragungsschicht",
+   "Transferschicht",
+   "Byteübermittlungsschicht",
+   "Transportschicht"
+  ],
+  "correct": [
+   0,
+   3,
+   6
+  ],
+  "multi": true,
+  "explanation": "Internetebene ist ein Begriff aus dem TCP/IP-Modell."
+ },
+ {
+  "id": "02-q4tdec",
+  "chapter": "02",
+  "topicId": "02-schichten",
+  "question": "TCP/IP-Ebenen 4, 3, 2, 1: Wie heißen die Nachrichten dort?",
+  "options": [
+   "Segment, Stream, Frame, Datagramm",
+   "Stream, Segment, Datagramm, Frame",
+   "Stream, Datagramm, Segment, Frame",
+   "Frame, Datagramm, Segment, Stream"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Nummerierung der Vorlesung: Netzschnittstelle ist Ebene 1."
+ },
+ {
+  "id": "02-6m96y5",
+  "chapter": "02",
+  "topicId": "02-messen",
+  "question": "ping misst für 8000 Byte nacheinander 1500 ms, 1700 ms und 1600 ms. Mittlere Antwortzeit?",
+  "options": [
+   "1500 ms",
+   "1600 ms",
+   "800 ms",
+   "4800 ms"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Mittelwert: (1500+1700+1600)/3."
+ },
+ {
+  "id": "02-mio40z",
+  "chapter": "02",
+  "topicId": "02-messen",
+  "question": "Mittlere Antwortzeit 1600 ms. Wie groß ist die geschätzte Übertragungszeit?",
+  "options": [
+   "0,8 s",
+   "1,6 s",
+   "3,2 s",
+   "1600 ms",
+   "800 ms",
+   "3200 ms"
+  ],
+  "correct": [
+   0,
+   4
+  ],
+  "multi": true,
+  "explanation": "Übertragungszeit ≈ RTT/2. Zwei Schreibweisen desselben Werts sind richtig."
+ },
+ {
+  "id": "02-1it2bdi",
+  "chapter": "02",
+  "topicId": "02-messen",
+  "question": "8000 Byte werden übertragen. Wie viele Bit sind das?",
+  "options": [
+   "64 000 bit",
+   "8 000 bit",
+   "16 000 bit",
+   "80 000 bit"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Byte · 8."
+ },
+ {
+  "id": "02-cxlnz0",
+  "chapter": "02",
+  "topicId": "02-messen",
+  "question": "8000 Byte, Übertragungszeit 800 ms. Welche Angaben zur Rate stimmen?",
+  "options": [
+   "40 000 bit/s",
+   "80 000 bit/s",
+   "10 KByte/s",
+   "10 Byte/ms",
+   "10 000 bit/s",
+   "80 KByte/s"
+  ],
+  "correct": [
+   1,
+   2,
+   3
+  ],
+  "multi": true,
+  "explanation": "64 000 bit / 0,8 s = 80 000 bit/s = 10 000 Byte/s (1 K = 1000)."
+ },
+ {
+  "id": "03-12op1qg",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Ein ISP erhält das Klasse-A-Netz 57.0.0.0. Wie viele Einzeladressen kann er (ohne Subnetze) vergeben?",
+  "options": [
+   "2^8 − 2",
+   "2^24",
+   "2^24 − 2",
+   "16 777 214",
+   "16 777 216"
+  ],
+  "correct": [
+   2,
+   3
+  ],
+  "multi": true,
+  "explanation": "Netz- und Broadcast-Adresse fallen weg."
+ },
+ {
+  "id": "03-yvy5sq",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Er vergibt aus 57.0.0.0 nur Einzeladressen ohne Subnetze. Welche Maske nutzen die Kunden?",
+  "options": [
+   "/8",
+   "255.0.0.255",
+   "/24",
+   "255.0.0.0"
+  ],
+  "correct": [
+   0,
+   3
+  ],
+  "multi": true,
+  "explanation": "Ohne Subnetting bleibt die Maske des Klasse-A-Netzes."
+ },
+ {
+  "id": "03-1751eht",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Aus einem Klasse-A-Netz sollen 11 Großkunden je ein eigenes Subnetz bekommen. Welche Aussagen stimmen?",
+  "options": [
+   "5 Subnetze bleiben übrig",
+   "Mindestens 16 gleich große Subnetze",
+   "Maske 255.224.0.0",
+   "Maske 255.240.0.0",
+   "Maske 255.255.240.0",
+   "Mindestens 11 gleich große Subnetze"
+  ],
+  "correct": [
+   0,
+   1,
+   3
+  ],
+  "multi": true,
+  "explanation": "Nächste Zweierpotenz ist 16 = 4 zusätzliche Netz-Bits, also /12."
+ },
+ {
+  "id": "03-1fqy2wq",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Ein Kunde braucht mehr Adressen, als sein Subnetz hat. Was hilft?",
+  "options": [
+   "Supernetting (mehrere Netze zusammenfassen)",
+   "Ein zweiter DNS-Server",
+   "Eine größere TTL",
+   "Kleinere Subnetzmaske mit mehr Einsen"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Netz-Bits werden wieder zu Host-Bits."
+ },
+ {
+  "id": "03-ewos7",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "57.0.0.0/8 wird in zwei Subnetze geteilt. Welche Adressen liegen im unteren (kleineren)?",
+  "options": [
+   "57.127.200.5",
+   "57.128.0.1",
+   "57.12.9.1",
+   "57.201.9.1"
+  ],
+  "correct": [
+   0,
+   2
+  ],
+  "multi": true,
+  "explanation": "Geteilt wird zwischen 57.127.x.x und 57.128.x.x."
+ },
+ {
+  "id": "03-d6lyss",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "57.0.0.0/8 wird in zwei Subnetze geteilt. Welche Adressen liegen im oberen (größeren)?",
+  "options": [
+   "57.130.9.1",
+   "57.127.255.1",
+   "57.255.0.7",
+   "58.130.0.1",
+   "57.84.9.1"
+  ],
+  "correct": [
+   0,
+   2
+  ],
+  "multi": true,
+  "explanation": "Oberes Subnetz: 57.128.0.0/9."
+ },
+ {
+  "id": "03-vy0iwa",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Welche sind gültige IPv4-Adressen eines Netzadapters?",
+  "options": [
+   "127.0.0.2",
+   "0.0.0.0",
+   "110.220.133.244",
+   "10.20.30",
+   "194.256.133.144",
+   "10.20.30.40"
+  ],
+  "correct": [
+   2,
+   5
+  ],
+  "multi": true,
+  "explanation": "Vier Zahlen von 0 bis 255; 0.0.0.0 und 127.x sind Sonderadressen."
+ },
+ {
+  "id": "03-193vfz4",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Welche sind gültige Subnetzmasken?",
+  "options": [
+   "255.255.252.0",
+   "255.244.0.0",
+   "255.252.0.0",
+   "255.255.252.255",
+   "255.255.255.128",
+   "255.0.255.0"
+  ],
+  "correct": [
+   0,
+   2,
+   4
+  ],
+  "multi": true,
+  "explanation": "Binär erst nur Einsen, dann nur Nullen."
+ },
+ {
+  "id": "03-10zkbot",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Ein Klasse-B-Netz wird in 16 gleich große Teilnetze geteilt. Was stimmt?",
+  "options": [
+   "Maske 255.240.0.0",
+   "4096 Hosts je Teilnetz",
+   "Maske 255.255.16.0",
+   "Maske 255.255.240.0",
+   "4094 Hosts je Teilnetz"
+  ],
+  "correct": [
+   3,
+   4
+  ],
+  "multi": true,
+  "explanation": "4 zusätzliche Netz-Bits: /20, 12 Host-Bits."
+ },
+ {
+  "id": "03-d6ec0g",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Welche zwei /24-Netze lassen sich zu einem /23-Supernetz zusammenfassen?",
+  "options": [
+   "194.218.115.0 und 194.218.116.0",
+   "194.218.116.0 und 194.218.117.0",
+   "194.218.117.0 und 194.218.118.0"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Das dritte Byte der unteren Adresse muss gerade sein."
+ },
+ {
+  "id": "04-r551zj",
+  "chapter": "04",
+  "topicId": "04-icmp",
+  "question": "Wofür steht ICMP?",
+  "options": [
+   "Internet Message Configuration Protocol",
+   "Internet Message Control Protocol",
+   "Internet Mail Control Protocol",
+   "Internet Control Message Protocol"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Protokoll-ID 1 im IP-Header."
+ },
+ {
+  "id": "04-4hzqia",
+  "chapter": "04",
+  "topicId": "04-icmp",
+  "question": "Welche Funktionen bietet ping?",
+  "options": [
+   "ICMP-Nachricht senden, die eine ICMP-Antwort auslöst",
+   "Beliebig lange Routen vollständig anzeigen",
+   "Fertig berechnete Übertragungsraten ausgeben",
+   "Antwortzeiten anzeigen, ohne dass man selbst rechnen muss"
+  ],
+  "correct": [
+   0,
+   3
+  ],
+  "multi": true,
+  "explanation": "Die Rate muss man selbst berechnen."
+ },
+ {
+  "id": "04-1l7zy4i",
+  "chapter": "04",
+  "topicId": "04-icmp",
+  "question": "Unterschied zwischen ping und ping6?",
+  "options": [
+   "ping nutzt IPv4-, ping6 IPv6-Adressen",
+   "Keiner",
+   "ping nutzt IPv6, ping6 IPv4",
+   "ping6 sendet sechs Nachrichten"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Die 6 steht für IPv6."
+ },
+ {
+  "id": "04-623okr",
+  "chapter": "04",
+  "topicId": "04-icmp",
+  "question": "Wozu verwendet man traceroute bzw. tracert üblicherweise?",
+  "options": [
+   "Nur dessen IP-Adresse ermitteln",
+   "Die Übertragungsrate bestimmen",
+   "Die eigene IP-Adresse ermitteln",
+   "Den Pfad zum angegebenen Rechner ermitteln"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Hop für Hop über die TTL."
+ },
+ {
+  "id": "04-126v8y3",
+  "chapter": "04",
+  "topicId": "04-icmp",
+  "question": "traceroute liefert ab einem Hop nur noch * * *. Was folgt daraus?",
+  "options": [
+   "Den Rechner gibt es nicht",
+   "traceroute ist defekt",
+   "Die Route ist besonders lang",
+   "Die Route ist nicht bzw. nicht vollständig ermittelbar"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "Oft verwerfen Firewalls die Pakete oder Antworten."
+ },
+ {
+  "id": "04-ahbczi",
+  "chapter": "04",
+  "topicId": "04-icmp",
+  "question": "Wie viele Hops darf ein Ziel höchstens entfernt sein, damit IP es noch erreicht?",
+  "options": [
+   "1023",
+   "31",
+   "128",
+   "255"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "TTL ist 8 Bit. 30 ist nur die Voreinstellung von traceroute."
+ },
+ {
+  "id": "04-1ht27d",
+  "chapter": "04",
+  "topicId": "04-icmp",
+  "question": "Welche Adresse eines Routers siehst du in traceroute typischerweise?",
+  "options": [
+   "Die der Schnittstelle, auf der das Paket ankam (Absenderseite)",
+   "Seine MAC-Adresse",
+   "Die der Ausgangsschnittstelle zum Ziel",
+   "Immer seine kleinste Adresse"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "ping -R zeichnet dagegen die ausgehenden Schnittstellen auf."
+ },
+ {
+  "id": "04-16zccxp",
+  "chapter": "04",
+  "topicId": "04-frag",
+  "question": "4000 Byte Nutzdaten, MTU 1500, Header 20 Byte. Was stimmt?",
+  "options": [
+   "Letztes Fragment: 1000 Byte Nutzdaten",
+   "Letztes Fragment: 1040 Byte Nutzdaten",
+   "3 Fragmente",
+   "Offsets 0, 1480, 2960",
+   "Offsets 0, 185, 370",
+   "2 Fragmente"
+  ],
+  "correct": [
+   1,
+   2,
+   4
+  ],
+  "multi": true,
+  "explanation": "1480 + 1480 + 1040."
+ },
+ {
+  "id": "04-24kyc1",
+  "chapter": "04",
+  "topicId": "04-frag",
+  "question": "1800 Byte Nutzdaten werden zerlegt, Fragment 1 hat 1020 Byte Gesamtlänge. Was gilt für Fragment 2?",
+  "options": [
+   "Gesamtlänge 800 Byte",
+   "MF-Flag 0",
+   "MF-Flag 1",
+   "Offset 125",
+   "Offset 1000",
+   "Gesamtlänge 820 Byte"
+  ],
+  "correct": [
+   1,
+   3,
+   5
+  ],
+  "multi": true,
+  "explanation": "1000 Byte Daten im ersten, 800 + 20 im zweiten; 1000/8 = 125."
+ },
+ {
+  "id": "06-15rjops",
+  "chapter": "06",
+  "topicId": "06-ports",
+  "question": "Was muss für eine telnet-Verbindung zu einer Anwendung bekannt sein?",
+  "options": [
+   "Nichts, telnet findet das Ziel selbst",
+   "Der Programmname der Anwendung als Parameter",
+   "Die MAC-Adresse des Hosts",
+   "Port der Anwendung (außer es ist der Telnet-Standardport)",
+   "DNS-Name oder IP-Adresse des Hosts"
+  ],
+  "correct": [
+   3,
+   4
+  ],
+  "multi": true,
+  "explanation": "Adressiert wird mit IP-Adresse und Port."
+ },
+ {
+  "id": "06-53g5xd",
+  "chapter": "06",
+  "topicId": "06-ports",
+  "question": "Wozu nutzt man telnet bei anderen Diensten?",
+  "options": [
+   "Die Übertragungsrate messen",
+   "Protokollmechanismen von Hand nachvollziehen",
+   "Prüfen, ob ein Dienst korrekt funktioniert",
+   "Beliebige Dateien übertragen"
+  ],
+  "correct": [
+   1,
+   2
+  ],
+  "multi": true,
+  "explanation": "Man tippt z. B. SMTP- oder POP3-Befehle selbst."
+ },
+ {
+  "id": "07-1qaq7os",
+  "chapter": "07",
+  "topicId": "07-records",
+  "question": "Welche sind Resource-Record-Typen im DNS?",
+  "options": [
+   "DECIX",
+   "A",
+   "NSA",
+   "SOA",
+   "MX",
+   "NS"
+  ],
+  "correct": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "multi": true,
+  "explanation": "DE-CIX ist ein Internetknoten."
+ },
+ {
+  "id": "07-1m5w4dp",
+  "chapter": "07",
+  "topicId": "07-records",
+  "question": "Wofür steht SOA?",
+  "options": [
+   "Start of Alias",
+   "Server of Addresses",
+   "Start of Authority",
+   "State of Authority"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Erster Record einer Zone."
+ },
+ {
+  "id": "07-1bq4x9y",
+  "chapter": "07",
+  "topicId": "07-records",
+  "question": "Wer ist der Primary Nameserver und welche IP hat er?\n\n$ nslookup -type=SOA muster.test\nNon-authoritative answer:\nmuster.test\n  origin = ns1.muster.test\n  mail addr = admin.muster.test\n  serial = 2025041502\n  refresh = 57600\n  expire = 604800\nmuster.test  nameserver = ns1.muster.test\nmuster.test  nameserver = ns2.muster.test\nns1.muster.test  internet address = 203.0.113.10\nns2.muster.test  internet address = 203.0.113.20",
+  "options": [
+   "ns1.muster.test, 203.0.113.10",
+   "ns2.muster.test, 203.0.113.20",
+   "admin.muster.test, 203.0.113.10",
+   "muster.test, 203.0.113.1"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Der Primary steht bei origin."
+ },
+ {
+  "id": "07-4fd5zq",
+  "chapter": "07",
+  "topicId": "07-records",
+  "question": "Wie viele Secondary Nameserver hat die Zone?\n\n$ nslookup -type=SOA muster.test\nNon-authoritative answer:\nmuster.test\n  origin = ns1.muster.test\n  mail addr = admin.muster.test\n  serial = 2025041502\n  refresh = 57600\n  expire = 604800\nmuster.test  nameserver = ns1.muster.test\nmuster.test  nameserver = ns2.muster.test\nns1.muster.test  internet address = 203.0.113.10\nns2.muster.test  internet address = 203.0.113.20",
+  "options": [
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Zwei NS-Einträge, einer davon ist der Primary."
+ },
+ {
+  "id": "07-6r33p3",
+  "chapter": "07",
+  "topicId": "07-records",
+  "question": "Wie lautet die E-Mail-Adresse des Zonenverwalters?\n\n$ nslookup -type=SOA muster.test\nNon-authoritative answer:\nmuster.test\n  origin = ns1.muster.test\n  mail addr = admin.muster.test\n  serial = 2025041502\n  refresh = 57600\n  expire = 604800\nmuster.test  nameserver = ns1.muster.test\nmuster.test  nameserver = ns2.muster.test\nns1.muster.test  internet address = 203.0.113.10\nns2.muster.test  internet address = 203.0.113.20",
+  "options": [
+   "postmaster@muster.test",
+   "admin@muster.test",
+   "admin.muster@test",
+   "ns1@muster.test"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "Im SOA steht der erste Punkt für das @."
+ },
+ {
+  "id": "07-43rq04",
+  "chapter": "07",
+  "topicId": "07-records",
+  "question": "Wann wurden die Zonendaten vermutlich zuletzt geändert?\n\n$ nslookup -type=SOA muster.test\nNon-authoritative answer:\nmuster.test\n  origin = ns1.muster.test\n  mail addr = admin.muster.test\n  serial = 2025041502\n  refresh = 57600\n  expire = 604800\nmuster.test  nameserver = ns1.muster.test\nmuster.test  nameserver = ns2.muster.test\nns1.muster.test  internet address = 203.0.113.10\nns2.muster.test  internet address = 203.0.113.20",
+  "options": [
+   "02.05.2015",
+   "04.02.2025",
+   "15.04.2025",
+   "20.04.2025"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Seriennummer nach Muster JJJJMMTTnn."
+ },
+ {
+  "id": "08-1m5se60",
+  "chapter": "08",
+  "topicId": "08-aufbau",
+  "question": "Wofür steht MTA?",
+  "options": [
+   "Message Transfer Agent",
+   "Mail Telegram Agent",
+   "Mail Transport Agent",
+   "Message Transport Agent"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "MUA = Message/Mail User Agent."
+ },
+ {
+  "id": "08-d582mb",
+  "chapter": "08",
+  "topicId": "08-aufbau",
+  "question": "Welches Protokoll versendet E-Mails über das Internet?",
+  "options": [
+   "IMAP",
+   "POP3",
+   "SMTP",
+   "Telnet"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "SMTP = Simple Mail Transfer Protocol."
+ },
+ {
+  "id": "08-jl42ms",
+  "chapter": "08",
+  "topicId": "08-aufbau",
+  "question": "Welche Protokolle dienen zum Empfangen (Abholen) von E-Mails?",
+  "options": [
+   "IMAP",
+   "POP3",
+   "SMTP",
+   "Telnet"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "multi": true,
+  "explanation": "SMTP sendet und leitet weiter."
+ },
+ {
+  "id": "08-1x8aih1",
+  "chapter": "08",
+  "topicId": "08-aufbau",
+  "question": "Wovon hängt ab, in welcher Mailbox eine E-Mail wirklich landet?",
+  "options": [
+   "Vom To-Feld im Header",
+   "Vom From-Feld im Header",
+   "Von der Adresse im Umschlag (Envelope, RCPT TO)",
+   "Von einer Adresse im Nachrichtentext"
+  ],
+  "correct": [
+   2
+  ],
+  "explanation": "Der Header ist nur Anzeige."
+ },
+ {
+  "id": "08-1ab3ni7",
+  "chapter": "08",
+  "topicId": "08-aufbau",
+  "question": "Empfängeradressen in Header und Envelope: Was gilt?",
+  "options": [
+   "Sie dürfen sich unterscheiden",
+   "Sie müssen identisch sein",
+   "Sie müssen sich unterscheiden",
+   "Bei Abweichung wird die Mail nie zugestellt"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "So funktioniert zum Beispiel BCC."
+ },
+ {
+  "id": "11-h253di",
+  "chapter": "11",
+  "topicId": "11-wireshark",
+  "question": "Welche sind legale Einsatzbereiche von Wireshark?",
+  "options": [
+   "Übertragungsraten ermitteln und verändern",
+   "Paket- und Protokollformate kennenlernen",
+   "Netzanalyse zur Fehlersuche",
+   "Den gesamten Internetverkehr weltweit abhören"
+  ],
+  "correct": [
+   1,
+   2
+  ],
+  "multi": true,
+  "explanation": "Wireshark analysiert, es verändert nichts."
+ },
+ {
+  "id": "11-10t87v4",
+  "chapter": "11",
+  "topicId": "11-wireshark",
+  "question": "Kann man mit Wireshark beliebige Kommunikation des eigenen Rechners mit dem Internet mitschneiden: Sind die Inhalte dann immer lesbar?",
+  "options": [
+   "Ja, immer alles im Klartext",
+   "Kommt darauf an: mitschneiden ja, lesen nur ohne Verschlüsselung (und mit Rechten)",
+   "Nein, man sieht gar keine Pakete"
+  ],
+  "correct": [
+   1
+  ],
+  "explanation": "TLS schützt die Inhalte."
+ },
+ {
+  "id": "11-wmxx9s",
+  "chapter": "11",
+  "topicId": "11-wireshark",
+  "question": "Welche dieser Protokolle erkennt Wireshark?",
+  "options": [
+   "ARP",
+   "ISO",
+   "OSI",
+   "RFC",
+   "TCP",
+   "HTTP",
+   "IP"
+  ],
+  "correct": [
+   0,
+   4,
+   5,
+   6
+  ],
+  "multi": true,
+  "explanation": "RFC, OSI und ISO sind keine Protokolle."
+ },
+ {
+  "id": "11-1xea6uz",
+  "chapter": "11",
+  "topicId": "11-befehle",
+  "question": "Eine ping-Ausgabe zeigt 3 Antworten mit je 12000 Datenbytes. Welcher Linux-Befehl passt?",
+  "options": [
+   "ping -t 3 -s 12000 server",
+   "ping -s 3 -c 12000 server",
+   "ping -R 12000 server",
+   "ping -c 3 -s 12000 server"
+  ],
+  "correct": [
+   3
+  ],
+  "explanation": "-c Anzahl, -s Datengröße."
+ }
+]

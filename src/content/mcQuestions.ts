@@ -1,0 +1,33 @@
+// Wissensfragen pro Kapitel (Daten: questions.json). correct: Indizes der richtigen Optionen.
+import data from './questions.json';
+
+export type Chapter = string;
+export const CHAPTER_NAME: Record<string, string> = {
+  '01': 'Grundbegriffe',
+  '02': 'OSI und TCP/IP',
+  '03': 'IP, Subnetze, DHCP',
+  '04': 'Fragmentierung, ICMP, ARP',
+  '05': 'IPv6',
+  '06': 'TCP und UDP',
+  '07': 'DNS',
+  '08': 'E-Mail',
+  '09': 'LAN und Routing',
+  '10': 'Netzsicherheit',
+  '11': 'Wireshark und Befehle',
+};
+/** Kapitel der vollständigen Probeklausur */
+export const FULL_EXAM_CHAPTERS = Object.keys(CHAPTER_NAME).sort();
+
+export interface McQuestion {
+  id: string;
+  chapter: Chapter;
+  /** Thema, siehe content/topics.ts */
+  topicId: string;
+  question: string;
+  options: string[];
+  correct: number[];
+  multi?: boolean;
+  explanation: string;
+}
+
+export const mcQuestions: McQuestion[] = data;

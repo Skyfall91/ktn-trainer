@@ -1,0 +1,140 @@
+[
+ {
+  "id": "01-dienste",
+  "chapter": "01",
+  "title": "Dienste, Protokolle, Standards",
+  "slides": "Dienst, Protokoll, Schnittstelle, RFC, IETF, ICANN"
+ },
+ {
+  "id": "01-uebertragung",
+  "chapter": "01",
+  "title": "Übertragungsarten und Verbindungen",
+  "slides": "simplex/duplex, Unicast/Multicast, verbindungsorientiert"
+ },
+ {
+  "id": "02-messen",
+  "chapter": "02",
+  "title": "Übertragungszeit, RTT und Rate",
+  "slides": "Antwortzeit, Übertragungszeit, Datenrate"
+ },
+ {
+  "id": "02-schichten",
+  "chapter": "02",
+  "title": "OSI, TCP/IP und Kapselung",
+  "slides": "Schichten, PDU, SDU, Dienstprimitive, Designprinzipien"
+ },
+ {
+  "id": "03-dhcp",
+  "chapter": "03",
+  "title": "DHCP und besondere Adressen",
+  "slides": "DORA, Link-Local, Loopback, RFC 1918"
+ },
+ {
+  "id": "03-header",
+  "chapter": "03",
+  "title": "IPv4-Header und TTL",
+  "slides": "Header-Felder, TTL, Best Effort"
+ },
+ {
+  "id": "03-subnetze",
+  "chapter": "03",
+  "title": "Subnetze, Masken und CIDR",
+  "slides": "Netz-/Hostanteil, Subnetting, Supernetting"
+ },
+ {
+  "id": "04-frag",
+  "chapter": "04",
+  "title": "Fragmentierung",
+  "slides": "Identification, Flags, Offset"
+ },
+ {
+  "id": "04-icmp",
+  "chapter": "04",
+  "title": "ICMP, ping und traceroute",
+  "slides": "Echo, Time Exceeded, Pfadermittlung"
+ },
+ {
+  "id": "04-arp",
+  "chapter": "04",
+  "title": "ARP und MAC-Adressen",
+  "slides": "ARP, MAC-Aufbau, Zusammenspiel MAC/IP"
+ },
+ {
+  "id": "05-adressen",
+  "chapter": "05",
+  "title": "IPv6-Adressen",
+  "slides": "Schreibweise, Adresstypen, EUI-64"
+ },
+ {
+  "id": "05-protokolle",
+  "chapter": "05",
+  "title": "IPv6-Header, NDP und Übergang",
+  "slides": "Header, NDP, SLAAC, Dual Stack, IPsec"
+ },
+ {
+  "id": "06-tcp",
+  "chapter": "06",
+  "title": "TCP",
+  "slides": "Handshake, Quittungen, Flusskontrolle"
+ },
+ {
+  "id": "06-ports",
+  "chapter": "06",
+  "title": "Ports, UDP und Sockets",
+  "slides": "Portnummern, UDP, Socket-Aufrufe, telnet"
+ },
+ {
+  "id": "07-records",
+  "chapter": "07",
+  "title": "Resource Records und Zonen",
+  "slides": "A, AAAA, NS, MX, SOA"
+ },
+ {
+  "id": "07-aufloesung",
+  "chapter": "07",
+  "title": "Namensauflösung",
+  "slides": "Hierarchie, Caching, DNSSEC"
+ },
+ {
+  "id": "08-protokolle",
+  "chapter": "08",
+  "title": "SMTP, POP3 und IMAP",
+  "slides": "Versand und Abruf"
+ },
+ {
+  "id": "08-aufbau",
+  "chapter": "08",
+  "title": "Mail-Aufbau und Zustellung",
+  "slides": "MUA, MTA, MIME, Envelope und Header"
+ },
+ {
+  "id": "09-routing",
+  "chapter": "09",
+  "title": "Router und Routing",
+  "slides": "Routingtabelle, OSPF, BGP, NAT"
+ },
+ {
+  "id": "09-lan",
+  "chapter": "09",
+  "title": "LAN und Switching",
+  "slides": "Switch, CSMA/CD, Topologien, Spanning Tree"
+ },
+ {
+  "id": "10-sicherheit",
+  "chapter": "10",
+  "title": "Netzsicherheit",
+  "slides": "Schutzziele, Verschlüsselung, Firewall, VPN"
+ },
+ {
+  "id": "11-wireshark",
+  "chapter": "11",
+  "title": "Wireshark",
+  "slides": "Anzeige- und Mitschnittfilter, Rechtliches"
+ },
+ {
+  "id": "11-befehle",
+  "chapter": "11",
+  "title": "Befehle im Terminal",
+  "slides": "ip, ping, traceroute, nslookup, dig"
+ }
+]

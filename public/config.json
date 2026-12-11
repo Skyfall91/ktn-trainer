@@ -1,0 +1,29 @@
+{
+  "_hinweis": "Branding ohne Programmierung: Werte ändern, Datei speichern, Seite neu laden. Alle Felder sind optional.",
+  "appName": "KTN-Prüfungstrainer",
+  "title": "KTN-Prüfungstrainer",
+  "header": "hell",
+  "theme": "auto",
+  "themeSwitcher": false,
+  "colors": {
+    "brand": "#174a5b",
+    "brandContrast": "#ffffff",
+    "accent": "#0f766e"
+  },
+  "repo": "Skyfall91/ktn-trainer",
+  "branch": "main",
+  "footerLinks": [
+    {
+      "label": "Feedback",
+      "href": "#/feedback"
+    },
+    {
+      "label": "QR-Code",
+      "href": "#/teilen"
+    },
+    {
+      "label": "Quellcode (MIT)",
+      "href": "https://github.com/Skyfall91/ktn-trainer"
+    }
+  ]
+}

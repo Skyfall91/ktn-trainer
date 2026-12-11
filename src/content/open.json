@@ -1,0 +1,184 @@
+[
+ {
+  "id": "o03-1pqle2w",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Warum hat dein Rechner mehrere IP-Adressen und was bedeuten sie?",
+  "answer": "Je Schnittstelle eigene Adressen: Loopback (127.0.0.1, ::1), LAN/WLAN (private IPv4), IPv6 Link-Local (fe80::) und globale/ULA-Adressen."
+ },
+ {
+  "id": "o04-11em2ru",
+  "chapter": "04",
+  "topicId": "04-arp",
+  "question": "Wie ist eine MAC-Adresse aufgebaut und warum hat dein Rechner mehrere?",
+  "answer": "48 Bit in Hex: Herstellerteil (OUI) + Gerätenummer. Jeder Netzadapter (LAN, WLAN, virtuell) hat eine eigene."
+ },
+ {
+  "id": "o03-1uadk9e",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Wie bekommt dein Rechner seine IP-Adresse? Welche Alternativen gibt es?",
+  "answer": "DHCP (Discover, Offer, Request, ACK). Alternativen: statisch konfigurieren, Link-Local selbst wählen, bei IPv6 SLAAC."
+ },
+ {
+  "id": "o04-1h14p19",
+  "chapter": "04",
+  "topicId": "04-arp",
+  "question": "Erkläre das Zusammenspiel von MAC- und IP-Adresse: Warum reicht eine nicht?",
+  "answer": "MAC gilt nur im lokalen Netz (Schicht 2) und wechselt je Teilstrecke. IP (Schicht 3) bleibt Ende-zu-Ende und ermöglicht Routing."
+ },
+ {
+  "id": "o03-18sq9py",
+  "chapter": "03",
+  "topicId": "03-subnetze",
+  "question": "Erkläre Subnetting und den Aufbau einer Subnetzadresse.",
+  "answer": "Ein Teil der Host-Bits wird zum Netzanteil. Die Maske (/n) zeigt die Grenze; Netzadresse = IP UND Maske. Mehr Netz-Bits: mehr Netze, weniger Hosts (2^h − 2)."
+ },
+ {
+  "id": "o09-1aot1l8",
+  "chapter": "09",
+  "topicId": "09-routing",
+  "question": "Was ist die Funktion von Switch und Router?",
+  "answer": "Switch verbindet Geräte in einem Netz und leitet Frames per MAC weiter. Router verbindet Netze und leitet Pakete per IP weiter, braucht je Netz eine Adresse."
+ },
+ {
+  "id": "o11-1001klx",
+  "chapter": "11",
+  "topicId": "11-befehle",
+  "question": "Wie ermittelst du Hin- und Rückweg zu einem Rechner?",
+  "answer": "traceroute zeigt den Hinweg. ping -R zeichnet Adressen von Hin- und Rückweg auf (begrenzt auf 9). Den Rückweg kann man sonst mit traceroute von der Gegenseite messen."
+ },
+ {
+  "id": "o11-18z1ej",
+  "chapter": "11",
+  "topicId": "11-befehle",
+  "question": "Warum kann die Route zu demselben Rechner je nach verwendetem Namen anders aussehen?",
+  "answer": "Verschiedene Namen zeigen auf verschiedene Schnittstellen bzw. Netze: direkt im Labornetz ohne Zwischenrouter, über das TH-Netz mit Routern. Zeig es mit nslookup und traceroute für beide Namen."
+ },
+ {
+  "id": "o07-1ay1otw",
+  "chapter": "07",
+  "topicId": "07-aufloesung",
+  "question": "Was sind Funktion und Eigenschaften von DNS?",
+  "answer": "Verteilte, hierarchische Datenbank für Namen. Zonen mit autoritativen Servern (Primary/Secondary), Caching mit TTL, Port 53 UDP/TCP."
+ },
+ {
+  "id": "o07-64ruur",
+  "chapter": "07",
+  "topicId": "07-records",
+  "question": "Wie zeigst du Primary Nameserver, Mailserver und letzte Änderung einer Zone?",
+  "answer": "dig SOA zone (Primary und Seriennummer, oft als Datum), dig NS zone, dig MX zone. Höchste Priorität hat die kleinste MX-Zahl."
+ },
+ {
+  "id": "o11-9an03p",
+  "chapter": "11",
+  "topicId": "11-wireshark",
+  "question": "Was ist Wireshark und was darfst du damit?",
+  "answer": "Paketanalysator: schneidet Frames an einer Schnittstelle mit und zerlegt sie nach Schichten. Nur eigene oder ausdrücklich freigegebene Netze (§ 202c StGB beachten)."
+ },
+ {
+  "id": "o05-3g2sbj",
+  "chapter": "05",
+  "topicId": "05-protokolle",
+  "question": "Welche Unterschiede gibt es zwischen IPv4 und IPv6 (Größe, Header, Protokolle)?",
+  "answer": "32 gegen 128 Bit; Header 20–60 Byte mit Prüfsumme gegen feste 40 Byte ohne; ARP/Broadcast gegen NDP/Multicast; Fragmentierung nur beim Absender; Autokonfiguration. IPv6 wegen Adressknappheit."
+ },
+ {
+  "id": "o04-1jk6q2l",
+  "chapter": "04",
+  "topicId": "04-arp",
+  "question": "Wie läuft ARP ab und warum wird eine Anfrage gesendet?",
+  "answer": "Vor dem Senden im LAN fehlt die MAC zur IP (nicht im Cache). Anfrage als Broadcast „Wer hat IP x?“, Antwort als Unicast mit MAC, Eintrag im Cache."
+ },
+ {
+  "id": "o05-vjld3",
+  "chapter": "05",
+  "topicId": "05-protokolle",
+  "question": "Was macht NDP und was unterscheidet es von ARP?",
+  "answer": "Löst Nachbarn auf (Neighbor Solicitation/Advertisement), findet Router (Router Solicitation/Advertisement) und prüft Doppelte (DAD). Nutzt ICMPv6 und Multicast statt Broadcast."
+ },
+ {
+  "id": "o06-1i6xykx",
+  "chapter": "06",
+  "topicId": "06-ports",
+  "question": "Verbindungsorientiert gegen verbindungslos: Vor- und Nachteile, Beispiele?",
+  "answer": "TCP: zuverlässig, geordnet, aber Overhead und Verzögerung (Web, Mail). UDP: schnell und schlank, aber ohne Garantie (DNS, DHCP, Telefonie)."
+ },
+ {
+  "id": "o06-l22g21",
+  "chapter": "06",
+  "topicId": "06-tcp",
+  "question": "Erkläre den Three-Way-Handshake mit den Flags.",
+  "answer": "SYN (seq=x), SYN+ACK (seq=y, ack=x+1), ACK (ack=y+1). Beide Seiten stimmen Startnummern ab. FIN gehört zum Abbau, nicht zum Aufbau."
+ },
+ {
+  "id": "o04-1wu20xc",
+  "chapter": "04",
+  "topicId": "04-frag",
+  "question": "Erkläre Fragmentierung bei IPv4 und IPv6 und den Fragment Offset.",
+  "answer": "IPv4: Router/Absender zerlegen, Ziel setzt zusammen (ID, MF, Offset). Offset = Startposition der Daten / 8. IPv6: nur der Absender, über Fragment-Header; Router melden Packet Too Big."
+ },
+ {
+  "id": "o06-884goe",
+  "chapter": "06",
+  "topicId": "06-ports",
+  "question": "Was ist ein Dienst, auf welcher Ebene agiert er, und was unterscheidet ihn vom Protokoll?",
+  "answer": "Dienst = angebotene Leistung, genutzt über eine Schnittstelle; Anwendungsdienste auf Anwendungsebene, erreichbar über IP + Port. Protokoll = die Regeln, mit denen er realisiert wird."
+ },
+ {
+  "id": "o08-1eyhgly",
+  "chapter": "08",
+  "topicId": "08-aufbau",
+  "question": "Erkläre Versand und Empfang einer E-Mail.",
+  "answer": "Mailprogramm → eigener Server per SMTP → per MX-Record zum Zielserver per SMTP → Empfänger holt mit POP3 oder IMAP ab."
+ },
+ {
+  "id": "o08-1monayc",
+  "chapter": "08",
+  "topicId": "08-aufbau",
+  "question": "Wie sendest und liest du eine Mail von Hand?",
+  "answer": "telnet server 25: HELO, MAIL FROM, RCPT TO, DATA, Text, Zeile mit „.“, QUIT. telnet server 110: USER, PASS, LIST, RETR 1, QUIT."
+ },
+ {
+  "id": "o10-1ozhc8m",
+  "chapter": "10",
+  "topicId": "10-sicherheit",
+  "question": "Wozu Verschlüsselung und wie siehst du in Wireshark, ob eine Mail verschlüsselt ist?",
+  "answer": "Schützt Vertraulichkeit. Klartext: SMTP-Befehle und Inhalt lesbar (Follow TCP Stream). Verschlüsselt: nach STARTTLS bzw. von Anfang an nur TLS-Records."
+ },
+ {
+  "id": "o05-1gztgsm",
+  "chapter": "05",
+  "topicId": "05-protokolle",
+  "question": "Wie sprichst du einen IPv6-Webserver an und was kann dagegen sprechen?",
+  "answer": "Adresse in eckigen Klammern: http://[2001:db8::1]/. Geht nur, wenn Client, Netz und Server IPv6-Verbindung haben (oder Proxy/Tunnel); sonst Netz nicht erreichbar."
+ },
+ {
+  "id": "o02-1iv5q7z",
+  "chapter": "02",
+  "topicId": "02-schichten",
+  "question": "Woraus besteht ein Datenpaket und warum variiert die Größe?",
+  "answer": "Header je Schicht + Nutzdaten (+ ggf. Trailer). Größe hängt von Nutzdatenmenge, Optionen und MTU ab."
+ },
+ {
+  "id": "o03-15546g5",
+  "chapter": "03",
+  "topicId": "03-header",
+  "question": "Nenne Definition, Aufgabe und Einheit der TTL.",
+  "answer": "Feld im IP-Header, begrenzt die Lebensdauer in Hops; jeder Router zieht 1 ab, bei 0 verwerfen + ICMP Time Exceeded. Verhindert endlose Schleifen."
+ },
+ {
+  "id": "o02-1o44ix9",
+  "chapter": "02",
+  "topicId": "02-messen",
+  "question": "Wie berechnest du Übertragungszeit und -rate eines Pakets?",
+  "answer": "Rate = Paketgröße / Übertragungszeit. Aus ping: Zeit ≈ RTT/2. Auf Einheiten achten (Byte·8 = bit)."
+ },
+ {
+  "id": "o11-uikd33",
+  "chapter": "11",
+  "topicId": "11-wireshark",
+  "question": "Wie verfolgst du den Weg eines Datenpakets in Wireshark?",
+  "answer": "Mitschnitt starten, Aktion auslösen, filtern (z. B. dns, arp, tcp.port == 80): ARP → DNS → TCP-Handshake → Anfrage/Antwort; je Paket die Schichten in den Details aufklappen."
+ }
+]
