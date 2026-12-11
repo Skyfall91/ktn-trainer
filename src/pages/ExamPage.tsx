@@ -1,3 +1,7 @@
+import { archiveExam, loadArchive } from '../examArchive';
+import { PastExams } from '../components/PastExams';
+import { aiPrompt } from '../aiPrompt';
+import { AiPrompt } from '../components/AiPrompt';
 import { ErrorReportButton } from '../components/ErrorReportButton';
 import { useEffect, useMemo, useState } from 'react';
 import { CHAPTER_NAME, FULL_EXAM_CHAPTERS, type Chapter } from '../content/mcQuestions';
@@ -172,11 +176,13 @@ function useNow(active: boolean) {
   return now;
 }
 
-export function ExamPage() {
-  const [state, setState] = useState<ExamState | null>(() => loadExam());
+export function ExamPage({ archiveId }: { archiveId?: string }) {
+  const [archived] = useState(() => loadArchive().find((a) => a.id === archiveId));
+  const [state, setState] = useState<ExamState | null>(() => (archiveId ? (archived?.state ?? null) : loadExam()));
   const [confirm, setConfirm] = useState(false);
   const [step, setStep] = useState(0);
-  const items = useMemo(() => (state ? buildExam(state) : []), [state?.seed, state?.chapters.join(), state?.minutes, state?.format, state?.order, state?.avoid?.join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  const built = useMemo(() => (state ? buildExam(state) : []), [state?.seed, state?.chapters.join(), state?.minutes, state?.format, state?.order, state?.avoid?.join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  const items = useMemo(() => (archived ? built.filter((i) => archived.results[i.id]) : built), [built, archived]);
   const running = !!state && !state.submittedAt;
   const now = useNow(running);
   const timed = !!state && state.minutes > 0;
@@ -196,16 +202,17 @@ export function ExamPage() {
   }, [running, left <= 0]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const results = useMemo(
-    () => (state?.submittedAt ? items.map((i) => gradeItem(i, state.answers[i.id])) : []),
+    () => (!state?.submittedAt ? [] : items.map((i) => archived?.results[i.id] ?? gradeItem(i, state.answers[i.id]))),
     [state?.submittedAt, items], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   // Ergebnis an die Lernplattform melden (nur im SCORM-Paket aktiv)
   useEffect(() => {
-    if (!state?.submittedAt || !results.length) return;
+    if (archiveId || !state?.submittedAt || !results.length) return;
     const max = items.reduce((s, i) => s + i.points, 0);
     const got = results.reduce((s, r) => s + r.points, 0);
     reportScore(max ? (100 * got) / max : 0);
+    archiveExam({ id: `${state.seed}-${state.startedAt}`, state, results: Object.fromEntries(items.map((it, i) => [it.id, results[i]])) });
     // Ins Fortschrittsverzeichnis eintragen (einmalig je Klausur)
     const k: ExamAttempt['k'] = {};
     items.forEach((it, i) => {
@@ -244,6 +251,16 @@ export function ExamPage() {
     }
   }, [state?.submittedAt, results]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  if (archiveId && !state)
+    return (
+      <p>
+        Diese Klausur ist nicht mehr gespeichert.{' '}
+        <a href="#/pruefung" className="underline">
+          Zum Prüfungsmodus
+        </a>
+      </p>
+    );
+
   if (!state)
     return (
       <>
@@ -258,6 +275,7 @@ export function ExamPage() {
         <div className="mt-6 max-w-2xl">
           <Setup onStart={update} />
         </div>
+        <PastExams />
       </>
     );
 
@@ -325,6 +343,8 @@ export function ExamPage() {
           </ul>
         </section>
 
+        {results.some((r, k) => r.points < items[k].points) && <AiPrompt text={aiPrompt(items, results, state.answers)} />}
+
         <section className="mt-6 space-y-4">
           {items.map((item, k) => (
             <article key={item.id} className="rounded-card border border-line bg-surface p-5">
@@ -352,9 +372,15 @@ export function ExamPage() {
             </article>
           ))}
         </section>
-        <button className={`${btn} mt-6`} onClick={() => update(null)}>
+        {archiveId ? (
+          <a href="#/pruefung" className={`${btn} mt-6 inline-block no-underline`}>
+            Zurück zum Prüfungsmodus
+          </a>
+        ) : (
+          <button className={`${btn} mt-6`} onClick={() => update(null)}>
           Neue Probeklausur
         </button>
+        )}
       </>
     );
   }

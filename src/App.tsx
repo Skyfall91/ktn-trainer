@@ -47,7 +47,9 @@ function route(page?: string, id?: string): ReactNode {
     case 'praktikum':
       return <PraktikumPage />;
     case 'pruefung':
-      return <ExamPage />;
+      return <ExamPage key="neu" />;
+    case 'klausur':
+      return <ExamPage key={id} archiveId={id} />;
     case 'zufall':
       return <RandomPage />;
     case 'fehler':
@@ -67,6 +69,7 @@ const PAGE_TITLE: Record<string, string> = {
   abnahme: 'Praktikumsabnahme',
   praktikum: 'Befehle und Filter',
   pruefung: 'Prüfungsmodus',
+  klausur: 'Vergangene Klausur',
   fortschritt: 'Fortschritt',
   lernen: 'Wissensfragen lernen',
   fehler: 'Fehlertrainer',

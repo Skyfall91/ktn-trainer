@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { aiPrompt } from '../aiPrompt';
 import { buildExam, buildPool, gradeItem, type Answer, type ExamItem } from '../exam/exam';
 import { calcKinds, calcTasks, fieldRight, shortIpv6, VARIANTS } from './calc';
 import { FULL_EXAM_CHAPTERS, mcQuestions } from './mcQuestions';
@@ -57,5 +58,17 @@ describe('Prüfung', () => {
       expect(gradeItem(i, rightAnswer(i)).points, i.id).toBe(i.points);
       expect(gradeItem(i, undefined).points, i.id).toBe(0);
     }
+  });
+});
+
+describe('KI-Prompt', () => {
+  it('enthält nur die falschen Aufgaben', () => {
+    const items = buildExam({ chapters: FULL_EXAM_CHAPTERS, minutes: 60, seed: 1 });
+    const answers = Object.fromEntries(items.slice(1).map((i) => [i.id, rightAnswer(i)]));
+    const grade = (a: Record<string, Answer>) => items.map((i) => gradeItem(i, a[i.id]));
+    expect(aiPrompt(items, grade(answers), answers)).toContain('1) ');
+    expect(aiPrompt(items, grade(answers), answers)).not.toContain('2) ');
+    const all = { ...answers, [items[0].id]: rightAnswer(items[0]) };
+    expect(aiPrompt(items, grade(all), all)).toBe('');
   });
 });
