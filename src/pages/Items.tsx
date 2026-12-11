@@ -110,37 +110,35 @@ export function TfInput({ item, value, onChange }: { item: Tf; value?: (boolean 
 }
 
 export function TfReview({ item, answer, review }: { item: Tf; answer?: (boolean | null)[]; review?: boolean }) {
+  const says = (b: boolean | null) => (b === null ? 'nichts gewählt' : b ? 'trifft zu' : 'trifft nicht zu');
+  const hits = item.q.options.filter((_, i) => (answer?.[i] ?? null) === item.q.correct.includes(i)).length;
   return (
-    <div className="space-y-2 overflow-x-auto">
-      <table className="w-full border-collapse text-sm">
-        <thead>
-          <tr className="bg-bg text-left">
-            <th scope="col" className="p-2 font-semibold">Aussage</th>
-            <th scope="col" className="w-24 p-2 text-center font-semibold">stimmt</th>
-            {review && <th scope="col" className="w-24 p-2 text-center font-semibold">deine Wahl</th>}
-          </tr>
-        </thead>
-        <tbody>
-          {item.q.options.map((o, i) => {
-            const truth = item.q.correct.includes(i);
-            const mine = answer?.[i] ?? null;
-            return (
-              <tr key={i} className="border-t border-line align-top">
-                <th scope="row" className="p-2 text-left font-normal">{o}</th>
-                <td className="p-2 text-center">
-                  <strong className={truth ? 'text-ok' : 'text-bad'}>{truth ? 'richtig' : 'falsch'}</strong>
-                </td>
-                {review && (
-                  <td className="p-2 text-center">
-                    <Mark ok={mine === truth} />
-                    <span className="block text-xs text-muted">{mine === null ? 'offen' : mine ? 'richtig' : 'falsch'}</span>
-                  </td>
-                )}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+    <div className="space-y-2">
+      {review && (
+        <p className="font-semibold">
+          {hits} von {item.q.options.length} richtig bewertet
+        </p>
+      )}
+      <ul className="space-y-1">
+        {item.q.options.map((o, i) => {
+          const truth = item.q.correct.includes(i);
+          const mine = answer?.[i] ?? null;
+          const ok = mine === truth;
+          return (
+            <li key={i} className={`rounded-lg border p-2 ${!review ? 'border-line' : ok ? 'border-ok bg-ok-bg' : 'border-bad bg-bad-bg'}`}>
+              <div className="flex items-start justify-between gap-3">
+                <span className="min-w-0">{o}</span>
+                {review && <strong className={`shrink-0 text-sm ${ok ? 'text-ok' : 'text-bad'}`}>{ok ? '✓ richtig' : '✗ falsch'}</strong>}
+              </div>
+              <p className="text-sm text-muted">
+                {review && !ok && <>Du: {says(mine)} · </>}
+                {review && ok ? 'Du hast erkannt: ' : 'Lösung: '}
+                <strong className="text-ink">{says(truth)}</strong>
+              </p>
+            </li>
+          );
+        })}
+      </ul>
       <p className="text-muted">{item.q.explanation}</p>
     </div>
   );
