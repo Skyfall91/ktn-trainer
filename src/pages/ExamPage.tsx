@@ -201,6 +201,11 @@ export function ExamPage({ archiveId }: { archiveId?: string }) {
     if (running && timed && left <= 0) submit();
   }, [running, left <= 0]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Auswertung immer oben beginnen, nicht dort, wo die letzte Aufgabe stand
+  useEffect(() => {
+    if (state?.submittedAt) window.scrollTo(0, 0);
+  }, [state?.submittedAt]);
+
   const results = useMemo(
     () => (!state?.submittedAt ? [] : items.map((i) => archived?.results[i.id] ?? gradeItem(i, state.answers[i.id]))),
     [state?.submittedAt, items], // eslint-disable-line react-hooks/exhaustive-deps
@@ -310,6 +315,7 @@ export function ExamPage({ archiveId }: { archiveId?: string }) {
           </div>
         </section>
         <p className="mt-2 text-xs text-muted">* Lineare Skala ab 50 %. Keine offizielle Bewertung.</p>
+        {results.some((r, k) => r.points < items[k].points) && <AiPrompt text={aiPrompt(items, results, state.answers)} />}
         <a
           href="#/fortschritt"
           className={`mt-4 block rounded-card border-2 p-4 no-underline ${percent >= 50 ? 'border-ok bg-ok-bg' : 'border-line bg-surface'}`}
@@ -342,8 +348,6 @@ export function ExamPage({ archiveId }: { archiveId?: string }) {
             })}
           </ul>
         </section>
-
-        {results.some((r, k) => r.points < items[k].points) && <AiPrompt text={aiPrompt(items, results, state.answers)} />}
 
         <section className="mt-6 space-y-4">
           {items.map((item, k) => (
