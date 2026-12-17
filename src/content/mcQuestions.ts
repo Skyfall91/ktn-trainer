@@ -1,5 +1,6 @@
 // Wissensfragen pro Kapitel (Daten: questions.json). correct: Indizes der richtigen Optionen.
 import data from './questions.json';
+import caseData from './aufgaben/fragen/fallfragen.json';
 
 export type Chapter = string;
 export const CHAPTER_NAME: Record<string, string> = {
@@ -30,6 +31,8 @@ export interface McQuestion {
   explanation: string;
   /** Optionale Begründung je Antwortoption, in derselben Reihenfolge wie options. */
   optionFeedback?: string[];
+  /** Fallfrage, die nur bei aktivierter Ergänzung in die Probeklausur kommt. */
+  examStyle?: boolean;
 }
 
 function quotedChoices(q: McQuestion) {
@@ -49,8 +52,8 @@ function explainOption(q: McQuestion, index: number) {
   return `${option} ist hier nicht richtig. Richtig ist/sind: ${quotedChoices(q)}. ${q.explanation}`;
 }
 
-export const mcQuestions: McQuestion[] = (data as McQuestion[]).map((q) => ({
+export const mcQuestions: McQuestion[] = ([...(data as McQuestion[]), ...(caseData as McQuestion[])].map((q) => ({
   ...q,
   explanation: explainQuestion(q),
   optionFeedback: q.options.map((_, i) => q.optionFeedback?.[i] ?? explainOption(q, i)),
-}));
+})));

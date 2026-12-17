@@ -43,6 +43,7 @@ function Setup({ onStart }: { onStart: (s: ExamState) => void }) {
   const [chapters, setChapters] = useState<Chapter[]>(allChapters);
   const [minutes, setMinutes] = useState(60);
   const [order, setOrder] = useState<'chapter' | 'mixed'>('mixed');
+  const [includeCases, setIncludeCases] = useState(true);
   const online = format === 'online';
   return (
     <section className="rounded-card border border-line bg-surface p-5">
@@ -98,6 +99,13 @@ function Setup({ onStart }: { onStart: (s: ExamState) => void }) {
           </div>
         </fieldset>
       )}
+      <label className="mt-4 flex items-start gap-2">
+        <input type="checkbox" className="mt-1" checked={includeCases} onChange={(e) => setIncludeCases(e.target.checked)} />
+        <span>
+          Fallfragen in die Probeklausur aufnehmen
+          <span className="block text-sm text-muted">Zusätzliche praxisnahe Multiple-Choice-Fragen. Automatische Bewertung; Lösungen und Erklärungen erscheinen erst nach der Abgabe.</span>
+        </span>
+      </label>
       <label className="mt-4 block">
         <span className="font-semibold">Bearbeitungszeit</span>
         <select className="mt-1 block rounded-lg border border-line bg-surface px-3 py-2" value={minutes} onChange={(e) => setMinutes(Number(e.target.value))}>
@@ -120,6 +128,7 @@ function Setup({ onStart }: { onStart: (s: ExamState) => void }) {
         onClick={() =>
           onStart({
             ...(online ? { format: 'online' as const, order } : {}),
+            includeCases,
             avoid: loadSeen(),
             chapters: online ? allChapters() : chapters,
             minutes,
@@ -181,7 +190,7 @@ export function ExamPage({ archiveId }: { archiveId?: string }) {
   const [state, setState] = useState<ExamState | null>(() => (archiveId ? (archived?.state ?? null) : loadExam()));
   const [confirm, setConfirm] = useState(false);
   const [step, setStep] = useState(0);
-  const built = useMemo(() => (state ? buildExam(state) : []), [state?.seed, state?.chapters.join(), state?.minutes, state?.format, state?.order, state?.avoid?.join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  const built = useMemo(() => (state ? buildExam(state) : []), [state?.seed, state?.chapters.join(), state?.minutes, state?.format, state?.order, state?.includeCases, state?.avoid?.join()]); // eslint-disable-line react-hooks/exhaustive-deps
   const items = useMemo(() => (archived ? built.filter((i) => archived.results[i.id]) : built), [built, archived]);
   const running = !!state && !state.submittedAt;
   const now = useNow(running);

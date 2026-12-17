@@ -4,6 +4,7 @@ import { buildExam, buildPool, gradeItem, type Answer, type ExamItem } from '../
 import { calcKinds, calcTasks, fieldRight, shortIpv6, VARIANTS } from './calc';
 import { FULL_EXAM_CHAPTERS, mcQuestions } from './mcQuestions';
 import { openQuestions } from './open';
+import { abnahmeTaskPool } from './abnahmeQuiz';
 import { topicById, topics } from './topics';
 
 const rightAnswer = (i: ExamItem): Answer =>
@@ -33,6 +34,21 @@ describe('Inhalte', () => {
     expect(fieldRight({ label: '', answer: '2,5' }, ' 2.5 ms')).toBe(true);
     expect(fieldRight({ label: '', answer: '10.0.0.0' }, '10.0.0.1')).toBe(false);
   });
+
+  it('alle Abnahmeaufgaben haben eine automatisch prüfbare Antwort und Erklärung nach der Abgabe', () => {
+    const tasks = abnahmeTaskPool();
+    expect(tasks.length).toBeGreaterThan(openQuestions.length);
+    for (const task of tasks) {
+      if (task.kind === 'input') {
+        expect(task.step.acceptedInputs.length, task.id).toBeGreaterThan(0);
+        expect(task.step.explanation.length, task.id).toBeGreaterThan(20);
+      } else {
+        expect(task.question.multi, task.id).not.toBe(true);
+        expect(task.question.correct).toHaveLength(1);
+        expect(task.question.optionFeedback).toHaveLength(task.question.options.length);
+      }
+    }
+  });
 });
 
 describe('Prüfung', () => {
@@ -44,6 +60,22 @@ describe('Prüfung', () => {
       expect(items).toHaveLength(41);
       expect(new Set(items.map((i) => (i.kind === 'calc' ? i.id : i.q.id))).size).toBe(41);
       expect(buildExam({ ...online, seed }).map((i) => i.id)).toEqual(items.map((i) => i.id));
+    }
+  });
+
+  it('Fallfragen sind optional und automatisch bewertet', () => {
+    const disabled = buildExam({ ...online, seed: 77 });
+    const enabled = buildExam({ ...online, seed: 77, includeCases: true });
+    const cases = enabled.filter((i) => i.kind === 'mc' && i.q.examStyle);
+    expect(cases).toHaveLength(4);
+    expect(enabled).toHaveLength(41);
+    expect(disabled.some((i) => i.kind === 'mc' && i.q.examStyle)).toBe(false);
+    for (const item of cases) {
+      if (item.kind !== 'mc') throw new Error('Fallfrage muss Multiple Choice sein');
+      expect(item.q.correct).toHaveLength(1);
+      expect(gradeItem(item, item.q.correct).points).toBe(item.points);
+      expect(gradeItem(item, undefined).points).toBe(0);
+      expect(item.q.optionFeedback).toHaveLength(item.q.options.length);
     }
   });
 

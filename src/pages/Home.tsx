@@ -46,7 +46,7 @@ const modules: Module[] = [
   {
     title: L('Praktikumsabnahme'),
     script: L('Praktikum'),
-    text: L('Offene Fragen selbst erklären und mit der Musterantwort vergleichen.'),
+    text: L('Automatisch bewertete Multiple-Choice-Fragen und kurze Eingaben zur Abnahme.'),
     href: '#/abnahme',
   },
   {

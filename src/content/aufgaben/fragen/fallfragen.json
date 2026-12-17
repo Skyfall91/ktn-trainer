@@ -1,0 +1,211 @@
+[
+  {
+    "id": "ktn-fall-routing-prefix",
+    "chapter": "09",
+    "topicId": "09-routing",
+    "examStyle": true,
+    "question": "Ein Router kennt diese Routen: 10.40.0.0/16 über R1, 10.40.8.0/24 über R2 und 10.40.8.64/26 über R3. Ein Paket soll an 10.40.8.90. Welcher nächste Hop wird gewählt?",
+    "options": ["R1, weil die /16-Route zuerst eingetragen wurde", "R2, weil /24 die längste passende Route ist", "R3, weil die /26-Route am spezifischsten ist", "Keiner; die Zieladresse stimmt mit keiner Route überein"],
+    "correct": [2],
+    "explanation": "Router verwenden den Longest-Prefix-Match: Unter allen passenden Routen gewinnt die mit dem längsten Präfix. 10.40.8.90 liegt im Bereich 10.40.8.64–10.40.8.127 und passt damit auch zur /26-Route.",
+    "optionFeedback": ["Die Reihenfolge der Einträge entscheidet nicht. Es gilt die spezifischste passende Route.", "Die /24-Route passt, aber die ebenfalls passende /26-Route ist genauer und hat Vorrang.", "Richtig: 10.40.8.90 liegt im /26-Teilnetz 10.40.8.64/26. Deshalb gewinnt R3.", "Die Zieladresse liegt in allen drei angegebenen Netzen; ausgewählt wird die spezifischste Route."]
+  },
+  {
+    "id": "ktn-fall-subnet-27",
+    "chapter": "03",
+    "topicId": "03-subnetze",
+    "examStyle": true,
+    "question": "Ein Teilnetz wird mit /27 angegeben. Wie viele Host-Bits und nutzbare IPv4-Hostadressen hat ein solches gewöhnliches Subnetz?",
+    "options": ["5 Host-Bits und 30 nutzbare Adressen", "27 Host-Bits und 134 nutzbare Adressen", "5 Host-Bits und 32 nutzbare Adressen", "3 Host-Bits und 6 nutzbare Adressen"],
+    "correct": [0],
+    "explanation": "IPv4 hat 32 Bits. Bei /27 bleiben 32−27=5 Host-Bits. Damit gibt es 2⁵=32 Adressen; Netz- und Broadcastadresse sind nicht als gewöhnliche Hostadressen nutzbar, also 30.",
+    "optionFeedback": ["Richtig: 5 Host-Bits ergeben 32 Gesamtadressen; nach Abzug von Netz- und Broadcastadresse bleiben 30.", "27 ist die Anzahl der Netzbits. Für die nutzbaren Hosts musst du erst 32−27 rechnen.", "32 ist die Gesamtzahl im Block. Für ein gewöhnliches IPv4-Subnetz werden Netz- und Broadcastadresse abgezogen.", "Das wären 3 Host-Bits und entspräche einem /29-Netz, nicht /27."]
+  },
+  {
+    "id": "ktn-fall-subnet-addresses",
+    "chapter": "03",
+    "topicId": "03-subnetze",
+    "examStyle": true,
+    "question": "Ein Host ist mit 192.0.2.130/26 konfiguriert. Welche Netz- und Broadcastadresse gehören zu diesem Subnetz?",
+    "options": ["Netz 192.0.2.128, Broadcast 192.0.2.191", "Netz 192.0.2.130, Broadcast 192.0.2.255", "Netz 192.0.2.0, Broadcast 192.0.2.63", "Netz 192.0.2.128, Broadcast 192.0.2.255"],
+    "correct": [0],
+    "explanation": "Ein /26-Präfix hat 6 Host-Bits und eine Blockgröße von 64 Adressen im letzten Oktett. Die Bereiche beginnen bei 0, 64, 128 und 192. Die 130 liegt im Bereich 128–191.",
+    "optionFeedback": ["Richtig: Der Block 128–191 enthält 192.0.2.130; 128 ist die Netzadresse und 191 die Broadcastadresse.", "Eine Hostadresse ist nicht automatisch die Netzadresse; /26 legt den Block auf 128–191 fest.", "Der Block 0–63 ist ein anderes /26-Teilnetz und enthält die Adresse 130 nicht.", "192.0.2.255 liegt außerhalb dieses 64-Adressen-Blocks."]
+  },
+  {
+    "id": "ktn-fall-private-ip",
+    "chapter": "03",
+    "topicId": "03-header",
+    "examStyle": true,
+    "question": "Welche Aussage nennt vollständig die privaten IPv4-Adressbereiche?",
+    "options": ["10.0.0.0/8, 172.16.0.0/12 und 192.168.0.0/16", "Nur 192.168.0.0/16", "127.0.0.0/8 und 169.254.0.0/16", "Alle Adressen aus 192.0.2.0/24 und 198.51.100.0/24"],
+    "correct": [0],
+    "explanation": "Die privaten IPv4-Bereiche nach RFC 1918 sind 10.0.0.0/8, 172.16.0.0/12 und 192.168.0.0/16. Loopback, Link-Local und Dokumentationsbereiche haben andere Zwecke.",
+    "optionFeedback": ["Richtig: Das sind genau die drei reservierten privaten IPv4-Adressblöcke.", "192.168.0.0/16 ist privat, aber es gibt zusätzlich 10.0.0.0/8 und 172.16.0.0/12.", "127.0.0.0/8 ist Loopback und 169.254.0.0/16 ist Link-Local; beide sind keine privaten RFC-1918-Blöcke.", "192.0.2.0/24 und 198.51.100.0/24 sind Dokumentationsnetze, keine privaten RFC-1918-Blöcke."]
+  },
+  {
+    "id": "ktn-fall-arp-gateway",
+    "chapter": "04",
+    "topicId": "04-arp",
+    "examStyle": true,
+    "question": "Ein Rechner mit 10.4.2.20/24 sendet an 10.4.8.30. Die Route führt über das Gateway 10.4.2.1. Welche MAC-Adresse fragt der Rechner im lokalen Ethernet zuerst per ARP ab?",
+    "options": ["Die MAC-Adresse des entfernten Zielrechners 10.4.8.30", "Die MAC-Adresse des Gateways 10.4.2.1", "Die MAC-Adresse des DNS-Servers", "Keine; ARP ermittelt die MAC-Adresse über Router hinweg"],
+    "correct": [1],
+    "explanation": "Das Ziel liegt außerhalb des lokalen /24-Netzes. Der Rechner sendet den Ethernet-Frame an den nächsten Hop, also das Gateway, und benötigt deshalb dessen MAC-Adresse. Die IP-Zieladresse im Paket bleibt 10.4.8.30.",
+    "optionFeedback": ["Der entfernte Host ist nicht direkt im lokalen Ethernet erreichbar; seine MAC wird hier nicht per ARP gesucht.", "Richtig: Für den lokalen Frame braucht der Rechner die MAC des nächsten Hops 10.4.2.1.", "DNS löst Namen in IP-Adressen auf und ist für diesen Ethernet-Nächsten-Hop nicht zuständig.", "ARP ist auf das lokale Layer-2-Netz beschränkt; Router leiten IP-Pakete zwischen Netzen weiter."]
+  },
+  {
+    "id": "ktn-fall-arp-broadcast",
+    "chapter": "04",
+    "topicId": "04-arp",
+    "examStyle": true,
+    "question": "Zwei Rechner befinden sich im selben IPv4-Subnetz. Der Sender hat die MAC-Adresse des Ziels nicht im ARP-Cache. Was geschieht als Nächstes?",
+    "options": ["Der Sender sendet eine ARP-Anfrage als Ethernet-Broadcast und fragt nach der MAC zur Ziel-IP", "Der Sender sendet eine DNS-Anfrage an die Ziel-MAC", "Der Sender fragt den Standardgateway nach der Ziel-MAC, obwohl das Ziel lokal ist", "Der Sender ersetzt die unbekannte MAC durch die Ziel-IP"],
+    "correct": [0],
+    "explanation": "Bei einem lokalen Ziel ermittelt ARP die zugehörige MAC-Adresse. Die Anfrage wird als Broadcast im lokalen Layer-2-Netz gesendet; der Rechner mit der gesuchten IP antwortet mit seiner MAC-Adresse.",
+    "optionFeedback": ["Richtig: ARP fragt lokal per Broadcast nach der MAC-Adresse, die zur IPv4-Zieladresse gehört.", "DNS bearbeitet Namensauflösung und liefert keine Ethernet-MAC-Adressen.", "Bei einem lokalen Ziel wird direkt die Ziel-MAC gesucht; das Gateway wird dafür nicht benötigt.", "IP- und MAC-Adressen gehören zu unterschiedlichen Protokollschichten und sind nicht austauschbar."]
+  },
+  {
+    "id": "ktn-fall-dhcp-dora",
+    "chapter": "03",
+    "topicId": "03-dhcp",
+    "examStyle": true,
+    "question": "Ein neuer Client erhält automatisch eine IPv4-Konfiguration. Welche Reihenfolge beschreibt den üblichen DHCPv4-Ablauf?",
+    "options": ["Discover → Offer → Request → Acknowledge", "Offer → Discover → Acknowledge → Request", "Request → Discover → Offer → Acknowledge", "Discover → Request → Acknowledge → Offer"],
+    "correct": [0],
+    "explanation": "DORA bezeichnet die vier Nachrichten: Der Client sucht Server (Discover), ein Server bietet eine Konfiguration an (Offer), der Client fordert ein Angebot an (Request), und der Server bestätigt (Acknowledge/ACK).",
+    "optionFeedback": ["Richtig: DORA steht für Discover, Offer, Request und Acknowledge.", "Ein Offer ist eine Antwort auf den Discover; es kann nicht vor der Server-Suche kommen.", "Der Client sendet zuerst Discover, weil er zu Beginn noch keine passende Konfiguration kennt.", "Der Server sendet das Offer vor der Client-Anforderung und bestätigt anschließend den Request."]
+  },
+  {
+    "id": "ktn-fall-tcp-handshake",
+    "chapter": "06",
+    "topicId": "06-tcp",
+    "examStyle": true,
+    "question": "In einem Mitschnitt sendet der Client SYN mit Sequenznummer 5000. Der Server antwortet mit SYN/ACK, Sequenznummer 8000 und ACK 5001. Welche Bestätigung muss der Client im dritten Paket senden?",
+    "options": ["ACK 8001", "ACK 8000", "ACK 5000", "SYN/ACK 5001"],
+    "correct": [0],
+    "explanation": "Der Client bestätigt die SYN-Sequenznummer des Servers. Ein SYN belegt jeweils eine Sequenznummer: Auf 8000 folgt deshalb die Bestätigung 8001. Der Client verwendet im dritten Paket selbst die nächste Sequenznummer 5001.",
+    "optionFeedback": ["Richtig: Der Server startete mit 8000; der SYN verbraucht eine Sequenznummer, daher bestätigt der Client 8001.", "ACK 8000 würde die SYN-Sequenznummer noch nicht bestätigen.", "5000 ist die Sequenznummer des Client-SYN und beantwortet nicht die Server-Sequenznummer.", "Das dritte Paket ist ein ACK vom Client, kein weiterer SYN/ACK des Servers."]
+  },
+  {
+    "id": "ktn-fall-tcp-syn-sequence",
+    "chapter": "06",
+    "topicId": "06-tcp",
+    "examStyle": true,
+    "question": "Ein Client sendet SYN mit Seq=12000. Der Server antwortet SYN/ACK mit Seq=900 und Ack=12001. Welche Bedeutung hat Ack=12001?",
+    "options": ["Der Server bestätigt den SYN des Clients; SYN zählt eine Sequenznummer", "Der Server bestätigt 12001 Datenbytes", "Der Client hat bereits das dritte Paket gesendet", "Der Server teilt damit seinen eigenen Startwert mit"],
+    "correct": [0],
+    "explanation": "Das ACK-Feld nennt die nächste erwartete Sequenznummer. Da SYN eine Sequenznummer belegt, erwartet der Server nach Seq=12000 die Nummer 12001. Es sagt nicht, dass so viele Nutzdaten übertragen wurden.",
+    "optionFeedback": ["Richtig: Der Server bestätigt den Verbindungswunsch mit der nächsten erwarteten Nummer 12001.", "Das ACK-Feld bezeichnet eine Sequenzposition, nicht automatisch die Zahl übertragener Nutzdatenbytes.", "Das dritte Paket wäre das ACK des Clients; hier sehen wir die Antwort des Servers im zweiten Schritt.", "Der eigene Startwert des Servers steht im Seq-Feld, hier also 900."]
+  },
+  {
+    "id": "ktn-fall-fragment-offset",
+    "chapter": "04",
+    "topicId": "04-frag",
+    "examStyle": true,
+    "question": "Ein IPv4-Fragment zeigt im Header das Fragment-Offset-Feld mit dem Wert 91. An welcher Byteposition beginnt seine Nutzlast im ursprünglichen IP-Datagramm?",
+    "options": ["Byte 91", "Byte 728", "Byte 7280", "Das Feld ist bereits in Bytes angegeben"],
+    "correct": [1],
+    "explanation": "Das IPv4-Fragment-Offset wird in Einheiten von acht Bytes angegeben. 91 × 8 = 728; dort beginnt die Fragmentnutzlast relativ zum ursprünglichen IP-Nutzdatenbereich.",
+    "optionFeedback": ["Das Feld ist nicht direkt ein Byteoffset; multipliziere den Wert mit acht.", "Richtig: 91 × 8 Bytes ergibt einen Start bei Byte 728.", "Hier wurde der Umrechnungsfaktor fälschlich mit 80 statt mit 8 angesetzt.", "Das IPv4-Offset-Feld zählt 8-Byte-Blöcke und nicht einzelne Bytes."]
+  },
+  {
+    "id": "ktn-fall-ipv4-df",
+    "chapter": "04",
+    "topicId": "04-frag",
+    "examStyle": true,
+    "question": "Ein IPv4-Paket ist größer als die MTU des nächsten Links. Im Header ist DF=1 gesetzt. Wie reagiert der Router typischerweise?",
+    "options": ["Er fragmentiert das Paket trotzdem in kleinere IPv4-Fragmente", "Er verwirft das Paket und meldet die benötigte MTU per ICMP zurück", "Er setzt DF auf 0 und fragmentiert unbemerkt", "Er sendet nur den IPv4-Header weiter"],
+    "correct": [1],
+    "explanation": "DF bedeutet Don't Fragment. Der Router darf das Paket nicht fragmentieren. Passt es nicht auf den Link, wird es verworfen; gewöhnlich wird ICMP Destination Unreachable, Fragmentation Needed (Typ 3, Code 4) zurückgesendet.",
+    "optionFeedback": ["DF=1 verbietet dem Router die IPv4-Fragmentierung.", "Richtig: Das zu große Paket wird verworfen und eine ICMP-Meldung kann die Path-MTU mitteilen.", "Router ändern das DF-Bit nicht eigenmächtig, um die Fragmentierung zu erzwingen.", "Ein IPv4-Paket wird nicht durch Entfernen seiner Nutzdaten weitergeleitet."]
+  },
+  {
+    "id": "ktn-fall-ipv6-fragmentation",
+    "chapter": "05",
+    "topicId": "05-protokolle",
+    "examStyle": true,
+    "question": "Ein IPv6-Paket ist für einen Link zu groß. Welche Aussage zur Fragmentierung ist richtig?",
+    "options": ["Jeder Router zerlegt es automatisch wie bei IPv4", "Der Router verwirft es und kann ICMPv6 Packet Too Big senden; der sendende Host passt die Paketgröße an", "IPv6 kennt grundsätzlich keine Rückmeldung zur MTU", "Der Empfänger fragmentiert das Paket vor der Zustellung"],
+    "correct": [1],
+    "explanation": "IPv6-Router fragmentieren weitergeleitete Pakete nicht. Sie verwerfen ein zu großes Paket und senden typischerweise ICMPv6 Packet Too Big. Die Quelle kann danach kleinere Pakete senden oder selbst den Fragment Extension Header verwenden.",
+    "optionFeedback": ["IPv6-Router fragmentieren weitergeleitete Pakete nicht.", "Richtig: Der Router meldet die MTU, und die Quelle reagiert darauf.", "Die Path-MTU-Rückmeldung erfolgt über ICMPv6 Packet Too Big.", "Die Fragmentierung muss an der Quelle stattfinden; der Empfänger setzt Fragmente wieder zusammen."]
+  },
+  {
+    "id": "ktn-fall-dns-mx",
+    "chapter": "07",
+    "topicId": "07-records",
+    "examStyle": true,
+    "question": "Die DNS-Zone example.test veröffentlicht MX-Einträge: Mail A mit Preference 20 und Mail B mit Preference 5. Welcher Server wird bevorzugt versucht?",
+    "options": ["Mail A, weil 20 größer als 5 ist", "Mail B, weil der kleinere Preference-Wert bevorzugt wird", "Beide zwingend parallel", "Keiner; MX-Einträge enthalten die IP-Adresse des Mailservers"],
+    "correct": [1],
+    "explanation": "Bei MX-Einträgen bedeutet ein kleinerer Preference-Wert höhere Priorität. Der sendende Mailserver versucht daher zunächst Mail B; bei Nichterreichbarkeit kann er auf einen Eintrag mit höherem Wert ausweichen.",
+    "optionFeedback": ["Bei MX-Preference ist ein größerer Wert eine niedrigere Priorität.", "Richtig: Preference 5 ist niedriger und wird deshalb bevorzugt.", "Die Prioritätswerte geben eine Reihenfolge vor; paralleler Versand ist nicht zwingend.", "Ein MX-Eintrag nennt einen Mailhost. Dessen IP wird anschließend separat aufgelöst."]
+  },
+  {
+    "id": "ktn-fall-wireshark-syn-filter",
+    "chapter": "11",
+    "topicId": "11-wireshark",
+    "examStyle": true,
+    "question": "Du möchtest in einer bereits aufgezeichneten Wireshark-Datei nur TCP-SYN-Pakete ohne gesetztes ACK anzeigen. Welcher Display-Filter passt?",
+    "options": ["tcp.flags.syn == 1 && tcp.flags.ack == 0", "tcp port 80", "host tcp && syn", "ip.proto == 6 && tcp.payload == 1"],
+    "correct": [0],
+    "explanation": "Wireshark-Display-Filter verwenden Feldnamen. tcp.flags.syn == 1 verlangt gesetztes SYN; tcp.flags.ack == 0 schließt Pakete mit gesetztem ACK aus. Zusammen findet man so typischerweise SYN-Pakete zum Verbindungsstart.",
+    "optionFeedback": ["Richtig: Beide Flag-Bedingungen treffen die gewünschte Kombination im Display-Filter.", "Das ist eine typische Capture-Filter-Schreibweise und beschränkt auf Port 80, nicht auf SYN ohne ACK.", "Die Filterelemente sind keine gültige Wireshark-Display-Filter-Syntax.", "ip.proto == 6 wählt TCP, aber tcp.payload == 1 prüft nicht die SYN- und ACK-Flags."]
+  },
+  {
+    "id": "ktn-fall-wireshark-filter-types",
+    "chapter": "11",
+    "topicId": "11-wireshark",
+    "examStyle": true,
+    "question": "Vor dem Mitschnitt sollen bereits auf der Capture-Ebene nur Pakete des TCP-Ports 80 erfasst werden. Welche Eingabe ist dafür passend?",
+    "options": ["tcp port 80", "tcp.port == 80", "http.response.code", "frame contains 80"],
+    "correct": [0],
+    "explanation": "Capture-Filter verwenden die BPF-Syntax und bestimmen, welche Pakete überhaupt gespeichert werden. tcp port 80 ist dafür passend. Display-Filter wie tcp.port == 80 blenden Pakete erst nach der Aufnahme ein oder aus.",
+    "optionFeedback": ["Richtig: tcp port 80 ist ein BPF-Capture-Filter für Verkehr mit TCP-Port 80.", "Das ist ein Wireshark-Display-Filter und kein BPF-Capture-Filter.", "Dieser Display-Filter sucht HTTP-Antworten nach Statuscode und ist kein Capture-Filter für Port 80.", "Die Suche nach Bytes mit dem Wert 80 identifiziert keinen TCP-Port zuverlässig."]
+  },
+  {
+    "id": "ktn-fall-traceroute",
+    "chapter": "04",
+    "topicId": "04-icmp",
+    "examStyle": true,
+    "question": "Bei traceroute antworten mehrere Zwischenrouter mit ICMP Time Exceeded. Beim letzten Hop erscheint nur ein Timeout. Welche Schlussfolgerung ist am zuverlässigsten?",
+    "options": ["Der letzte Router ist sicher ausgefallen", "Die Antwort oder Probe kann gefiltert werden; der Timeout beweist allein keinen Ausfall des Zielsystems", "Der Weg endet zwingend am letzten Router, der geantwortet hat", "ICMP Time Exceeded bedeutet, dass der TCP-Handshake erfolgreich war"],
+    "correct": [1],
+    "explanation": "Traceroute erhöht schrittweise die TTL beziehungsweise Hop Limit. Zwischenrouter melden deren Ablauf oft mit ICMP. Ein Timeout kann durch Filterung, Rate-Limits oder ausbleibende Antwort entstehen und beweist allein nicht, dass das Ziel oder der Pfad ausgefallen ist.",
+    "optionFeedback": ["Ein fehlender Reply kann auch durch Filterung oder Rate-Limits entstehen.", "Richtig: Ein Timeout ist fehlende Antwort, kein eindeutiger Beweis für einen Ausfall.", "Der Datenverkehr kann über weitere Router laufen, die keine Antwort zurücksenden.", "ICMP Time Exceeded meldet einen abgelaufenen Hop-Zähler; es bestätigt keinen TCP-Aufbau."]
+  },
+  {
+    "id": "ktn-fall-tls-visibility",
+    "chapter": "10",
+    "topicId": "10-sicherheit",
+    "examStyle": true,
+    "question": "Ein Wireshark-Mitschnitt zeigt eine HTTPS-Verbindung. Ohne TLS-Schlüssel oder Entschlüsselung sind IP-Adressen, TCP-Ports und Paketgrößen sichtbar, der HTTP-Pfad aber nicht. Warum?",
+    "options": ["TLS verschlüsselt die Anwendungsdaten, während äußere Netzwerk- und Transportheader für die Weiterleitung sichtbar bleiben", "HTTPS verschlüsselt auch die Ethernet-MAC-Adressen", "Wireshark kann grundsätzlich keine TCP-Verbindungen anzeigen", "Der HTTP-Pfad wird immer als DNS-Abfrage übertragen"],
+    "correct": [0],
+    "explanation": "TLS schützt den Inhalt der Anwendungskommunikation. IP- und TCP-Header bleiben für Zustellung und Transport sichtbar; Ethernet-Adressen sind im jeweiligen lokalen Frame sichtbar. Der konkrete HTTP-Pfad liegt normalerweise innerhalb der verschlüsselten Nutzdaten.",
+    "optionFeedback": ["Richtig: Die Nutzdaten sind durch TLS geschützt, während äußere Header weiter für die Übertragung gebraucht werden.", "TLS verschlüsselt nicht die Ethernet-Header; diese gelten nur für den lokalen Link.", "Wireshark kann TCP-Verbindungen analysieren, auch wenn Teile der Nutzdaten verschlüsselt sind.", "DNS kann den Hostnamen auflösen, aber nicht allgemein den HTTP-Pfad einer Anfrage übertragen."]
+  },
+  {
+    "id": "ktn-fall-encapsulation",
+    "chapter": "02",
+    "topicId": "02-schichten",
+    "examStyle": true,
+    "question": "Ein Webclient sendet eine HTTP-Anfrage über TCP/IP und Ethernet. Welche Reihenfolge beschreibt die Kapselung von innen nach außen?",
+    "options": ["HTTP → TCP → IP → Ethernet", "Ethernet → IP → HTTP → TCP", "IP → HTTP → Ethernet → TCP", "TCP → Ethernet → IP → HTTP"],
+    "correct": [0],
+    "explanation": "Die Anwendung erstellt HTTP-Daten. TCP ergänzt den Transportheader, IP ergänzt den Netzwerkheader, und Ethernet verpackt das IP-Paket für den lokalen Link. Auf dem Empfangsweg wird diese Kapselung wieder schichtweise entfernt.",
+    "optionFeedback": ["Richtig: Die Nutzdaten beginnen bei HTTP; TCP, IP und Ethernet kapseln sie nacheinander ein.", "Das beschreibt keine Kapselung von innen nach außen; Ethernet ist die äußere Link-Schicht.", "HTTP gehört oberhalb von TCP und kann nicht zwischen IP und Ethernet liegen.", "TCP kapselt nicht Ethernet ein; Ethernet steht außen um das IP-Paket."]
+  },
+  {
+    "id": "ktn-fall-return-path",
+    "chapter": "11",
+    "topicId": "11-wireshark",
+    "examStyle": true,
+    "question": "Im Mitschnitt steht zuerst ein TCP-Paket vom Client-Port 51500 an Server-Port 443. Kurz darauf folgt ein Paket von Server-Port 443 an Client-Port 51500 mit ACK gesetzt. Was zeigt die zweite Richtung?",
+    "options": ["Den Rückverkehr vom Server zum Client derselben TCP-Verbindung", "Eine neue Verbindung vom Client zum Server", "Eine DNS-Antwort, weil Port 443 nur DNS verwendet", "Einen Ethernet-Broadcast ohne IP-Ziel"],
+    "correct": [0],
+    "explanation": "Bei TCP ist der Rückweg an den vertauschten Quell- und Zielports sowie der Gegenrichtung der IP-Adressen erkennbar. ACK signalisiert eine Bestätigung. Für eine sichere Zuordnung kann man den Stream beziehungsweise beide Endpunkte betrachten.",
+    "optionFeedback": ["Richtig: Quelle und Ziel sind gegenüber dem ersten Paket vertauscht; das ist Server-zu-Client-Verkehr.", "Die zweite Richtung geht vom Server-Port zum Client-Port und ist somit nicht neu Client-zu-Server.", "DNS nutzt normalerweise Port 53; Port 443 ist typischerweise HTTPS.", "Die Angaben beschreiben TCP und Ports, keinen Ethernet-Broadcast."]
+  }
+]

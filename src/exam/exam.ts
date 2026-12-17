@@ -18,6 +18,8 @@ export interface ExamConfig {
   format?: 'online';
   /** Online-Test: Fragen nach Kapiteln oder gemischt */
   order?: 'chapter' | 'mixed';
+  /** Automatisch bewertete Fallfragen als Teil der Probeklausur aufnehmen. */
+  includeCases?: boolean;
   /** zuletzt benutzte Aufgaben (älteste zuerst), damit sie nicht ständig wiederkommen */
   avoid?: string[];
   chapters: Chapter[];
@@ -79,7 +81,7 @@ function shuffleAnswers(q: McQuestion, r: () => number): McQuestion {
 
 /* ---------------- Zusammenstellung ---------------- */
 
-export const tableCandidates = mcQuestions.filter((q) => q.multi && q.options.length >= 4);
+export const tableCandidates = mcQuestions.filter((q) => q.multi && q.options.length >= 4 && !q.examStyle);
 
 const mcItem = (q: McQuestion, points = q.multi ? 2 : 1): ExamItem => ({ kind: 'mc', id: `mc:${q.id}`, chapter: q.chapter, points, q });
 const tfItem = (q: McQuestion): ExamItem => ({ kind: 'tf', id: `tf:${q.id}`, chapter: q.chapter, points: 2, q });
@@ -108,13 +110,17 @@ export function buildExam(cfg: ExamConfig): ExamItem[] {
   });
   const tables = fresh(tableCandidates.filter((q) => has(q.chapter)), n(online ? 5 : 4), r, (q) => `mc:${q.id}`, seen);
   const used = new Set(tables.map((q) => q.id));
+  const cases = cfg.includeCases
+    ? fresh(mcQuestions.filter((q) => q.examStyle && has(q.chapter)), n(4), r, (q) => `mc:${q.id}`, seen)
+    : [];
+  cases.forEach((q) => used.add(q.id));
 
   // Wissensfragen reihum nach Gewicht der Kapitel
-  const total = Math.max(1, n(online ? 41 : 25) - (online ? calc.length + tables.length : 0));
+  const total = Math.max(1, n(online ? 41 : 25) - (online ? calc.length + tables.length : 0) - cases.length);
   const queues = cfg.chapters.map((c) => ({
     c,
     quota: (WEIGHT[c] ?? 1) - tables.filter((q) => q.chapter === c).length - calc.filter((i) => i.chapter === c).length,
-    list: fresh(mcQuestions.filter((q) => q.chapter === c && !used.has(q.id)), 999, r, (q) => `mc:${q.id}`, seen),
+    list: fresh(mcQuestions.filter((q) => q.chapter === c && !q.examStyle && !used.has(q.id)), 999, r, (q) => `mc:${q.id}`, seen),
   }));
   const chosen: McQuestion[] = [];
   while (chosen.length < total && queues.some((q) => q.list.length)) {
@@ -126,6 +132,7 @@ export function buildExam(cfg: ExamConfig): ExamItem[] {
 
   const items = [
     ...chosen.map((q) => mcItem(shuffleAnswers(q, r), online ? 2 : undefined)),
+    ...cases.map((q) => mcItem(shuffleAnswers(q, r), online ? 2 : undefined)),
     ...tables.map((q) => tfItem(shuffleAnswers(q, r))),
     ...calc,
   ];

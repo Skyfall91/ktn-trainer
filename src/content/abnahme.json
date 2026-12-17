@@ -120,7 +120,7 @@
   },
   {
     "id": "ab-default-gateway",
-    "chapter": "03",
+    "chapter": "09",
     "topicId": "09-routing",
     "question": "Was ist das Default-Gateway, und wie findest du heraus, ob ein Ziel über dieses Gateway erreicht wird?",
     "answer": "Ein Host prüft die Routingtabelle und verwendet die passendste Route, also das längste passende Präfix. 1. Gibt es eine spezifische Route zum Ziel, wird diese verwendet. 2. Nur wenn keine spezifischere Route passt, greift die Default-Route. 3. Der Eintrag zeigt nächsten Hop und Ausgangsinterface. Die Default-Route lautet 0.0.0.0/0 bei IPv4 und ::/0 bei IPv6.",
@@ -512,7 +512,7 @@
   },
   {
     "id": "ab-tls-wireshark",
-    "chapter": "08",
+    "chapter": "10",
     "topicId": "10-sicherheit",
     "question": "Was kannst du in einem verschlüsselten TLS-Mitschnitt noch erkennen, und was bleibt ohne Sitzungsschlüssel verborgen?",
     "answer": "In einem TLS-Mitschnitt bleiben IP-Adressen, Ports, Paketgrößen und Zeitpunkte sichtbar. Teile des Handshakes können je nach TLS-Version und Konfiguration ebenfalls sichtbar sein. Der Anwendungsinhalt bleibt ohne passende Sitzungsschlüssel verschlüsselt. Bei STARTTLS sieht man zunächst den Klartextdialog und danach TLS; bei implizitem TLS beginnt die Verbindung direkt verschlüsselt. Verschlüsselung allein beweist nicht, dass der Server vertrauenswürdig ist.",
