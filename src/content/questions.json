@@ -488,7 +488,7 @@
   "id": "03-ptl831",
   "chapter": "03",
   "topicId": "03-subnetze",
-  "question": "Netz 192.168.178.0/24: Wie viele Hosts sind adressierbar?",
+  "question": "Netz 192.0.2.0/24: Wie viele Hosts sind adressierbar?",
   "options": [
    "126",
    "254",
@@ -520,12 +520,12 @@
   "id": "03-1ct4voe",
   "chapter": "03",
   "topicId": "03-subnetze",
-  "question": "Welche Netzadresse hat 139.6.65.190/26?",
+  "question": "Welche Netzadresse hat 198.51.100.190/26?",
   "options": [
-   "139.6.65.0",
-   "139.6.65.128",
-   "139.6.65.192",
-   "139.6.65.64"
+   "198.51.100.0",
+   "198.51.100.128",
+   "198.51.100.192",
+   "198.51.100.64"
   ],
   "correct": [
    1
@@ -536,7 +536,7 @@
   "id": "03-shckfs",
   "chapter": "03",
   "topicId": "03-subnetze",
-  "question": "Liegen 192.168.1.100 und 192.168.1.200 bei /25 im selben Subnetz?",
+  "question": "Liegen 198.51.100.100 und 198.51.100.200 bei /25 im selben Subnetz?",
   "options": [
    "Nein",
    "Nur mit gleichem Gateway ja",
@@ -600,7 +600,7 @@
   "id": "03-e38nzg",
   "chapter": "03",
   "topicId": "03-subnetze",
-  "question": "Welche Klasse hat 139.6.10.199 (historisch)?",
+  "question": "Welche Klasse hat 172.20.10.199 (historisch)?",
   "options": [
    "Klasse A",
    "Klasse B",
@@ -2173,9 +2173,9 @@
   "question": "Welcher Filter ist ein Mitschnittfilter (Capture Filter)?",
   "options": [
    "arp.opcode == 2",
-   "ip.addr == 192.168.178.1",
+   "ip.addr == 192.0.2.1",
    "tcp.flags.syn == 1",
-   "host 192.168.178.1"
+   "host 192.0.2.1"
   ],
   "correct": [
    3
@@ -2543,7 +2543,7 @@
   "id": "03-12op1qg",
   "chapter": "03",
   "topicId": "03-subnetze",
-  "question": "Ein ISP erhält das Klasse-A-Netz 57.0.0.0. Wie viele Einzeladressen kann er (ohne Subnetze) vergeben?",
+  "question": "Ein isoliertes Übungsnetz nutzt 10.0.0.0/8. Wie viele Einzeladressen hat es ohne weitere Unterteilung?",
   "options": [
    "2^8 − 2",
    "2^24",
@@ -2562,7 +2562,7 @@
   "id": "03-yvy5sq",
   "chapter": "03",
   "topicId": "03-subnetze",
-  "question": "Er vergibt aus 57.0.0.0 nur Einzeladressen ohne Subnetze. Welche Maske nutzen die Kunden?",
+  "question": "Ohne weitere Unterteilung: Welche Maske gilt für das 10.0.0.0/8-Übungsnetz?",
   "options": [
    "/8",
    "255.0.0.255",
@@ -2580,7 +2580,7 @@
   "id": "03-1751eht",
   "chapter": "03",
   "topicId": "03-subnetze",
-  "question": "Aus einem Klasse-A-Netz sollen 11 Großkunden je ein eigenes Subnetz bekommen. Welche Aussagen stimmen?",
+  "question": "Ein /8-Übungsnetz soll in Subnetze für 11 Gruppen geteilt werden. Welche Aussagen stimmen?",
   "options": [
    "5 Subnetze bleiben übrig",
    "Mindestens 16 gleich große Subnetze",
@@ -2617,38 +2617,38 @@
   "id": "03-ewos7",
   "chapter": "03",
   "topicId": "03-subnetze",
-  "question": "57.0.0.0/8 wird in zwei Subnetze geteilt. Welche Adressen liegen im unteren (kleineren)?",
+  "question": "10.0.0.0/8 wird in zwei gleich große Subnetze geteilt. Welche Adressen liegen im unteren Subnetz?",
   "options": [
-   "57.127.200.5",
-   "57.128.0.1",
-   "57.12.9.1",
-   "57.201.9.1"
+   "10.127.200.5",
+   "10.128.0.1",
+   "10.12.9.1",
+   "10.201.9.1"
   ],
   "correct": [
    0,
    2
   ],
   "multi": true,
-  "explanation": "Geteilt wird zwischen 57.127.x.x und 57.128.x.x."
+  "explanation": "Geteilt wird zwischen 10.127.x.x und 10.128.x.x."
  },
  {
   "id": "03-d6lyss",
   "chapter": "03",
   "topicId": "03-subnetze",
-  "question": "57.0.0.0/8 wird in zwei Subnetze geteilt. Welche Adressen liegen im oberen (größeren)?",
+  "question": "10.0.0.0/8 wird in zwei gleich große Subnetze geteilt. Welche Adressen liegen im oberen Subnetz?",
   "options": [
-   "57.130.9.1",
-   "57.127.255.1",
-   "57.255.0.7",
-   "58.130.0.1",
-   "57.84.9.1"
+   "10.130.9.1",
+   "10.127.255.1",
+   "10.255.0.7",
+   "11.130.0.1",
+   "10.84.9.1"
   ],
   "correct": [
    0,
    2
   ],
   "multi": true,
-  "explanation": "Oberes Subnetz: 57.128.0.0/9."
+  "explanation": "Oberes Subnetz: 10.128.0.0/9."
  },
  {
   "id": "03-vy0iwa",
@@ -2658,10 +2658,10 @@
   "options": [
    "127.0.0.2",
    "0.0.0.0",
-   "110.220.133.244",
+   "203.0.113.244",
    "10.20.30",
    "194.256.133.144",
-   "10.20.30.40"
+   "198.51.100.40"
   ],
   "correct": [
    2,

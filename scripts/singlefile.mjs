@@ -1,5 +1,5 @@
-// Fasst dist/ zu einer einzigen Datei zusammen, die per Doppelklick läuft (kein Server nötig).
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+// Packt die Oberfläche in eine HTML-Datei und legt benötigte Beispiele daneben ab.
+import { cpSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const dist = new URL('../dist/', import.meta.url);
 const assets = readdirSync(new URL('assets/', dist));
@@ -16,4 +16,5 @@ const html = readFileSync(new URL('index.html', dist), 'utf8')
   .replace(/\s*<link rel="icon"[^>]*>/, '')
   .replace('</body>', () => `<script type="module">${js}</script>\n  </body>`);
 writeFileSync(new URL('../KTN-Trainer.html', import.meta.url), html);
-console.log(`KTN-Trainer.html: ${Math.round(html.length / 1024)} kB`);
+cpSync(new URL('examples/', dist), new URL('../examples/', import.meta.url), { recursive: true });
+console.log(`KTN-Trainer.html + examples/: ${Math.round(html.length / 1024)} kB HTML`);

@@ -4,181 +4,181 @@
   "chapter": "03",
   "topicId": "03-subnetze",
   "question": "An einem einzigen Gerät findest du viele IP-Adressen. Woher kommen sie und wofür ist jede da?",
-  "answer": "Je Schnittstelle eigene Adressen: Loopback (127.0.0.1, ::1), LAN/WLAN (private IPv4), IPv6 Link-Local (fe80::) und globale/ULA-Adressen."
+  "answer": "Ein Gerät kann mehrere IP-Adressen haben, weil jede Netzschnittstelle ihre eigene Konfiguration besitzt. Loopback-Adressen (127.0.0.1 und ::1) führen zurück zum gleichen Gerät; LAN- oder WLAN-Adressen dienen der Kommunikation über diese Schnittstelle. IPv6-Link-Local-Adressen aus fe80::/10 gelten nur auf dem lokalen Link; ULA- und globale Adressen haben andere Gültigkeitsbereiche. Ordne jede Adresse über Interface, Präfix und Routingtabelle zu."
  },
  {
   "id": "o04-11em2ru",
   "chapter": "04",
   "topicId": "04-arp",
   "question": "Wie ist eine MAC-Adresse aufgebaut und warum hat dein Rechner mehrere?",
-  "answer": "48 Bit in Hex: Herstellerteil (OUI) + Gerätenummer. Jeder Netzadapter (LAN, WLAN, virtuell) hat eine eigene."
+  "answer": "Eine Ethernet-MAC-Adresse ist normalerweise 48 Bit lang und wird hexadezimal geschrieben. Die ersten Bits können einen Herstellerbereich bezeichnen; lokal verwaltete oder zufällig erzeugte MAC-Adressen sind Ausnahmen. LAN, WLAN und virtuelle Adapter sind getrennte Schnittstellen und können daher unterschiedliche MAC-Adressen besitzen."
  },
  {
   "id": "o03-1uadk9e",
   "chapter": "03",
   "topicId": "03-subnetze",
   "question": "Wie bekommt dein Rechner seine IP-Adresse? Welche Alternativen gibt es?",
-  "answer": "DHCP (Discover, Offer, Request, ACK). Alternativen: statisch konfigurieren, Link-Local selbst wählen, bei IPv6 SLAAC."
+  "answer": "DHCP vergibt eine zeitlich befristete Konfiguration, zum Beispiel Adresse, Netzmaske, Gateway, DNS-Server und Lease-Dauer. Der IPv4-Ablauf heißt DORA: 1. Discover sucht einen Server. 2. Offer bietet eine Adresse an. 3. Request fordert dieses Angebot an. 4. Acknowledge bestätigt es. Alternativen sind eine manuelle statische Konfiguration und bei IPv6 unter anderem SLAAC."
  },
  {
   "id": "o04-1h14p19",
   "chapter": "04",
   "topicId": "04-arp",
   "question": "Wozu braucht ein Netz Hardwareadressen und IP-Adressen nebeneinander? Zeige es am Weg eines Pakets.",
-  "answer": "MAC gilt nur im lokalen Netz (Schicht 2) und wechselt je Teilstrecke. IP (Schicht 3) bleibt Ende-zu-Ende und ermöglicht Routing."
+  "answer": "IP-Adressen bringen ein Paket über mehrere Netze zum Ziel; MAC-Adressen liefern es auf dem jeweiligen lokalen Link an den nächsten Knoten. 1. Der Host prüft, ob das Ziel im eigenen Subnetz liegt. 2. Für ein entferntes Ziel adressiert er den Ethernet-Frame an das Gateway. 3. Jeder Router baut für den nächsten Link einen neuen Frame. Die IP-Zieladresse bleibt dabei grundsätzlich gleich; NAT kann sie verändern."
  },
  {
   "id": "o03-18sq9py",
   "chapter": "03",
   "topicId": "03-subnetze",
   "question": "Erkläre Subnetting und den Aufbau einer Subnetzadresse.",
-  "answer": "Ein Teil der Host-Bits wird zum Netzanteil. Die Maske (/n) zeigt die Grenze; Netzadresse = IP UND Maske. Mehr Netz-Bits: mehr Netze, weniger Hosts (2^h − 2)."
+  "answer": "IPv4 hat 32 Bit. Das Präfix /n legt fest, wie viele davon zum Netz gehören; 32−n Bits bleiben für den Host. 1. Wandle das Präfix in eine Maske um. 2. IP UND Maske ergibt die Netzadresse. 3. Für die Broadcast-Adresse werden alle Host-Bits auf 1 gesetzt. In einem gewöhnlichen Subnetz sind 2^h−2 Adressen nutzbar, weil Netz- und Broadcast-Adresse reserviert sind; /31 und /32 sind Sonderfälle."
  },
  {
   "id": "o09-1aot1l8",
   "chapter": "09",
   "topicId": "09-routing",
   "question": "Was ist die Funktion von Switch und Router?",
-  "answer": "Switch verbindet Geräte in einem Netz und leitet Frames per MAC weiter. Router verbindet Netze und leitet Pakete per IP weiter, braucht je Netz eine Adresse."
+  "answer": "Ein Switch lernt MAC-Adressen und leitet Ethernet-Frames innerhalb eines lokalen Netzes weiter. Ein Router verbindet IP-Netze und wählt anhand seiner Routingtabelle den nächsten Hop. Ein Router braucht für jedes direkt angeschlossene Netz ein passendes Interface. Ein Switch kann auch eine Management-IP besitzen, ohne dadurch seine Layer-2-Weiterleitung zu verlieren."
  },
  {
   "id": "o11-1001klx",
   "chapter": "11",
   "topicId": "11-befehle",
   "question": "Wie ermittelst du Hin- und Rückweg zu einem Rechner?",
-  "answer": "traceroute zeigt den Hinweg. ping -R zeichnet Adressen von Hin- und Rückweg auf (begrenzt auf 9). Den Rückweg kann man sonst mit traceroute von der Gegenseite messen."
+  "answer": "Für den Hinweg zeigt traceroute Router, indem es Probes mit schrittweise erhöhter TTL sendet. Für eine Rückweg-Ansicht kann ping -R die IPv4-Record-Route-Option verwenden; sie bietet nur wenige Plätze und wird häufig nicht vollständig unterstützt. Ein gewöhnlicher traceroute beweist keinen Rückweg. Am zuverlässigsten vergleicht man eine Messung aus der Gegenrichtung oder eine im Labor vorgegebene Methode. Timeouts sind kein sicherer Beweis für einen Ausfall."
  },
  {
   "id": "o11-18z1ej",
   "chapter": "11",
   "topicId": "11-befehle",
   "question": "Warum kann die Route zu demselben Rechner je nach verwendetem Namen anders aussehen?",
-  "answer": "Verschiedene Namen zeigen auf verschiedene Schnittstellen bzw. Netze: direkt im Labornetz ohne Zwischenrouter, über das TH-Netz mit Routern. Zeig es mit nslookup und traceroute für beide Namen."
+  "answer": "Zuerst beide Namen in IP-Adressen auflösen, zum Beispiel mit getent hosts oder nslookup. Danach für jedes Ziel die Route beziehungsweise traceroute-Ausgabe vergleichen. Verschiedene Namen können auf unterschiedliche Schnittstellen oder Netze zeigen. Entscheidend sind die tatsächlich aufgelöste Adresse und die passende Routingtabelle, nicht die Schreibweise des Namens allein."
  },
  {
   "id": "o07-1ay1otw",
   "chapter": "07",
   "topicId": "07-aufloesung",
   "question": "Was sind Funktion und Eigenschaften von DNS?",
-  "answer": "Verteilte, hierarchische Datenbank für Namen. Zonen mit autoritativen Servern (Primary/Secondary), Caching mit TTL, Port 53 UDP/TCP."
+  "answer": "DNS ist eine verteilte, hierarchische Datenbank, die Namen und andere Daten über Resource Records verknüpft. Ein rekursiver Resolver sucht eine Antwort für den Client und speichert sie passend zur TTL zwischen. Ein autoritativer Nameserver liefert die verbindlichen Daten seiner Zone; Primary und Secondary halten die Zonendaten bereit. DNS nutzt typischerweise UDP-Port 53 und bei Bedarf auch TCP-Port 53."
  },
  {
   "id": "o07-64ruur",
   "chapter": "07",
   "topicId": "07-records",
   "question": "Wie zeigst du Primary Nameserver, Mailserver und letzte Änderung einer Zone?",
-  "answer": "dig SOA zone (Primary und Seriennummer, oft als Datum), dig NS zone, dig MX zone. Höchste Priorität hat die kleinste MX-Zahl."
+  "answer": "Verwende getrennte Abfragen: 1. dig SOA example.test zeigt unter anderem Primary und Seriennummer. 2. dig NS example.test listet zuständige Nameserver. 3. dig MX example.test nennt Mailserver und Präferenzwerte. Bei mehreren MX-Einträgen wird der kleinere Präferenzwert zuerst versucht. Die Domain ist hier nur ein Beispiel."
  },
  {
   "id": "o11-9an03p",
   "chapter": "11",
   "topicId": "11-wireshark",
   "question": "Was ist Wireshark und was darfst du damit?",
-  "answer": "Paketanalysator: schneidet Frames an einer Schnittstelle mit und zerlegt sie nach Schichten. Nur eigene oder ausdrücklich freigegebene Netze (§ 202c StGB beachten)."
+  "answer": "Wireshark zeichnet Pakete an einer ausgewählten Schnittstelle auf und dekodiert bekannte Protokolle. In der Paketliste findest du Zeit, Quelle, Ziel, Protokoll und Länge; die Detailansicht zeigt die Felder jeder Schicht; die Byte-Ansicht zeigt den Rohinhalt. Für Übungen nur freigegebene Systeme und Mitschnitte verwenden und die Laborordnung einhalten."
  },
  {
   "id": "o05-3g2sbj",
   "chapter": "05",
   "topicId": "05-protokolle",
   "question": "Welche Unterschiede gibt es zwischen IPv4 und IPv6 (Größe, Header, Protokolle)?",
-  "answer": "32 gegen 128 Bit; Header 20–60 Byte mit Prüfsumme gegen feste 40 Byte ohne; ARP/Broadcast gegen NDP/Multicast; Fragmentierung nur beim Absender; Autokonfiguration. IPv6 wegen Adressknappheit."
+  "answer": "IPv4-Adressen haben 32 Bit, IPv6-Adressen 128 Bit. Der IPv4-Header ist mindestens 20 und höchstens 60 Byte lang und hat eine Header-Prüfsumme; der IPv6-Basisheader ist fest 40 Byte lang und hat keine. IPv6 verwendet Hop Limit statt TTL und Next Header statt Protocol. ARP und Broadcast gehören zu IPv4; IPv6 verwendet NDP und Multicast. IPv6-Router fragmentieren nicht; der Absender kann einen Fragment-Erweiterungsheader verwenden."
  },
  {
   "id": "o04-1jk6q2l",
   "chapter": "04",
   "topicId": "04-arp",
   "question": "Wie läuft ARP ab und warum wird eine Anfrage gesendet?",
-  "answer": "Vor dem Senden im LAN fehlt die MAC zur IP (nicht im Cache). Anfrage als Broadcast „Wer hat IP x?“, Antwort als Unicast mit MAC, Eintrag im Cache."
+  "answer": "1. Der Host prüft zuerst seinen ARP-Cache. 2. Fehlt die Zuordnung, sendet er eine ARP-Anfrage als lokalen Broadcast: Wer hat diese IPv4-Adresse? 3. Der passende Host antwortet normalerweise gezielt mit seiner MAC-Adresse. 4. Der Anfragende speichert die Zuordnung zeitlich begrenzt. Für ein entferntes Ziel wird die MAC des nächsten Routers aufgelöst, nicht die MAC des entfernten Hosts."
  },
  {
   "id": "o05-vjld3",
   "chapter": "05",
   "topicId": "05-protokolle",
   "question": "Was macht NDP und was unterscheidet es von ARP?",
-  "answer": "Löst Nachbarn auf (Neighbor Solicitation/Advertisement), findet Router (Router Solicitation/Advertisement) und prüft Doppelte (DAD). Nutzt ICMPv6 und Multicast statt Broadcast."
+  "answer": "NDP ist Teil von ICMPv6. Neighbor Solicitation und Neighbor Advertisement lösen Nachbarn auf; Router Solicitation und Router Advertisement helfen bei Router- und Präfixinformationen. Duplicate Address Detection prüft vor der Verwendung einer IPv6-Adresse, ob sie auf dem Link schon belegt ist. Dafür nutzt IPv6 Multicast statt Broadcast."
  },
  {
   "id": "o06-1i6xykx",
   "chapter": "06",
   "topicId": "06-ports",
   "question": "Verbindungsorientiert gegen verbindungslos: Vor- und Nachteile, Beispiele?",
-  "answer": "TCP: zuverlässig, geordnet, aber Overhead und Verzögerung (Web, Mail). UDP: schnell und schlank, aber ohne Garantie (DNS, DHCP, Telefonie)."
+  "answer": "TCP baut eine Verbindung auf, nummeriert Daten, bestätigt Empfang und kann verlorene Segmente erneut senden. Das hilft bei zuverlässiger und geordneter Übertragung, kostet aber zusätzliche Pakete und Zeit. UDP sendet einzelne Datagramme ohne diese Zustell- und Reihenfolgegarantien. DNS, DHCP und Echtzeitverkehr können UDP verwenden; die Anwendung entscheidet, welche Eigenschaften sie braucht."
  },
  {
   "id": "o06-l22g21",
   "chapter": "06",
   "topicId": "06-tcp",
   "question": "Erkläre den Three-Way-Handshake mit den Flags.",
-  "answer": "Zuerst SYN mit eigener Startnummer x, dann antwortet die Gegenseite mit SYN und ACK (eigene Nummer y, Quittung x+1), zuletzt folgt ein ACK mit y+1. So kennen beide die Startnummern. FIN wird erst beim Abbau genutzt."
+  "answer": "Der TCP-Dreifach-Handshake läuft so: 1. Client → Server: SYN mit Startsequenznummer x. 2. Server → Client: SYN und ACK, eigene Startnummer y und Bestätigung x+1. 3. Client → Server: ACK mit Bestätigung y+1. SYN eröffnet die Verbindung; ACK bestätigt die jeweils andere Startnummer. FIN gehört zum geordneten Verbindungsabbau, RST bricht abrupt ab.\n\nFür einen echten eigenen Wireshark-Mitschnitt startest du im Trainer-Ordner den mitgelieferten Server mit python3 public/examples/loopback-server.py. Er lauscht ausschließlich auf 127.0.0.1:18080 und liefert eine feste Antwort. Wähle in Wireshark die Loopback-Schnittstelle (macOS lo0, Linux lo) und starte die Aufnahme mit tcp port 18080. Während die Aufnahme läuft, löst curl http://127.0.0.1:18080/demo den TCP-Aufbau aus. Danach stoppst du die Aufnahme und verwendest als Anzeigefilter tcp.port == 18080. Prüfe, dass zuerst SYN, SYN/ACK und ACK erscheinen. Die Eingaben in der Trainer-Simulation werden nur verglichen und nicht gestartet. Wenn keine Loopback-Aufnahme verfügbar ist, öffne den verlinkten synthetischen PCAP."
  },
  {
   "id": "o04-1wu20xc",
   "chapter": "04",
   "topicId": "04-frag",
   "question": "Erkläre Fragmentierung bei IPv4 und IPv6 und den Fragment Offset.",
-  "answer": "IPv4: Router/Absender zerlegen, Ziel setzt zusammen (ID, MF, Offset). Offset = Startposition der Daten / 8. IPv6: nur der Absender, über Fragment-Header; Router melden Packet Too Big."
+  "answer": "Bei IPv4 kann ein Datagramm in Fragmente geteilt werden; das Ziel setzt sie wieder zusammen. 1. Identification ordnet Fragmente zusammen mit Quell-/Zieladresse und Protokoll zu. 2. MF=1 bedeutet, dass weitere Fragmente folgen; das letzte hat MF=0. 3. Der Fragment Offset zählt 8-Byte-Blöcke, also Byteposition = Offset × 8. Bei IPv6 fragmentiert nur der Absender; Router melden ein zu großes Paket mit ICMPv6 Packet Too Big."
  },
  {
   "id": "o06-884goe",
   "chapter": "06",
   "topicId": "06-ports",
   "question": "Was ist ein Dienst, auf welcher Ebene agiert er, und was unterscheidet ihn vom Protokoll?",
-  "answer": "Dienst = angebotene Leistung, genutzt über eine Schnittstelle; Anwendungsdienste auf Anwendungsebene, erreichbar über IP + Port. Protokoll = die Regeln, mit denen er realisiert wird."
+  "answer": "Ein Dienst ist die angebotene Funktion, zum Beispiel Webzugriff oder Namensauflösung. Ein Protokoll legt fest, welche Nachrichten und Regeln die Partner dafür verwenden. Eine Schnittstelle beschreibt, wie eine Anwendung den Dienst anspricht. Bei TCP/IP ordnen Ports eingehende Transportdaten einem Dienst oder Prozess auf dem Host zu; eine Portnummer allein ist keine vollständige Adresse."
  },
  {
   "id": "o08-1eyhgly",
   "chapter": "08",
   "topicId": "08-aufbau",
   "question": "Erkläre Versand und Empfang einer E-Mail.",
-  "answer": "Mailprogramm → eigener Server per SMTP → per MX-Record zum Zielserver per SMTP → Empfänger holt mit POP3 oder IMAP ab."
+  "answer": "1. Ein Mailprogramm (MUA) übergibt die Nachricht per SMTP an einen Mailserver (MTA). 2. Der sendende Server fragt den MX-Record der Empfängerdomain ab. 3. Er übermittelt die Nachricht per SMTP an den zuständigen Zielserver. 4. Der Empfänger liest das Postfach typischerweise mit IMAP oder POP3. SMTP transportiert Nachrichten; IMAP und POP3 greifen auf das Postfach zu."
  },
  {
   "id": "o08-1monayc",
   "chapter": "08",
   "topicId": "08-aufbau",
   "question": "Wie sendest und liest du eine Mail von Hand?",
-  "answer": "telnet server 25: HELO, MAIL FROM, RCPT TO, DATA, Text, Zeile mit „.“, QUIT. telnet server 110: USER, PASS, LIST, RETR 1, QUIT."
+  "answer": "Ein vereinfachter SMTP-Dialog: 1. Verbindung zum freigegebenen Übungsserver aufbauen. 2. EHLO senden. 3. MAIL FROM und RCPT TO setzen. 4. DATA starten. 5. Header, Leerzeile und Nachrichtentext eingeben. 6. Eine einzelne Punktzeile beendet den Inhalt; QUIT beendet die Sitzung. Ein POP3-Abruf kann USER, PASS, LIST und RETR enthalten. Nur Testkonten und Laborserver verwenden, da unverschlüsselte Befehle lesbar sein können."
  },
  {
   "id": "o10-1ozhc8m",
   "chapter": "10",
   "topicId": "10-sicherheit",
   "question": "Wozu Verschlüsselung und wie siehst du in Wireshark, ob eine Mail verschlüsselt ist?",
-  "answer": "Schützt Vertraulichkeit. Klartext: SMTP-Befehle und Inhalt lesbar (Follow TCP Stream). Verschlüsselt: nach STARTTLS bzw. von Anfang an nur TLS-Records."
+  "answer": "Verschlüsselung schützt den Nachrichteninhalt auf dem Übertragungsweg. Bei unverschlüsseltem SMTP können Befehle und Inhalt in Follow TCP Stream lesbar sein. Bei STARTTLS sieht man zunächst den Klartextdialog und danach TLS-Datensätze; bei einer von Anfang an verschlüsselten Verbindung fehlt dieser Klartextanfang. IP-Adressen, Ports, Zeitpunkte und Größen bleiben oft sichtbar. Ohne passende Sitzungsschlüssel ist der Anwendungsinhalt nicht als Klartext lesbar."
  },
  {
   "id": "o05-1gztgsm",
   "chapter": "05",
   "topicId": "05-protokolle",
   "question": "Wie sprichst du einen IPv6-Webserver an und was kann dagegen sprechen?",
-  "answer": "Adresse in eckigen Klammern: http://[2001:db8::1]/. Geht nur, wenn Client, Netz und Server IPv6-Verbindung haben (oder Proxy/Tunnel); sonst Netz nicht erreichbar."
+  "answer": "Ein IPv6-Literal in einer URL steht in eckigen Klammern, zum Beispiel http://[2001:db8::1]/. Die Klammern trennen die Doppelpunkte der IPv6-Adresse vom optionalen Port. Die Verbindung funktioniert nur, wenn Client, Netz und Server IPv6 durchgängig unterstützen oder ein geeigneter Proxy beziehungsweise Tunnel eingesetzt wird."
  },
  {
   "id": "o02-1iv5q7z",
   "chapter": "02",
   "topicId": "02-schichten",
   "question": "Woraus besteht ein Datenpaket und warum variiert die Größe?",
-  "answer": "Header je Schicht + Nutzdaten (+ ggf. Trailer). Größe hängt von Nutzdatenmenge, Optionen und MTU ab."
+  "answer": "Beim Senden kapselt jede Schicht die Daten der höheren Schicht in eine eigene Protokolldateneinheit: Anwendungsdaten, Transportsegment, IP-Datagramm und Link-Layer-Frame. Jede Schicht kann einen Header ergänzen; die Sicherungsschicht kann zusätzlich einen Trailer verwenden. Die Gesamtgröße hängt von Nutzdaten, Headern, Optionen und der MTU des Links ab. Frame-Länge und IP-Gesamtlänge sind deshalb nicht immer identisch."
  },
  {
   "id": "o03-15546g5",
   "chapter": "03",
   "topicId": "03-header",
   "question": "Nenne Definition, Aufgabe und Einheit der TTL.",
-  "answer": "Die TTL steht im IP-Header und zählt in Hops. Router verringern sie jeweils um eins; erreicht sie null, wird verworfen und per ICMP Time Exceeded gemeldet. So kreist kein Paket ewig."
+  "answer": "TTL ist ein 8-Bit-Feld im IPv4-Header und wird pro Router mindestens um eins verringert. Es ist heute praktisch ein Hop-Zähler, keine echte Sekundenangabe. Erreicht der Wert null, verwirft der Router das Paket und kann ICMP Time Exceeded senden. So können Pakete nicht unbegrenzt in einer Routing-Schleife kreisen. In IPv6 heißt das entsprechende Feld Hop Limit."
  },
  {
   "id": "o02-1o44ix9",
   "chapter": "02",
   "topicId": "02-messen",
   "question": "Wie berechnest du Übertragungszeit und -rate eines Pakets?",
-  "answer": "Rate = Paketgröße / Übertragungszeit. Aus ping: Zeit ≈ RTT/2. Auf Einheiten achten (Byte·8 = bit)."
+  "answer": "Datenrate = Datenmenge ÷ Zeit; Übertragungszeit = Datenmenge ÷ Datenrate. Für bit/s muss eine Größe in Byte zuerst mit acht multipliziert werden. ping misst gewöhnlich die Round-Trip Time (Hin- und Rückweg samt Verarbeitung und Warteschlangen). RTT/2 ist nur eine grobe Schätzung der Einweglaufzeit, wenn beide Wege ähnlich sind."
  },
  {
   "id": "o11-uikd33",
   "chapter": "11",
   "topicId": "11-wireshark",
   "question": "Wie verfolgst du den Weg eines Datenpakets in Wireshark?",
-  "answer": "Mitschnitt starten, Aktion auslösen, filtern (z. B. dns, arp, tcp.port == 80): ARP → DNS → TCP-Handshake → Anfrage/Antwort; je Paket die Schichten in den Details aufklappen."
+  "answer": "1. Mitschnitt an einer erlaubten Schnittstelle starten. 2. Eine klar definierte Aktion auslösen. 3. Mit einem Anzeigefilter wie dns, arp oder tcp.stream eq 0 eingrenzen. 4. Die Paketliste nach Zeit und Endpunkten ordnen. 5. In den Paketdetails Ethernet, IP, TCP/UDP und Anwendung aufklappen. So lässt sich zum Beispiel DNS-Auflösung, TCP-Handshake und anschließender Datenaustausch nachvollziehen."
  }
 ]

@@ -69,7 +69,12 @@ function fresh<T>(list: T[], n: number, r: () => number, key: (t: T) => string, 
 function shuffleAnswers(q: McQuestion, r: () => number): McQuestion {
   const order = pick(q.options.map((_, i) => i), q.options.length, r);
   const newIndex = new Map(order.map((oldIndex, i) => [oldIndex, i]));
-  return { ...q, options: order.map((i) => q.options[i]), correct: q.correct.map((i) => newIndex.get(i)!).sort((a, b) => a - b) };
+  return {
+    ...q,
+    options: order.map((i) => q.options[i]),
+    correct: q.correct.map((i) => newIndex.get(i)!).sort((a, b) => a - b),
+    optionFeedback: q.optionFeedback ? order.map((i) => q.optionFeedback![i]) : undefined,
+  };
 }
 
 /* ---------------- Zusammenstellung ---------------- */

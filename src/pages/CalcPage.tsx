@@ -120,7 +120,7 @@ function Practice({ kind }: { kind: CalcKind }) {
 }
 
 export function SubnetTool() {
-  const [text, setText] = useState('192.168.178.42/24');
+  const [text, setText] = useState('198.51.100.42/24');
   const m = text.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
   const parts = m?.slice(1).map(Number);
   const valid = !!parts && parts.slice(0, 4).every((x) => x <= 255) && parts[4] <= 32;

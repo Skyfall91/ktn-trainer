@@ -58,7 +58,16 @@ export function McReview({ item, answer, review }: { item: Mc; answer?: number[]
           return (
             <div key={i} className={`flex items-start gap-3 rounded-lg border p-2 ${right ? 'border-ok bg-ok-bg' : ticked ? 'border-bad bg-bad-bg' : 'border-line'}`}>
               <input type={item.q.multi ? 'checkbox' : 'radio'} disabled readOnly checked={ticked} className="mt-1" aria-label={`${o}${ticked ? ', deine Auswahl' : ''}`} />
-              <span className="min-w-0 flex-1">{o}</span>
+          <span className="min-w-0 flex-1">
+            {o}
+            {review && ticked && right && <span className="mt-1 block text-sm text-ok">Richtig ausgewählt. {item.q.optionFeedback?.[i] ?? item.q.explanation}</span>}
+            {review && right && !ticked && <span className="mt-1 block text-sm text-bad">Diese richtige Antwort hat gefehlt. {item.q.optionFeedback?.[i] ?? item.q.explanation}</span>}
+            {review && ticked && !right && (
+              <span className="mt-1 block text-sm text-bad">
+                Diese Auswahl passt hier nicht. {item.q.optionFeedback?.[i] ?? item.q.explanation}
+              </span>
+            )}
+          </span>
               <span className="w-20 shrink-0 text-right">
                 {ticked && <Mark ok={right} />}
                 {!ticked && right && <span className="text-xs font-semibold text-bad">fehlt</span>}
@@ -200,6 +209,12 @@ export function CalcSolution({ task, answer, review }: { task: CalcTask; answer?
               {f.unit ? ` ${f.unit}` : ''}
             </strong>
             {review && !fieldRight(f, answer?.[i]) && <span className="text-muted">(deine Eingabe: {answer?.[i] || '–'})</span>}
+            {review && !fieldRight(f, answer?.[i]) && (
+              <span className="text-sm text-bad">
+                Deine Eingabe passt hier nicht. Richtig ist {f.answer}{f.unit ? ' ' + f.unit : ''}.
+              </span>
+            )}
+            {review && fieldRight(f, answer?.[i]) && <span className="text-sm text-ok">Deine Eingabe stimmt.</span>}
           </li>
         ))}
       </ul>

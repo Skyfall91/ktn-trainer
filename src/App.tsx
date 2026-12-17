@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { config } from './config';
 import { Layout } from './components/Layout';
 import { AbnahmeList, AbnahmePage } from './pages/AbnahmePage';
+import { AbnahmeSimulationPage } from './pages/AbnahmeSimulationPage';
 import { CalcList, CalcPage, SubnetTool } from './pages/CalcPage';
 import { ExamPage } from './pages/ExamPage';
 import { FeedbackPage } from './pages/FeedbackPage';
@@ -39,7 +40,7 @@ function route(page?: string, id?: string): ReactNode {
     case 'rechner':
       return <SubnetTool />;
     case 'abnahme':
-      return id ? <AbnahmePage key={id} id={id} /> : <AbnahmeList />;
+      return id === 'simulation' ? <AbnahmeSimulationPage /> : id ? <AbnahmePage key={id} id={id} /> : <AbnahmeList />;
     case 'feedback':
       return <FeedbackPage />;
     case 'teilen':

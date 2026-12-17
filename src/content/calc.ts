@@ -75,7 +75,12 @@ export const calcKinds: CalcKind[] = [
     text: 'Aus IP-Adresse und Präfix Maske, Netz, Broadcast und Hostzahl bestimmen.',
     make: (r) => {
       const prefix = int(r, 18, 29);
-      const ip = ipNumber(one(r, [10, 139, 172, 192]), int(r, 1, 254), int(r, 1, 254), int(r, 1, 254));
+      const privateRange = one(r, ['10/8', '172.16/12', '192.168/16']);
+      const ip = privateRange === '10/8'
+        ? ipNumber(10, int(r, 0, 255), int(r, 0, 255), int(r, 1, 254))
+        : privateRange === '172.16/12'
+          ? ipNumber(172, int(r, 16, 31), int(r, 0, 255), int(r, 1, 254))
+          : ipNumber(192, 168, int(r, 0, 255), int(r, 1, 254));
       const mask = maskOf(prefix);
       const net = (ip & mask) >>> 0;
       const bc = (net | ~mask) >>> 0;
@@ -103,7 +108,7 @@ export const calcKinds: CalcKind[] = [
       const count = base === 24 ? int(r, 3, 7) : int(r, 3, 20);
       const bits = Math.ceil(Math.log2(count));
       const prefix = base + bits;
-      const net = base === 8 ? ipNumber(int(r, 20, 99), 0, 0, 0) : base === 16 ? ipNumber(139, int(r, 1, 200), 0, 0) : ipNumber(192, 168, int(r, 1, 200), 0);
+      const net = base === 8 ? ipNumber(10, 0, 0, 0) : base === 16 ? ipNumber(172, 20, 0, 0) : ipNumber(192, 0, 2, 0);
       const size = 2 ** (32 - prefix);
       const nr = int(r, 2, count);
       const start = (net + (nr - 1) * size) >>> 0;
@@ -135,9 +140,9 @@ export const calcKinds: CalcKind[] = [
       const direct = 'direkt (ARP nach B)';
       const gateway = 'über das Gateway (ARP nach dem Router)';
       return {
-        text: `Host A: 192.168.${c}.${a}, Host B: 192.168.${c}.${b}, beide mit Präfix /${prefix}.`,
+        text: `Host A: 198.51.100.${c}.${a}, Host B: 198.51.100.${c}.${b}, beide mit Präfix /${prefix}.`,
         fields: [
-          { label: 'Netzadresse von A', answer: `192.168.${c}.${block}` },
+          { label: 'Netzadresse von A', answer: `198.51.100.${c}.${block}` },
           { label: 'Wie erreicht A den Host B?', answer: same ? direct : gateway, options: [direct, gateway] },
         ],
         solution: `Blockgröße ${size}: A liegt im Block ${block}–${block + size - 1}, B (.${b}) ${same ? 'ebenfalls' : 'außerhalb'}.`,

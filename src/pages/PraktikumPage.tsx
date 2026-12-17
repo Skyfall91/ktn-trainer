@@ -41,7 +41,7 @@ const GROUPS: { title: string; rows: [string, string][] }[] = [
     title: 'Wireshark: Anzeigefilter',
     rows: [
       ['dns · icmp · arp · smtp · pop', 'nach Protokoll'],
-      ['ip.addr == 192.168.178.1', 'Pakete von oder an diese Adresse'],
+      ['ip.addr == 192.0.2.1', 'Pakete von oder an diese Adresse'],
       ['tcp.port == 25', 'ein TCP-Port'],
       ['tcp.flags.syn == 1 && tcp.flags.ack == 0', 'nur Verbindungsanfragen'],
       ['ip.flags.mf == 1 || ip.frag_offset > 0', 'Fragmente'],
@@ -50,7 +50,7 @@ const GROUPS: { title: string; rows: [string, string][] }[] = [
   {
     title: 'Wireshark: Mitschnittfilter',
     rows: [
-      ['host 192.168.178.1', 'nur Verkehr mit diesem Host'],
+      ['host 192.0.2.1', 'nur Verkehr mit diesem Host'],
       ['port 53', 'nur DNS'],
       ['icmp or arp', 'nur ICMP und ARP'],
     ],

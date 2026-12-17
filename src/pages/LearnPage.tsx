@@ -136,6 +136,15 @@ export function LearnPage({ topicId }: { topicId?: string }) {
                     <span>
                       {o}
                       {checked && isRight && <span className="sr-only"> (richtig)</span>}
+                      {checked && (chosen || isRight) && (
+                        <span className={'mt-1 block text-sm ' + (isRight ? 'text-ok' : 'text-bad')}>
+                          {isRight
+                            ? chosen
+                              ? 'Richtig ausgewählt. ' + (q.optionFeedback?.[i] ?? q.explanation)
+                              : 'Diese richtige Antwort hat gefehlt. ' + (q.optionFeedback?.[i] ?? q.explanation)
+                            : q.optionFeedback?.[i] ?? 'Diese Auswahl passt hier nicht. ' + q.explanation}
+                        </span>
+                      )}
                     </span>
                   </label>
                 );
@@ -145,7 +154,19 @@ export function LearnPage({ topicId }: { topicId?: string }) {
           {checked && (
             <div>
               <p role="status" className={`mt-3 text-sm ${right ? 'text-ok' : 'text-bad'}`}>
-                <strong>{right ? 'Richtig.' : 'Leider falsch.'}</strong> <span className="text-ink">{q.explanation}</span>
+                <strong>{right ? 'Richtig.' : 'Leider falsch.'}</strong>{' '}
+                {!right && !q.multi && answer.length > 0 && (
+                  <span className="text-ink">
+                    Deine Auswahl war „{q.options[answer[0]]}“. Richtig ist „{q.correct.map((i) => q.options[i]).join('“ und „')}“.{' '}
+                  </span>
+                )}
+                {!right && q.multi && (
+                  <span className="text-ink">
+                    {answer.filter((i) => !q.correct.includes(i)).length} falsche Auswahl(en),{' '}
+                    {q.correct.filter((i) => !answer.includes(i)).length} richtige Antwort(en) nicht markiert.{' '}
+                  </span>
+                )}
+                <span className="text-ink">{q.explanation}</span>
               </p>
               {!right && <ErrorReportButton itemId={`mc:${q.id}`} topic={topicById(q.topicId)?.title ?? CHAPTER_NAME[q.chapter]} area="Wissensfragen" />}
             </div>

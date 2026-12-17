@@ -9,6 +9,13 @@ import { markDone, useProgress } from '../progress';
 const btn = 'rounded-lg bg-brand px-4 py-2 font-semibold text-brand-contrast disabled:opacity-50';
 const btnGhost = 'rounded-lg border border-line bg-surface px-4 py-2 font-semibold';
 
+function originName(sourceType: (typeof openQuestions)[number]['sourceType']) {
+  if (sourceType === 'checkliste') return 'Checkliste oder Aufgabe';
+  if (sourceType === 'ableitung') return 'Mögliche Anschlussfrage';
+  if (sourceType === 'ergänzung') return 'Ergänzung aus Vorlesungsfolien';
+  return 'Frage aus dem Fragenbestand';
+}
+
 export function AbnahmeList() {
   const d = useProgress();
   const open = openQuestions.filter((q) => !d.done.includes(`ab:${q.id}`));
@@ -25,6 +32,7 @@ export function AbnahmeList() {
       <p className="mt-2 max-w-2xl text-muted">Wie beim Betreuer: Antworte laut oder schriftlich und vergleiche danach mit der Musterantwort.</p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button className={btn} onClick={random}>Zufällige Frage</button>
+        <a href="#/abnahme/simulation" className={btnGhost + ' no-underline'}>Abnahme auf Zeit üben</a>
         <span className="text-sm text-muted">
           {openQuestions.length} Fragen, davon {openQuestions.length - open.length} sicher
         </span>
@@ -37,6 +45,7 @@ export function AbnahmeList() {
                 {CHAPTER_NAME[q.chapter]}
                 {d.done.includes(`ab:${q.id}`) && <span className="ml-2 text-ok">✓ sicher</span>}
               </span>
+              {q.sourceType && <span className="mt-1 text-xs text-muted">{originName(q.sourceType)}</span>}
               <span className="mt-1 font-bold">{q.question}</span>
             </a>
           </li>
@@ -68,7 +77,26 @@ export function AbnahmePage({ id }: { id: string }) {
       </a>
       <h1 className="mt-2 text-2xl font-bold">{q.question}</h1>
       <p className="mt-1 text-sm text-muted">{topicById(q.topicId)?.title}</p>
+      {q.sources && <p className="mt-2 text-xs text-muted">Bezug: {q.sources.join(' · ')}</p>}
       <section className="mt-4 rounded-card border border-line bg-surface p-5">
+        {q.followUps && (
+          <div className="mb-4 rounded-lg border border-line bg-bg p-4">
+            <strong>Mögliche Prüfer-Nachfragen</strong>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {q.followUps.map((followUp) => <li key={followUp}>{followUp}</li>)}
+            </ul>
+          </div>
+        )}
+        {q.captureUrl && (
+          <a className="mb-4 inline-block text-sm font-semibold underline" href={q.captureUrl} download>
+            {q.captureLabel ?? 'Synthetischen Mitschnitt in Wireshark öffnen oder herunterladen'}
+          </a>
+        )}
+        {q.fallbackCaptureUrl && (
+          <a className="mb-4 ml-4 inline-block text-sm font-semibold underline" href={q.fallbackCaptureUrl} download>
+            Synthetischen Übungsmitschnitt öffnen oder herunterladen
+          </a>
+        )}
         <label className="block">
           <span className="font-semibold">Deine Antwort (wird nicht bewertet)</span>
           <textarea className="mt-1 block min-h-32 w-full rounded-lg border border-line bg-surface px-3 py-2" value={text} onChange={(e) => setText(e.target.value)} />

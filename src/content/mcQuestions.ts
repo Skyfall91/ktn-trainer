@@ -28,6 +28,29 @@ export interface McQuestion {
   correct: number[];
   multi?: boolean;
   explanation: string;
+  /** Optionale Begründung je Antwortoption, in derselben Reihenfolge wie options. */
+  optionFeedback?: string[];
 }
 
-export const mcQuestions: McQuestion[] = data;
+function quotedChoices(q: McQuestion) {
+  return q.correct.map((i) => `„${q.options[i]}“`).join('; ');
+}
+
+function explainQuestion(q: McQuestion) {
+  const selectionRule = q.multi
+    ? 'Prüfe jede Aussage einzeln: Markiere alle zutreffenden Antworten und lasse alle falschen frei.'
+    : 'Prüfe jede Option an der Frage: Genau diese Antwort erfüllt die gesuchte Bedingung.';
+  return `Kernidee: ${q.explanation} Richtige Antwort(en): ${quotedChoices(q)}. ${selectionRule}`;
+}
+
+function explainOption(q: McQuestion, index: number) {
+  const option = `„${q.options[index]}“`;
+  if (q.correct.includes(index)) return `${option} ist eine richtige Auswahl. ${q.explanation}`;
+  return `${option} ist hier nicht richtig. Richtig ist/sind: ${quotedChoices(q)}. ${q.explanation}`;
+}
+
+export const mcQuestions: McQuestion[] = (data as McQuestion[]).map((q) => ({
+  ...q,
+  explanation: explainQuestion(q),
+  optionFeedback: q.options.map((_, i) => q.optionFeedback?.[i] ?? explainOption(q, i)),
+}));
