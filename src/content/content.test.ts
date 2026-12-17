@@ -6,6 +6,7 @@ import { FULL_EXAM_CHAPTERS, mcQuestions } from './mcQuestions';
 import { openQuestions } from './open';
 import { abnahmeTaskPool } from './abnahmeQuiz';
 import { topicById, topics } from './topics';
+import { recordWorkedExampleView, workedExampleAccess, workedExamples, type WorkedExampleUsage } from './learningGuides';
 
 const rightAnswer = (i: ExamItem): Answer =>
   i.kind === 'mc' ? i.q.correct : i.kind === 'tf' ? { tf: i.q.options.map((_, k) => i.q.correct.includes(k)) } : { fields: i.task.fields.map((f) => f.answer) };
@@ -33,6 +34,21 @@ describe('Inhalte', () => {
     expect(shortIpv6('2001:0db8:0000:0001:0000:0000:0000:0001')).toBe('2001:db8:0:1::1');
     expect(fieldRight({ label: '', answer: '2,5' }, ' 2.5 ms')).toBe(true);
     expect(fieldRight({ label: '', answer: '10.0.0.0' }, '10.0.0.1')).toBe(false);
+  });
+
+  it('bietet für jede Rechenart ein separates Schrittbeispiel mit Tageslimit', () => {
+    for (const kind of calcKinds) {
+      expect(workedExamples[kind.id]?.steps.length, kind.id).toBeGreaterThanOrEqual(3);
+      expect(workedExamples[kind.id]?.result, kind.id).toBeTruthy();
+    }
+    expect(workedExamples['subnet-tool']?.steps.length).toBeGreaterThanOrEqual(3);
+
+    const firstUse: WorkedExampleUsage = { seen: [], lastViewedDay: {} };
+    expect(workedExampleAccess(firstUse, 'frag', '2026-12-17')).toEqual({ firstVisit: true, availableToday: true });
+    const afterUse = recordWorkedExampleView(firstUse, 'frag', '2026-12-17');
+    expect(workedExampleAccess(afterUse, 'frag', '2026-12-17')).toEqual({ firstVisit: false, availableToday: false });
+    expect(workedExampleAccess(afterUse, 'frag', '2026-12-18')).toEqual({ firstVisit: false, availableToday: true });
+    expect(workedExampleAccess(afterUse, 'netz', '2026-12-17')).toEqual({ firstVisit: true, availableToday: true });
   });
 
   it('alle Abnahmeaufgaben haben eine automatisch prüfbare Antwort und Erklärung nach der Abgabe', () => {

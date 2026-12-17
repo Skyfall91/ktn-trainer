@@ -165,9 +165,6 @@ canvas {
     color: var(--brand);
   }
 
-  .mobile-to-top {
-    bottom: calc(5.5rem + env(safe-area-inset-bottom));
-  }
 }
 
 @media (max-height: 480px) and (orientation: landscape) {

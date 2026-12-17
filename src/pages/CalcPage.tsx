@@ -6,6 +6,7 @@ import { LEVEL_NAME } from '../exam/exam';
 import { freshPick, touchSeen } from '../logic/seen';
 import { markDone, useProgress } from '../progress';
 import { CalcInput, CalcSolution } from './Items';
+import { WorkedExample } from '../components/WorkedExample';
 
 const btn = 'rounded-lg bg-brand px-4 py-2 font-semibold text-brand-contrast disabled:opacity-50';
 const btnGhost = 'rounded-lg border border-line bg-surface px-4 py-2 font-semibold';
@@ -79,6 +80,7 @@ function Practice({ kind }: { kind: CalcKind }) {
       <p className="mt-1 text-sm text-muted">
         {LEVEL_NAME[kind.level]} · {topicById(kind.topicId)?.title} · Variante {nr} von {VARIANTS}
       </p>
+      <WorkedExample id={kind.id} />
       <section className="mt-4 rounded-card border border-line bg-surface p-5">
         <fieldset disabled={checked}>
           <CalcInput key={task.id} task={task} value={value} onChange={(v) => setValue(v.fields)} />
@@ -149,6 +151,7 @@ export function SubnetTool() {
       </a>
       <h1 className="mt-2 text-3xl font-bold">Spielwiese: Subnetzrechner</h1>
       <p className="mt-2 max-w-2xl text-muted">IPv4-Adresse mit Präfix eingeben, zum Nachprüfen und Ausprobieren.</p>
+      <WorkedExample id="subnet-tool" />
       <section className="mt-6 rounded-card border border-line bg-surface p-5">
         <label className="block">
           <span className="font-semibold">Adresse / Präfix</span>

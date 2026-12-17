@@ -57,8 +57,10 @@ function route(page?: string, id?: string): ReactNode {
       return <MistakeTrainerPage topicId={id} />;
     case 'fortschritt':
       return <ProgressPage />;
-    case 'lernen':
-      return <LearnPage key={id ?? 'alle'} topicId={id} />;
+    case 'lernen': {
+      const chapterId = id?.match(/^kapitel-(\d{2})$/)?.[1];
+      return <LearnPage key={id ?? 'alle'} topicId={chapterId ? undefined : id} chapterId={chapterId} />;
+    }
     default:
       return <Home />;
   }

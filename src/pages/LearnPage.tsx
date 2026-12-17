@@ -27,10 +27,10 @@ function nextQuestion(pool: McQuestion[], d: ProgressData, skip?: string): McQue
   return pool.find((q) => q.id !== skip) ?? pool[0] ?? null;
 }
 
-export function LearnPage({ topicId }: { topicId?: string }) {
+export function LearnPage({ topicId, chapterId }: { topicId?: string; chapterId?: Chapter }) {
   const d = useProgress();
   const topic = topicId ? topicById(topicId) : undefined;
-  const [chapter, setChapter] = useState<Chapter | 'alle'>('alle');
+  const [chapter, setChapter] = useState<Chapter | 'alle'>(() => chapterId ?? 'alle');
   const pool = useMemo(
     () => mcQuestions.filter((q) => (topic ? q.topicId === topic.id : chapter === 'alle' || q.chapter === chapter)),
     [chapter, topic],
@@ -53,8 +53,8 @@ export function LearnPage({ topicId }: { topicId?: string }) {
 
   return (
     <>
-      <a href="#/fortschritt" className="inline-block py-2 text-sm underline">
-        ← Fortschritt
+      <a href="#/" className="inline-block py-2 text-sm underline">
+        ← Kapitelübersicht
       </a>
       <h1 className="mt-2 text-3xl font-bold">Wissensfragen lernen</h1>
       {topic && (
@@ -66,8 +66,7 @@ export function LearnPage({ topicId }: { topicId?: string }) {
         </p>
       )}
       <p className="mt-2 max-w-2xl text-muted">
-        Wie in einer Führerschein-App: Falsch beantwortete Fragen kommen zuerst wieder. Eine Frage ist „sicher“, wenn du sie
-        zweimal in Folge richtig beantwortest.
+        Wähle die passende Antwort und prüfe sie. Danach erklären wir, warum deine Auswahl richtig oder falsch war. Falsch beantwortete Fragen kommen zuerst wieder; zweimal hintereinander richtig macht eine Frage „sicher“. Die Probeklausur ist ein eigener Modus ohne diese Lernhilfen.
       </p>
 
       {!topic && (
