@@ -47,7 +47,7 @@ export function AbnahmeList() {
           const title = task.kind === 'input' ? `Schritt ${task.stepIndex} von ${task.stepCount}: ${task.step.prompt}` : task.question.question;
           return (
             <li key={task.id}>
-              <a href={linkFor(task)} className="flex h-full flex-col rounded-card border border-line bg-surface p-4 no-underline hover:border-brand">
+              <a href={linkFor(task)} className="desktop-hover-border-brand flex h-full flex-col rounded-card border border-line bg-surface p-4 no-underline">
                 <span className="text-xs font-semibold text-muted">
                   {CHAPTER_NAME[task.chapter] ?? task.chapter} · {task.kind === 'input' ? 'Kurzeingabe' : 'Multiple Choice'}
                   {progress.done.includes(`ab:${task.id}`) && <span className="ml-2 text-ok">✓ sicher</span>}
