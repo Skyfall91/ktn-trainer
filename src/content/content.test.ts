@@ -8,6 +8,7 @@ import { abnahmeTaskPool } from './abnahmeQuiz';
 import { topicById, topics } from './topics';
 import { recordWorkedExampleView, workedExampleAccess, workedExamples, type WorkedExampleUsage } from './learningGuides';
 import { abnahmeSteps } from './abnahmeSteps';
+import { assignedAbnahmeParentIds } from './abnahmeAssignments';
 
 const rightAnswer = (i: ExamItem): Answer =>
   i.kind === 'mc' ? i.q.correct : i.kind === 'tf' ? { tf: i.q.options.map((_, k) => i.q.correct.includes(k)) } : { fields: i.task.fields.map((f) => f.answer) };
@@ -77,6 +78,26 @@ describe('Inhalte', () => {
     }
   });
 
+  it('jede Abnahmefrage ohne eigene Schrittfolge hat eine fest zugeordnete passende Bewertungsfrage', () => {
+    const parentsWithoutSteps = openQuestions.filter((question) => !question.steps?.length);
+    const assigned = assignedAbnahmeParentIds();
+    expect([...assigned].sort()).toEqual(parentsWithoutSteps.map((question) => question.id).sort());
+
+    const tasks = abnahmeTaskPool();
+    const customAnswerPositions: number[] = [];
+    for (const parent of parentsWithoutSteps) {
+      const task = tasks.find((item) => item.id === `${parent.id}:mc`);
+      expect(task?.kind, parent.id).toBe('mc');
+      if (task?.kind !== 'mc') throw new Error(`Abnahmefrage ${parent.id} muss automatisch bewertet werden`);
+      expect(task.question.chapter, parent.id).toBe(parent.chapter);
+      expect(task.question.topicId, parent.id).toBe(parent.topicId);
+      expect(task.question.optionFeedback, parent.id).toHaveLength(task.question.options.length);
+      expect(task.question.explanation.length, parent.id).toBeGreaterThan(40);
+      if (task.question.id.startsWith('abnahme-')) customAnswerPositions.push(task.question.correct[0]);
+    }
+    expect(new Set(customAnswerPositions).size).toBeGreaterThan(1);
+  });
+
   it('akzeptiert gleichwertige Befehle zum Anzeigen der Schnittstellenadressen', () => {
     const expectedAliases = ['ip addr', 'ip address', 'ifconfig'];
     const addressSteps = [abnahmeSteps['ab-ip-zwei-netze'][0], abnahmeSteps['o03-1pqle2w'][0]];
@@ -95,11 +116,18 @@ describe('Inhalte', () => {
       if (step.answerMode === 'mc') throw new Error('DNS-Abfragen müssen Befehls-Eingaben bleiben');
       expect(step.prompt).toContain('example.test');
       expect(step.prompt).toContain(type);
-      expect(step.prompt).toContain('Resolver');
-      expect(step.acceptedInputs.some((input) => input.toLowerCase().includes('example.test')), type).toBe(true);
-      expect(step.acceptedInputs).toContain(`dig example.test ${type}`);
-      expect(step.acceptedInputs).not.toContain(`dig ${type} example.test`);
+      expect(step.prompt).toContain('DNS-Übungsserver');
+      expect(step.prompt).toContain('192.0.2.53');
+      expect(step.acceptedInputs.every((input) => input.includes('192.0.2.53')), type).toBe(true);
+      expect(step.acceptedInputs).toContain(`dig @192.0.2.53 example.test ${type}`);
+      expect(step.acceptedInputs).toContain(`dig @192.0.2.53 -t ${type} example.test`);
+      expect(step.acceptedInputs).not.toContain(`dig @192.0.2.53 ${type} example.test`);
     }
+    const mx = abnahmeSteps['ab-dns-records'][0];
+    if (mx.answerMode === 'mc') throw new Error('DNS-Abfragen müssen Befehls-Eingaben bleiben');
+    expect(mx.prompt).toContain('example.test');
+    expect(mx.prompt).toContain('192.0.2.53');
+    expect(mx.acceptedInputs).toContain('dig @192.0.2.53 example.test MX');
   });
 });
 

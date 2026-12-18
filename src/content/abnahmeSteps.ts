@@ -130,28 +130,28 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'o07-64ruur': [
     {
-      prompt: 'Frage den SOA-Record der Übungszone example.test ab. Verwende dig, nslookup oder host und den im System konfigurierten rekursiven DNS-Resolver; füge keine @server-Option hinzu.',
+      prompt: 'Frage den SOA-Record der Übungszone example.test beim ausdrücklich vorgegebenen rekursiven DNS-Übungsserver 192.0.2.53 ab. Verwende dig, nslookup oder host.',
       placeholder: 'dig-Abfrage',
-      expectedInput: 'dig example.test SOA',
-      acceptedInputs: ['dig example.test SOA', 'dig -t SOA example.test', 'nslookup -type=SOA example.test', 'host -t SOA example.test'],
+      expectedInput: 'dig @192.0.2.53 example.test SOA',
+      acceptedInputs: ['dig @192.0.2.53 example.test SOA', 'dig @192.0.2.53 -t SOA example.test', 'nslookup -type=SOA example.test 192.0.2.53', 'host -t SOA example.test 192.0.2.53'],
       output: 'Synthetische Beispielantwort:\nexample.test. IN SOA ns1.example.test. hostmaster.example.test. 2026121701 ...',
       explanation:
         'Der SOA-Record enthält zentrale Zonendaten, darunter den primären Nameserver und die Seriennummer. Eine größere Seriennummer zeigt üblicherweise neuere Zonendaten an.',
     },
     {
-      prompt: 'Frage den NS-Record derselben Übungszone example.test ab. Verwende dig, nslookup oder host und wieder den im System konfigurierten rekursiven Resolver; füge keine @server-Option hinzu.',
+      prompt: 'Frage den NS-Record derselben Übungszone example.test beim rekursiven DNS-Übungsserver 192.0.2.53 ab. Verwende dig, nslookup oder host.',
       placeholder: 'dig-Abfrage',
-      expectedInput: 'dig example.test NS',
-      acceptedInputs: ['dig example.test NS', 'dig -t NS example.test', 'nslookup -type=NS example.test', 'host -t NS example.test'],
+      expectedInput: 'dig @192.0.2.53 example.test NS',
+      acceptedInputs: ['dig @192.0.2.53 example.test NS', 'dig @192.0.2.53 -t NS example.test', 'nslookup -type=NS example.test 192.0.2.53', 'host -t NS example.test 192.0.2.53'],
       output: 'Synthetische Beispielantwort:\nexample.test. IN NS ns1.example.test.\nexample.test. IN NS ns2.example.test.',
       explanation:
         'NS-Records nennen die Nameserver, die für eine Zone zuständig sind. Die Abfrage beantwortet eine andere Frage als SOA: Sie liefert die Nameservernamen.',
     },
     {
-      prompt: 'Frage den MX-Record derselben Übungszone example.test ab. Verwende dig, nslookup oder host und wieder den im System konfigurierten rekursiven Resolver; füge keine @server-Option hinzu.',
+      prompt: 'Frage den MX-Record derselben Übungszone example.test beim rekursiven DNS-Übungsserver 192.0.2.53 ab. Verwende dig, nslookup oder host.',
       placeholder: 'dig-Abfrage',
-      expectedInput: 'dig example.test MX',
-      acceptedInputs: ['dig example.test MX', 'dig -t MX example.test', 'nslookup -type=MX example.test', 'host -t MX example.test'],
+      expectedInput: 'dig @192.0.2.53 example.test MX',
+      acceptedInputs: ['dig @192.0.2.53 example.test MX', 'dig @192.0.2.53 -t MX example.test', 'nslookup -type=MX example.test 192.0.2.53', 'host -t MX example.test 192.0.2.53'],
       output: 'Synthetische Beispielantwort:\nexample.test. IN MX 10 mail.example.test.',
       explanation:
         'MX-Records nennen Mailserver und Präferenzwerte. Bei mehreren Einträgen wird der kleinere Wert zuerst versucht. Die Antwort ist fest vorgegeben und wurde nicht im Netz abgefragt.',
@@ -392,10 +392,10 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'ab-dns-records': [
     {
-      prompt: 'Gib eine DNS-Abfrage mit dig, nslookup oder host ein, die den MX-Record der Übungszone example.test beim im System konfigurierten Resolver abfragt.',
+      prompt: 'Gib eine DNS-Abfrage mit dig, nslookup oder host ein, die den MX-Record der Übungszone example.test beim rekursiven DNS-Übungsserver 192.0.2.53 abfragt.',
       placeholder: 'DNS-Abfrage eingeben',
-      expectedInput: 'dig example.test MX',
-      acceptedInputs: ['dig example.test MX', 'dig -t MX example.test', 'nslookup -type=MX example.test', 'host -t MX example.test'],
+      expectedInput: 'dig @192.0.2.53 example.test MX',
+      acceptedInputs: ['dig @192.0.2.53 example.test MX', 'dig @192.0.2.53 -t MX example.test', 'nslookup -type=MX example.test 192.0.2.53', 'host -t MX example.test 192.0.2.53'],
       output: 'Synthetische Beispielantwort:\nexample.test.  300  IN  MX  10 mail.example.test.',
       explanation:
         'MX nennt Mailserver und eine Präferenzzahl. Bei mehreren MX-Einträgen wird zuerst der kleinere Präferenzwert versucht. example.test ist eine reservierte Beispieldomain; die Ausgabe ist nicht live abgefragt.',
