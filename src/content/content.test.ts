@@ -7,6 +7,7 @@ import { openQuestions } from './open';
 import { abnahmeTaskPool } from './abnahmeQuiz';
 import { topicById, topics } from './topics';
 import { recordWorkedExampleView, workedExampleAccess, workedExamples, type WorkedExampleUsage } from './learningGuides';
+import { abnahmeSteps } from './abnahmeSteps';
 
 const rightAnswer = (i: ExamItem): Answer =>
   i.kind === 'mc' ? i.q.correct : i.kind === 'tf' ? { tf: i.q.options.map((_, k) => i.q.correct.includes(k)) } : { fields: i.task.fields.map((f) => f.answer) };
@@ -63,6 +64,14 @@ describe('Inhalte', () => {
         expect(task.question.correct).toHaveLength(1);
         expect(task.question.optionFeedback).toHaveLength(task.question.options.length);
       }
+    }
+  });
+
+  it('akzeptiert gleichwertige Befehle zum Anzeigen der Schnittstellenadressen', () => {
+    const expectedAliases = ['ip addr', 'ip address', 'ifconfig'];
+    const addressSteps = [abnahmeSteps['ab-ip-zwei-netze'][0], abnahmeSteps['o03-1pqle2w'][0]];
+    for (const step of addressSteps) {
+      expect(step.acceptedInputs).toEqual(expect.arrayContaining(expectedAliases));
     }
   });
 });

@@ -141,16 +141,16 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'ab-ip-zwei-netze': [
     {
-      prompt: 'Welche Eingabe zeigt unter Linux die IP-Adressen und Präfixe je Schnittstelle kompakt an?',
+      prompt: 'Welche Linux-Befehle zeigen die IP-Adressen beziehungsweise Netzmasken oder Präfixe der Schnittstellen an?',
       placeholder: 'Befehl eingeben',
       expectedInput: 'ip -br address',
-      acceptedInputs: ['ip -br address', 'ip -br addr'],
+      acceptedInputs: [
+        'ip -br address', 'ip -br addr', 'ip addr', 'ip address', 'ip a',
+        'ip addr show', 'ip address show', 'ifconfig', 'ifconfig -a',
+      ],
       output: 'Synthetisches Beispiel:\nlo       UNKNOWN 127.0.0.1/8 ::1/128\nenp0s3   UP      10.20.0.10/24\nenp0s8   UP      192.168.50.10/24',
       explanation:
-        'Sowohl 10.20.0.10 als auch 192.168.50.10 liegen in privaten IPv4-Bereichen. In dieser erfundenen Topologie ist 10.20.0.0/24 als KTDS-Netz festgelegt; die Konfiguration und Route belegen die Zuordnung. Ohne diesen Topologiehinweis sagt der Adressbereich allein nicht, wofür eine Adresse verwendet wird.',
-      commonMistakes: [
-        { contains: 'ifconfig', feedback: 'ifconfig kann Adressen ebenfalls zeigen, wird aber nicht auf jedem System installiert. In dieser Linux-Übung ist ip -br address die kompakte Standardansicht.' },
-      ],
+        'ip -br address zeigt eine kompakte Übersicht. ip addr, ip address und ip a zeigen dieselben Schnittstelleninformationen ausführlicher. ifconfig zeigt Adressen und Netzmasken ebenfalls, sofern das Werkzeug installiert ist. Beide Beispieladressen liegen in privaten IPv4-Bereichen. Erst die erfundene Topologie und ihre Route legen fest, dass 10.20.0.0/24 hier das KTDS-Netz ist; die Adressklasse allein sagt das nicht.',
     },
     {
       prompt: 'Gib den Befehl ein, mit dem du Default-Route und verbundene Netze überprüfst.',
@@ -416,13 +416,16 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'o03-1pqle2w': [
     {
-      prompt: 'Gib unter Linux den Befehl ein, der alle Schnittstellen mit ihren IP-Adressen und Präfixen kompakt zeigt.',
+      prompt: 'Gib einen Linux-Befehl ein, der IP-Adressen und Netzmasken beziehungsweise Präfixe der Schnittstellen anzeigt.',
       placeholder: 'Befehl eingeben',
       expectedInput: 'ip -br address',
-      acceptedInputs: ['ip -br address', 'ip -br addr'],
+      acceptedInputs: [
+        'ip -br address', 'ip -br addr', 'ip addr', 'ip address', 'ip a',
+        'ip addr show', 'ip address show', 'ifconfig', 'ifconfig -a',
+      ],
       output: 'Synthetisches Beispiel:\nlo UNKNOWN 127.0.0.1/8 ::1/128\nenp0s3 UP 10.20.0.10/24 fe80::20/64 fd20::10/64 2001:db8:20::10/64',
       explanation:
-        'Loopback-Adressen führen zurück zum gleichen Rechner. 10.20.0.10 und fd20::10 gehören im Beispiel zu einer Schnittstelle; fe80::20 ist nur auf diesem lokalen Link gültig. 2001:db8::/32 ist für Dokumentation reserviert. Interface, Präfix und Route helfen, jede Adresse ihrem Zweck zuzuordnen.',
+        'ip -br address ist die kompakte Variante. ip addr, ip address und ip a liefern dieselben Schnittstellenadressen ausführlicher. ifconfig zeigt Adressen und Netzmasken ebenfalls, wenn es installiert ist. Loopback-Adressen führen zurück zum gleichen Rechner. 10.20.0.10 und fd20::10 gehören im Beispiel zu einer Schnittstelle; fe80::20 ist nur auf diesem Link gültig. 2001:db8::/32 ist für Dokumentation reserviert. Interface, Präfix und Route helfen, jede Adresse ihrem Zweck zuzuordnen.',
       commonMistakes: [
         { contains: 'ip route', feedback: 'ip route zeigt Wege und nächste Hops. Für die Adressen pro Schnittstelle verwende ip -br address.' },
       ],
