@@ -2254,7 +2254,7 @@
   "options": [
    "arp -a domain.de",
    "ping mx domain.de",
-   "dig MX domain.de",
+   "dig domain.de MX",
    "nslookup -type=mx domain.de"
   ],
   "correct": [

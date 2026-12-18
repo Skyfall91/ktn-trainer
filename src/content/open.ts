@@ -6,15 +6,28 @@ import { abnahmeSteps } from './abnahmeSteps';
 export type OpenQuestionOrigin = 'checkliste' | 'ableitung' | 'ergänzung';
 export type OpenQuestionKind = 'praktisch' | 'rechnen' | 'konzept';
 
-export interface OpenQuestionStep {
+interface OpenQuestionStepBase {
   prompt: string;
-  placeholder: string;
-  expectedInput: string;
-  acceptedInputs: string[];
   output: string;
   explanation: string;
   commonMistakes?: { contains: string; feedback: string }[];
 }
+
+export interface CommandQuestionStep extends OpenQuestionStepBase {
+  answerMode?: 'command';
+  placeholder: string;
+  expectedInput: string;
+  acceptedInputs: string[];
+}
+
+export interface ChoiceQuestionStep extends OpenQuestionStepBase {
+  answerMode: 'mc';
+  options: string[];
+  correctOptions: number[];
+  optionFeedback?: string[];
+}
+
+export type OpenQuestionStep = CommandQuestionStep | ChoiceQuestionStep;
 
 export interface OpenQuestion {
   id: string;
@@ -171,6 +184,18 @@ const questionMeta: Record<string, Partial<OpenQuestion>> = {
     sources: ['Checkliste Praktikum 2, S. 1–4', 'KTN-Folie 02, PDF-S. 28–36'],
     followUps: ['Wie grenzt du eine einzelne Verbindung ein?', 'Wie ordnest du die Protokolle in der Paketdetailansicht?'],
     captureUrl: './examples/ktn-three-way-handshake.pcap',
+  },
+  'ab-pdu-kapselung': {
+    captureUrl: './examples/ktn-three-way-handshake.pcap',
+    captureLabel: 'Synthetischen TCP- und HTTP-Mitschnitt öffnen oder herunterladen',
+  },
+  'ab-wireshark-bereiche': {
+    captureUrl: './examples/ktn-three-way-handshake.pcap',
+    captureLabel: 'Synthetischen TCP-Mitschnitt für die Wireshark-Ansicht öffnen',
+  },
+  'ab-tcp-abbau': {
+    captureUrl: './examples/ktn-three-way-handshake.pcap',
+    captureLabel: 'Synthetischen TCP-Handshake und Verbindungsabbau öffnen',
   },
   'o11-1001klx': {
     sourceType: 'checkliste',

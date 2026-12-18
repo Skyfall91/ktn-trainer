@@ -12,10 +12,10 @@ export const Mark = ({ ok }: { ok: boolean }) => (
   </span>
 );
 
-export function McInput({ item, value, onChange, boxed }: { item: Mc; value?: number[]; onChange: (v: number[]) => void; boxed?: boolean }) {
+export function McInput({ item, value, onChange, boxed, disabled }: { item: Mc; value?: number[]; onChange: (v: number[]) => void; boxed?: boolean; disabled?: boolean }) {
   const v = value ?? [];
   return (
-    <fieldset>
+    <fieldset disabled={disabled}>
       <legend className="mb-2 whitespace-pre-line">
         {item.q.question}
         {item.q.multi && <span className="ml-2 text-sm text-muted">(Mehrfachauswahl)</span>}

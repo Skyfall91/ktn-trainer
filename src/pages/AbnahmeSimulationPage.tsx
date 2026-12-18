@@ -140,7 +140,7 @@ export function AbnahmeSimulationPage() {
       <a href="#/abnahme" className="inline-block py-2 text-sm underline">← Praktikumsabnahme</a>
       <h1 className="mt-2 text-3xl font-bold">Abnahme-Simulation</h1>
       <p className="mt-2 max-w-2xl text-muted">
-        Nur automatisch bewertete Multiple-Choice-Fragen und kurze Eingaben. Jede Aufgabe muss beantwortet und geprüft werden; die Erklärung erscheint danach.
+        Befehle und Wireshark-Filter sind kurze Eingaben; Wissens-, Rechen- und Ablauffragen sind Multiple Choice. Jede Aufgabe wird automatisch bewertet; die Erklärung erscheint danach.
       </p>
 
       {!active && !finished && (
@@ -168,6 +168,12 @@ export function AbnahmeSimulationPage() {
             <div className="h-full bg-brand transition-all" style={{ width: progress + '%' }} />
           </div>
           <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-muted">Thema: {taskTopic(current)}</p>
+          {(current.parent.captureUrl || current.parent.fallbackCaptureUrl) && (
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
+              {current.parent.captureUrl && <a className="underline" href={current.parent.captureUrl} download>{current.parent.captureLabel ?? 'Beispielmitschnitt öffnen oder herunterladen'}</a>}
+              {current.parent.fallbackCaptureUrl && <a className="underline" href={current.parent.fallbackCaptureUrl} download>Synthetischen Übungsmitschnitt öffnen</a>}
+            </div>
+          )}
 
           {current.kind === 'input' ? (
             <>
@@ -195,11 +201,17 @@ export function AbnahmeSimulationPage() {
             </>
           ) : (
             <>
-              {mcItem && <div className="mt-4"><McInput item={mcItem} value={answer} onChange={setAnswer} boxed /></div>}
+              {mcItem && <div className="mt-4"><McInput item={mcItem} value={answer} onChange={setAnswer} boxed disabled={checked} /></div>}
               {checked && mcItem && (
                 <div role="status" className={`mt-4 rounded-lg border p-4 ${correct ? 'border-ok bg-ok-bg' : 'border-bad bg-bad-bg'}`}>
                   <strong>{correct ? 'Richtig.' : 'Diese Auswahl ist noch nicht richtig.'}</strong>
                   <div className="mt-3"><McReview item={mcItem} answer={answer} review /></div>
+                  {current.kind === 'mc' && current.step && (
+                    <>
+                      <pre className="mt-3 overflow-x-auto whitespace-pre-wrap rounded bg-bg p-3 font-mono text-sm">{current.step.output}</pre>
+                      {current.parent.sources && <p className="mt-3 text-xs text-muted">Bezug: {current.parent.sources.join(' · ')}</p>}
+                    </>
+                  )}
                 </div>
               )}
             </>

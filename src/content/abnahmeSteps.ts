@@ -7,10 +7,10 @@ import type { OpenQuestionStep } from './open';
 export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   'o11-1001klx': [
     {
-      prompt: 'Gib den Befehl ein, der die IPv4-Record-Route-Option für dieses Ziel anfragt.',
+      prompt: 'Im synthetischen Beispiel zeigt ktdsap1.local auf 198.51.100.20. Gib den Linux-Befehl ein, der beim Ping dieses Ziels die IPv4-Record-Route-Option anfragt.',
       placeholder: 'Befehl eingeben',
       expectedInput: 'ping -R ktdsap1.local',
-      acceptedInputs: ['ping -R ktdsap1.local'],
+      acceptedInputs: ['ping -R ktdsap1.local', 'ping -R -c 1 ktdsap1.local'],
       output: 'Synthetisches Beispiel, keine echte Laborantwort:\nclient 192.0.2.10 → router 192.0.2.1 → router 203.0.113.1 → Ziel 198.51.100.20',
       explanation:
         'ping -R setzt die IPv4-Option Record Route. Router können ihre Schnittstellen eintragen; die Option ist klein und wird oft gefiltert oder ignoriert. Die gezeigten Adressen sind reservierte Beispiele. Eine leere oder unvollständige Route beweist nicht, dass kein Rückweg existiert.',
@@ -20,10 +20,10 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
       ],
     },
     {
-      prompt: 'Gib anschließend einen Befehl ein, der die Router auf dem Hinweg schrittweise sichtbar macht.',
+      prompt: 'Gib einen traceroute- oder tracepath-Befehl ein, der den Hinweg zu ktdsap1.local (synthetische Zieladresse 198.51.100.20) numerisch anzeigt.',
       placeholder: 'Befehl eingeben',
       expectedInput: 'traceroute -n ktdsap1.local',
-      acceptedInputs: ['traceroute -n ktdsap1.local', 'traceroute ktdsap1.local'],
+      acceptedInputs: ['traceroute -n ktdsap1.local', 'traceroute ktdsap1.local', 'tracepath -n ktdsap1.local'],
       output: 'Synthetisches Beispiel:\n1  192.0.2.1\n2  203.0.113.1\n3  198.51.100.20',
       explanation:
         'traceroute erhöht die TTL der Probes schrittweise. Jeder antwortende Router kann ICMP Time Exceeded zurücksenden. Das ist eine Messung des Hinwegs; den Rückweg beweist sie nicht. -n lässt Namen weg und zeigt Zahlen.',
@@ -34,30 +34,48 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'o11-18z1ej': [
     {
-      prompt: 'Prüfe zuerst, welche IPv4-Adresse der erste Name im synthetischen Beispiel erhält.',
+      prompt: 'Prüfe im synthetischen Beispiel zuerst die IPv4-Auflösung von ktdsap1.local.',
       placeholder: 'DNS-Abfrage eingeben',
       expectedInput: 'getent ahostsv4 ktdsap1.local',
-      acceptedInputs: ['getent ahostsv4 ktdsap1.local', 'getent hosts ktdsap1.local'],
-      output: 'Synthetisches Beispiel:\n10.20.0.25  STREAM ktdsap1.local',
+      acceptedInputs: ['getent ahostsv4 ktdsap1.local', 'getent hosts ktdsap1.local', 'nslookup -type=A ktdsap1.local', 'dig ktdsap1.local A', 'dig -t A ktdsap1.local'],
+      output: 'Synthetische Zuordnung:\nktdsap1.local → 10.20.0.25',
       explanation:
-        'Ein Name kann auf mehrere Adressen zeigen. Erst die Namensauflösung feststellen, dann anhand der Routingtabelle den verwendeten nächsten Hop und das Interface bestimmen. Die Beispieladresse ist künstlich.',
+        'Zuerst wird der Name aufgelöst. In diesem Übungsfall führt ktdsap1.local zu 10.20.0.25. Diese private Adresse ist eine feste Beispieldatenzeile und kein echter Laborrechner.',
     },
     {
-      prompt: 'Gib den Befehl ein, mit dem du die Router zum aufgelösten Ziel untersuchst.',
+      prompt: 'Gib den Linux-Befehl ein, mit dem du für 10.20.0.25 das ausgewählte Interface und den nächsten Hop aus der Routingtabelle abfragst.',
       placeholder: 'Befehl eingeben',
-      expectedInput: 'traceroute -n ktdsap1.local',
-      acceptedInputs: ['traceroute -n ktdsap1.local', 'traceroute ktdsap1.local'],
-      output: 'Nur eine vereinfachte Beispielroute:\n1  10.20.0.1\n2  10.20.0.25',
+      expectedInput: 'ip route get 10.20.0.25',
+      acceptedInputs: ['ip route get 10.20.0.25', 'ip r get 10.20.0.25'],
+      output: 'Synthetische Routingtabelle:\n10.20.0.25 dev enp0s3 src 10.20.0.10',
       explanation:
-        'Für den Vergleich wiederholst du die Auflösung und Wegmessung mit dem zweiten Namen. Unterschiedliche Zieladressen oder Routingtabellen können unterschiedliche Wege ergeben. In der realen Umgebung die vorgegebenen Labornamen verwenden.',
+        'Das Ziel gehört laut Beispiel zur direkt angeschlossenen Route 10.20.0.0/24. Deshalb gibt es hier keinen via-Hop: Der Rechner sendet über enp0s3 direkt ins Zielnetz.',
+    },
+    {
+      prompt: 'Prüfe im selben synthetischen Beispiel die IPv4-Auflösung von ktdsap1.th6.',
+      placeholder: 'DNS-Abfrage eingeben',
+      expectedInput: 'getent ahostsv4 ktdsap1.th6',
+      acceptedInputs: ['getent ahostsv4 ktdsap1.th6', 'getent hosts ktdsap1.th6', 'nslookup -type=A ktdsap1.th6', 'dig ktdsap1.th6 A', 'dig -t A ktdsap1.th6'],
+      output: 'Synthetische Zuordnung:\nktdsap1.th6 → 192.168.50.25',
+      explanation:
+        'Auch der zweite Name wird zuerst aufgelöst. In diesem Übungsfall verweisen beide Namen auf denselben synthetischen Server, aber auf dessen unterschiedliche Netzwerkschnittstellen. In einer echten Umgebung muss die Namensauflösung geprüft werden, bevor man die Route vergleicht.',
+    },
+    {
+      prompt: 'Gib den Linux-Befehl ein, mit dem du für 192.168.50.25 das ausgewählte Interface und den nächsten Hop aus der Routingtabelle abfragst.',
+      placeholder: 'Befehl eingeben',
+      expectedInput: 'ip route get 192.168.50.25',
+      acceptedInputs: ['ip route get 192.168.50.25', 'ip r get 192.168.50.25'],
+      output: 'Synthetische Routingtabelle:\n192.168.50.25 dev enp0s8 src 192.168.50.10',
+      explanation:
+        'Das Ziel gehört laut Beispiel zur direkt angeschlossenen Route 192.168.50.0/24. Der Rechner verwendet enp0s8 und benötigt für dieses Ziel keinen Gateway-Hop. Die abweichende Route folgt aus der abweichenden Zieladresse und Topologie.',
     },
   ],
   'o11-uikd33': [
     {
-      prompt: 'Gib einen Wireshark-Anzeigefilter ein, der die synthetische Verbindung zum Webserver zeigt.',
+      prompt: 'Öffne die beigefügte Datei ktn-three-way-handshake.pcap. Der Web-TCP-Handshake ist dort Stream 0. Gib den Wireshark-Anzeigefilter für genau diesen Stream ein.',
       placeholder: 'Wireshark-Filter eingeben',
       expectedInput: 'tcp.stream eq 0',
-      acceptedInputs: ['tcp.stream eq 0'],
+      acceptedInputs: ['tcp.stream eq 0', 'tcp.stream == 0'],
       output: 'Im Beispiel-Mitschnitt: SYN → SYN/ACK → ACK → HTTP-Anfrage → HTTP-Antwort → FIN/ACK-Abbau.',
       explanation:
         'Ein TCP-Stream fasst Pakete derselben Verbindung zusammen. Danach öffnest du die Paketdetails und klappst Ethernet, IP, TCP und HTTP nacheinander auf. Die PCAP-Datei enthält nur synthetische TEST-NET-Adressen.',
@@ -65,7 +83,7 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'o06-l22g21': [
     {
-      prompt: 'Starte in einem Terminal im Trainer-Ordner den lokalen Demo-Webserver. Dieser Befehl muss außerhalb des Trainers ausgeführt werden, damit echter TCP-Verkehr entsteht.',
+      prompt: 'Starte im Quellcode-Ordner des Trainers die Datei public/examples/loopback-server.py. Im Offline-Bundle liegt sie als examples/loopback-server.py neben KTN-Trainer.html. Welchen Python-3-Befehl gibst du ein? Dieser Befehl wird außerhalb des Trainers ausgeführt.',
       placeholder: 'Server-Befehl eingeben',
       expectedInput: 'python3 public/examples/loopback-server.py',
       acceptedInputs: ['python3 public/examples/loopback-server.py', 'python3 examples/loopback-server.py'],
@@ -74,16 +92,16 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
         'Im Quellcode-Ordner nutzt du public/examples/loopback-server.py; beim Offline-Bundle liegt die Datei unter examples/loopback-server.py neben KTN-Trainer.html. Der kleine Server liefert nur eine feste Textantwort unter /demo und bindet ausschließlich an 127.0.0.1. Diese Adresse ist der Loopback des eigenen Rechners. Der Server lauscht nicht im LAN und sendet nichts ins Internet. Der Trainer vergleicht den Befehl nur mit diesem Text und startet ihn nicht.',
     },
     {
-      prompt: 'Wähle in Wireshark die Loopback-Schnittstelle (macOS: lo0, Linux: lo; Windows: Npcap Loopback, falls vorhanden). Trage diesen Mitschnittfilter ein und starte die Aufnahme.',
+      prompt: 'Wähle in Wireshark die Loopback-Schnittstelle (Linux lo, macOS lo0, Windows Npcap Loopback, falls vorhanden). Welchen BPF-Mitschnittfilter setzt du, um während der Aufnahme nur TCP-Verkehr auf Port 18080 zu speichern?',
       placeholder: 'Wireshark-Mitschnittfilter',
       expectedInput: 'tcp port 18080',
-      acceptedInputs: ['tcp port 18080'],
+      acceptedInputs: ['tcp port 18080', 'tcp and port 18080'],
       output: 'Jetzt wartet Wireshark auf TCP-Pakete zum lokalen Demo-Port 18080. Der Mitschnitt enthält nur diesen Demo-Verkehr.',
       explanation:
         'Ein Mitschnittfilter begrenzt schon während der Aufnahme, welche Pakete gespeichert werden. Er ist hier ein Capture Filter in BPF-Syntax. Bei fehlender Schnittstelle oder Berechtigung die Aufnahme nicht mit sudo erzwingen; stattdessen den beigefügten Übungsmitschnitt öffnen.',
     },
     {
-      prompt: 'Lass die Aufnahme laufen und löse jetzt vom zweiten Terminal aus eine echte TCP-Verbindung zum lokalen Server aus.',
+      prompt: 'Der lokale Demo-Server lauscht auf 127.0.0.1:18080 und liefert /demo. Gib im zweiten Terminal den curl-Befehl ein, der diese HTTP-Seite abruft und dabei den TCP-Handshake auslöst.',
       placeholder: 'Lokale HTTP-Anfrage eingeben',
       expectedInput: 'curl http://127.0.0.1:18080/demo',
       acceptedInputs: ['curl http://127.0.0.1:18080/demo'],
@@ -92,19 +110,19 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
         'curl öffnet eine TCP-Verbindung zu 127.0.0.1:18080 und fordert /demo an. Vor der HTTP-Anfrage muss der TCP-Verbindungsaufbau stattfinden. Die Antwort kommt von dem gerade gestarteten lokalen Server. Diese Aktion wird im Trainer nicht ausgeführt.',
     },
     {
-      prompt: 'Stoppe den Mitschnitt und gib einen Wireshark-Anzeigefilter ein, um die Verbindung zu untersuchen.',
+      prompt: 'Stoppe den Mitschnitt. Gib den Wireshark-Anzeigefilter ein, der TCP-Pakete mit Quell- oder Zielport 18080 in der Aufnahme anzeigt.',
       placeholder: 'Wireshark-Anzeigefilter',
       expectedInput: 'tcp.port == 18080',
-      acceptedInputs: ['tcp.port == 18080'],
+      acceptedInputs: ['tcp.port == 18080', 'tcp.port eq 18080'],
       output: 'Erwartete Reihenfolge im echten lokalen Mitschnitt (Port und Sequenznummern variieren):\n127.0.0.1:Clientport → 127.0.0.1:18080 [SYN]\n127.0.0.1:18080 → 127.0.0.1:Clientport [SYN, ACK]\n127.0.0.1:Clientport → 127.0.0.1:18080 [ACK]\nDanach folgen HTTP-Anfrage, Antwort und Verbindungsabbau.',
       explanation:
         'Ein Anzeigefilter blendet Pakete in der bereits aufgenommenen Spur ein oder aus. Lies die ersten drei TCP-Segmente zeitlich: SYN vom Client, SYN/ACK vom Server, ACK vom Client. Wireshark kann relative Sequenznummern anzeigen; die konkreten Port- und Sequenznummern sind nicht fest. Wenn keine Loopback-Aufnahme möglich ist, öffne die über den Antwortbereich verlinkte synthetische PCAP-Datei.',
     },
     {
-      prompt: 'Öffne nach dem optionalen Speichern des Mitschnitts eine einzelne Verbindung mit dem Stream-Filter.',
+      prompt: 'Öffne die beigefügte Datei ktn-loopback-live.pcapng. Der Demo-Stream hat dort die Nummer 0. Gib den Wireshark-Anzeigefilter ein, der nur diesen TCP-Stream zeigt.',
       placeholder: 'Wireshark-Anzeigefilter',
       expectedInput: 'tcp.stream eq 0',
-      acceptedInputs: ['tcp.stream eq 0'],
+      acceptedInputs: ['tcp.stream eq 0', 'tcp.stream == 0'],
       output: 'Der Stream zeigt den Handshake, die HTTP-Anfrage und -Antwort sowie den Verbindungsabbau in Reihenfolge.',
       explanation:
         'tcp.stream eq 0 ist ein Wireshark-Anzeigefilter für genau einen zugeordneten TCP-Stream. Die Streamnummer kann in einem anderen Mitschnitt abweichen; dann die Nummer aus der Spalte oder Paketdetailansicht verwenden. Für die allgemeine Portsuche bleibt tcp.port == 18080 passend.',
@@ -112,28 +130,28 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'o07-64ruur': [
     {
-      prompt: 'Gib die Abfrage ein, die den SOA-Record einer Beispieldomain zeigt.',
+      prompt: 'Frage den SOA-Record der Übungszone example.test ab. Verwende dig, nslookup oder host und den im System konfigurierten rekursiven DNS-Resolver; füge keine @server-Option hinzu.',
       placeholder: 'dig-Abfrage',
-      expectedInput: 'dig SOA example.test',
-      acceptedInputs: ['dig SOA example.test', 'dig example.test SOA'],
+      expectedInput: 'dig example.test SOA',
+      acceptedInputs: ['dig example.test SOA', 'dig -t SOA example.test', 'nslookup -type=SOA example.test', 'host -t SOA example.test'],
       output: 'Synthetische Beispielantwort:\nexample.test. IN SOA ns1.example.test. hostmaster.example.test. 2026121701 ...',
       explanation:
         'Der SOA-Record enthält zentrale Zonendaten, darunter den primären Nameserver und die Seriennummer. Eine größere Seriennummer zeigt üblicherweise neuere Zonendaten an.',
     },
     {
-      prompt: 'Gib die Abfrage für die zuständigen Nameserver ein.',
+      prompt: 'Frage den NS-Record derselben Übungszone example.test ab. Verwende dig, nslookup oder host und wieder den im System konfigurierten rekursiven Resolver; füge keine @server-Option hinzu.',
       placeholder: 'dig-Abfrage',
-      expectedInput: 'dig NS example.test',
-      acceptedInputs: ['dig NS example.test', 'dig example.test NS'],
+      expectedInput: 'dig example.test NS',
+      acceptedInputs: ['dig example.test NS', 'dig -t NS example.test', 'nslookup -type=NS example.test', 'host -t NS example.test'],
       output: 'Synthetische Beispielantwort:\nexample.test. IN NS ns1.example.test.\nexample.test. IN NS ns2.example.test.',
       explanation:
         'NS-Records nennen die Nameserver, die für eine Zone zuständig sind. Die Abfrage beantwortet eine andere Frage als SOA: Sie liefert die Nameservernamen.',
     },
     {
-      prompt: 'Gib die Abfrage für den Mailserver der Beispieldomain ein.',
+      prompt: 'Frage den MX-Record derselben Übungszone example.test ab. Verwende dig, nslookup oder host und wieder den im System konfigurierten rekursiven Resolver; füge keine @server-Option hinzu.',
       placeholder: 'dig-Abfrage',
-      expectedInput: 'dig MX example.test',
-      acceptedInputs: ['dig MX example.test', 'dig example.test MX'],
+      expectedInput: 'dig example.test MX',
+      acceptedInputs: ['dig example.test MX', 'dig -t MX example.test', 'nslookup -type=MX example.test', 'host -t MX example.test'],
       output: 'Synthetische Beispielantwort:\nexample.test. IN MX 10 mail.example.test.',
       explanation:
         'MX-Records nennen Mailserver und Präferenzwerte. Bei mehreren Einträgen wird der kleinere Wert zuerst versucht. Die Antwort ist fest vorgegeben und wurde nicht im Netz abgefragt.',
@@ -141,7 +159,7 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'ab-ip-zwei-netze': [
     {
-      prompt: 'Welche Linux-Befehle zeigen die IP-Adressen beziehungsweise Netzmasken oder Präfixe der Schnittstellen an?',
+      prompt: 'Gib eine Linux-Befehlseingabe ein, die IP-Adressen und Netzmasken beziehungsweise Präfixe aller Schnittstellen anzeigt.',
       placeholder: 'Befehl eingeben',
       expectedInput: 'ip -br address',
       acceptedInputs: [
@@ -153,10 +171,10 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
         'ip -br address zeigt eine kompakte Übersicht. ip addr, ip address und ip a zeigen dieselben Schnittstelleninformationen ausführlicher. ifconfig zeigt Adressen und Netzmasken ebenfalls, sofern das Werkzeug installiert ist. Beide Beispieladressen liegen in privaten IPv4-Bereichen. Erst die erfundene Topologie und ihre Route legen fest, dass 10.20.0.0/24 hier das KTDS-Netz ist; die Adressklasse allein sagt das nicht.',
     },
     {
-      prompt: 'Gib den Befehl ein, mit dem du Default-Route und verbundene Netze überprüfst.',
+      prompt: 'Gib eine Linux-Befehlseingabe ein, die die Default-Route und verbundenen IPv4-Netze aus der Routingtabelle anzeigt.',
       placeholder: 'Befehl eingeben',
       expectedInput: 'ip route',
-      acceptedInputs: ['ip route', 'ip r'],
+      acceptedInputs: ['ip route', 'ip r', 'route -n', 'netstat -rn'],
       output: 'Synthetisches Beispiel:\ndefault via 10.20.0.1 dev enp0s3\n10.20.0.0/24 dev enp0s3 src 10.20.0.10\n192.168.50.0/24 dev enp0s8 src 192.168.50.10',
       explanation:
         'Die Routingtabelle bindet ein Zielpräfix an ein Interface und optional an einen nächsten Hop. Hier zeigt die Route, dass 10.20.0.0/24 über enp0s3 läuft; laut Beispieltopologie ist das das KTDS-Netz. 192.168.0.0/16 ist genauso privat, gehört hier aber zu einem anderen Netz. Für die reale Umgebung gelten deren Interface-, Präfix- und Routeneinträge.',
@@ -164,37 +182,42 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'ab-hostbits': [
     {
-      prompt: 'Für ein IPv4-Netz /26: Wie viele Host-Bits bleiben? Gib nur die Zahl ein.',
-      placeholder: 'Anzahl der Bits',
-      expectedInput: '6',
-      acceptedInputs: ['6', 'sechs'],
+      answerMode: 'mc',
+      prompt: 'Ein IPv4-Netz hat das Präfix /26. Wie viele Host-Bits bleiben in der 32-Bit-Adresse?',
+      options: ['6 Bit', '26 Bit', '32 Bit', '58 Bit'],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: IPv4 hat 32 Bit. 32 − 26 Netz-Bits = 6 Host-Bits.',
+        '26 ist die Zahl der Netz-Bits, nicht der Host-Bits.',
+        '32 ist die Gesamtzahl der IPv4-Bits. Der Netzanteil belegt bereits 26 davon.',
+        'Die Zahl entsteht durch Addition und kann nicht die verbleibenden Bits angeben.',
+      ],
       output: '32 Gesamtbits − 26 Netzbits = 6 Host-Bits.',
       explanation:
         'IPv4-Adressen haben immer 32 Bit. Das Präfix /26 belegt 26 Bit für das Netz. Die übrigen 32 − 26 = 6 Bit können innerhalb des Netzes variieren.',
-      commonMistakes: [
-        { contains: '26', feedback: '26 ist die Zahl der Netz-Bits. Gefragt sind die verbleibenden Host-Bits: 32 − 26.' },
-      ],
     },
     {
-      prompt: 'Wie viele Hostadressen sind in einem gewöhnlichen /26-Subnetz nutzbar? Gib die Zahl ein.',
-      placeholder: 'Nutzbare Adressen',
-      expectedInput: '62',
-      acceptedInputs: ['62', '62 hosts', '62 hostadressen'],
+      answerMode: 'mc',
+      prompt: 'Wie viele gewöhnliche Hostadressen sind in einem IPv4-Subnetz mit Präfix /26 nutzbar? /31-Sonderfälle sind nicht gemeint.',
+      options: ['62 Adressen', '64 Adressen', '30 Adressen', '126 Adressen'],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: 6 Host-Bits ergeben 2⁶ = 64 Adressen. Netz- und Broadcast-Adresse sind keine gewöhnlichen Hostadressen: 64 − 2 = 62.',
+        '64 zählt alle Adressen im Block einschließlich Netz- und Broadcast-Adresse.',
+        '30 wäre die übliche Hostzahl bei /27, nicht bei /26.',
+        '126 ist die übliche Hostzahl bei /25.',
+      ],
       output: '2^6 Gesamtadressen = 64; abzüglich Netz- und Broadcast-Adresse: 64 − 2 = 62.',
       explanation:
         'Zuerst die Host-Bits bestimmen, dann 2 hoch diese Zahl rechnen. In einem gewöhnlichen IPv4-Subnetz sind die Netzadresse und die Broadcast-Adresse keine Hostadressen. Sonderfälle wie /31 für Punkt-zu-Punkt-Verbindungen gesondert behandeln.',
-      commonMistakes: [
-        { contains: '64', feedback: '64 zählt alle Adressen im Block. Für gewöhnliche Hostadressen ziehst du Netz- und Broadcast-Adresse ab: 64 − 2 = 62.' },
-        { contains: '30', feedback: 'Für /26 bleiben 6 Host-Bits, nicht 5. Daher 2^6 − 2 = 62.' },
-      ],
     },
   ],
   'ab-wireshark-bereiche': [
     {
-      prompt: 'Gib einen Filter ein, der im Beispiel alle Pakete einer einzelnen TCP-Verbindung zeigt.',
+      prompt: 'Öffne ktn-three-way-handshake.pcap. Der Mitschnitt enthält den Web-TCP-Handshake in Stream 0. Gib den Wireshark-Anzeigefilter ein, der alle Pakete dieser Verbindung zeigt.',
       placeholder: 'Wireshark-Anzeigefilter',
       expectedInput: 'tcp.stream eq 0',
-      acceptedInputs: ['tcp.stream eq 0'],
+      acceptedInputs: ['tcp.stream eq 0', 'tcp.stream == 0'],
       output: 'Wähle danach ein Paket aus: oben Paketliste, mittig dekodierte Paketdetails, unten Rohdaten als Bytes.',
       explanation:
         'Die Paketliste hilft, das richtige Paket zu finden. Die Detailansicht zerlegt es nach Protokollschichten. Die Byte-Ansicht zeigt den tatsächlich mitgeschnittenen Inhalt in Hexadezimal- und Textdarstellung. Ein markiertes Feld lässt sich mit den markierten Bytes abgleichen.',
@@ -205,7 +228,7 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
       prompt: 'Gib einen Wireshark-Anzeigefilter für TCP-Verkehr auf Port 80 ein.',
       placeholder: 'Anzeigefilter',
       expectedInput: 'tcp.port == 80',
-      acceptedInputs: ['tcp.port == 80'],
+      acceptedInputs: ['tcp.port == 80', 'tcp.port eq 80'],
       output: 'Der Filter blendet in einem geöffneten Mitschnitt TCP-Pakete mit Quell- oder Zielport 80 ein.',
       explanation:
         'Wireshark-Anzeigefilter verwenden die Feldsyntax mit ==. Sie verändern eine vorhandene PCAP-Datei nicht und entfernen keine Pakete.',
@@ -217,7 +240,7 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
       prompt: 'Gib die entsprechende BPF-Eingabe für einen Mitschnittfilter ein.',
       placeholder: 'Mitschnittfilter',
       expectedInput: 'tcp port 80',
-      acceptedInputs: ['tcp port 80'],
+      acceptedInputs: ['tcp port 80', 'tcp and port 80'],
       output: 'Der Filter begrenzt die Pakete bereits während der Aufnahme.',
       explanation:
         'Ein Mitschnittfilter verwendet BPF-Syntax und entscheidet vor dem Speichern, welche Pakete aufgenommen werden. Ein zu enger Filter kann Informationen dauerhaft aus dem Mitschnitt ausschließen.',
@@ -228,10 +251,10 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'ab-default-gateway': [
     {
-      prompt: 'Welche Linux-Eingabe zeigt die Route, die ein Host für ein entferntes Ziel auswählt?',
+      prompt: 'Welche Linux-Eingabe zeigt die gewählte Route zum IPv4-Ziel 203.0.113.20, einschließlich Gateway, Interface und Quelladresse?',
       placeholder: 'Befehl eingeben',
       expectedInput: 'ip route get 203.0.113.20',
-      acceptedInputs: ['ip route get 203.0.113.20'],
+      acceptedInputs: ['ip route get 203.0.113.20', 'ip r get 203.0.113.20'],
       output: 'Synthetisches Beispiel:\n203.0.113.20 via 192.0.2.1 dev eth0 src 192.0.2.10',
       explanation:
         'Die Ausgabe benennt Ziel, nächsten Hop (via), Ausgangsinterface (dev) und verwendete Quelladresse (src). Für ein nicht genauer passendes Ziel greift meist die Default-Route. Die Adressen stammen aus reservierten Dokumentationsnetzen.',
@@ -239,10 +262,10 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'ab-traceroute-grenzen': [
     {
-      prompt: 'Gib einen numerischen IPv4-traceroute-Befehl für das Beispielziel ein.',
+      prompt: 'Gib einen numerischen IPv4-Befehl mit traceroute oder tracepath für die reservierte Beispieladresse 198.51.100.20 ein.',
       placeholder: 'Befehl eingeben',
       expectedInput: 'traceroute -n 198.51.100.20',
-      acceptedInputs: ['traceroute -n 198.51.100.20', 'traceroute 198.51.100.20'],
+      acceptedInputs: ['traceroute -n 198.51.100.20', 'traceroute 198.51.100.20', 'tracepath -n 198.51.100.20'],
       output: 'Synthetische Beispielausgabe:\n1  192.0.2.1  1.2 ms\n2  * * *\n3  203.0.113.1  8.4 ms\n4  198.51.100.20  12.1 ms',
       explanation:
         'Jede Probe startet mit einer TTL, die schrittweise erhöht wird. Ein Stern bedeutet nur, dass innerhalb des Zeitlimits keine Antwort sichtbar war. Router oder Firewalls können ICMP filtern oder begrenzen; ein Stern beweist keinen Ausfall.',
@@ -250,19 +273,19 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'ab-ping-r-vs-traceroute': [
     {
-      prompt: 'Gib die Record-Route-Variante für das reservierte Beispielziel ein.',
+      prompt: 'Gib den Linux-Ping-Befehl ein, der für 198.51.100.20 die IPv4-Record-Route-Option anfragt.',
       placeholder: 'Befehl eingeben',
       expectedInput: 'ping -R 198.51.100.20',
-      acceptedInputs: ['ping -R 198.51.100.20'],
+      acceptedInputs: ['ping -R 198.51.100.20', 'ping -R -c 1 198.51.100.20'],
       output: 'Beispiel: ping -R 198.51.100.20',
       explanation:
         'Die IPv4-Record-Route-Option kann Routeradressen im Paket aufzeichnen. Sie hat nur Platz für wenige Einträge und wird oft nicht unterstützt. traceroute nutzt stattdessen Probes mit veränderter TTL und zeigt den Hinweg.',
     },
     {
-      prompt: 'Gib den Befehl für die TTL-basierte Hinwegmessung ein.',
+      prompt: 'Gib einen numerischen traceroute- oder tracepath-Befehl für den Hinweg zu 198.51.100.20 ein.',
       placeholder: 'Befehl eingeben',
       expectedInput: 'traceroute -n 198.51.100.20',
-      acceptedInputs: ['traceroute -n 198.51.100.20', 'traceroute 198.51.100.20'],
+      acceptedInputs: ['traceroute -n 198.51.100.20', 'traceroute 198.51.100.20', 'tracepath -n 198.51.100.20'],
       output: 'Synthetisches Beispiel: 192.0.2.1 → 203.0.113.1 → 198.51.100.20',
       explanation:
         'Ein traceroute vom eigenen Rechner untersucht den Hinweg der Probes. Ein vollständiger Rückweg ist daraus nicht sicher abzulesen. Dafür braucht man eine Messung aus der Gegenrichtung oder eine unterstützte Record-Route-Methode.',
@@ -270,7 +293,7 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'ab-arp-paket': [
     {
-      prompt: 'Gib den Wireshark-Anzeigefilter ein, der ARP-Anfragen und -Antworten zeigt.',
+      prompt: 'Die IPv4-Beispielanalyse zeigt eine ARP-Anfrage nach 192.0.2.1 und deren Antwort. Gib den Wireshark-Anzeigefilter ein, der beide ARP-Pakete anzeigt.',
       placeholder: 'Anzeigefilter',
       expectedInput: 'arp',
       acceptedInputs: ['arp'],
@@ -281,25 +304,48 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'ab-frag-offset-id': [
     {
-      prompt: 'Gib einen Wireshark-Filter ein, der alle IPv4-Fragmente der Beispielaufzeichnung zeigt.',
+      prompt: 'Öffne die beigefügte Datei ktn-ipv4-fragmentierung.pcap. Gib einen Wireshark-Anzeigefilter ein, der IPv4-Datagramme mit gesetztem MF-Flag oder einem Fragment-Offset größer null zeigt.',
       placeholder: 'Wireshark-Anzeigefilter',
       expectedInput: 'ip.flags.mf == 1 || ip.frag_offset > 0',
-      acceptedInputs: ['ip.flags.mf == 1 || ip.frag_offset > 0', 'ip.flags.mf==1||ip.frag_offset>0'],
+      acceptedInputs: ['ip.flags.mf == 1 || ip.frag_offset > 0', 'ip.flags.mf==1||ip.frag_offset>0', 'ip.flags.mf eq 1 or ip.frag_offset gt 0'],
       output: 'Synthetische PCAP-Zeilen:\nID 0x4242 · Offset 0 · MF 1 · Daten 744 Byte\nID 0x4242 · Offset 93 · MF 1 · Daten 744 Byte\nID 0x4242 · Offset 186 · MF 0 · Daten 520 Byte',
       explanation:
         'Gleiche Quell- und Zieladresse, Protokoll und Identification-Feld gehören zur Zuordnung. MF=1 bedeutet: Es folgen weitere Fragmente. Das letzte Fragment hat MF=0. Der Offset wird in 8-Byte-Einheiten angegeben; die Beispiel-PCAP enthält keine realen Mitschnitte.',
     },
     {
-      prompt: 'Der zweite Eintrag hat den Offset 93. Wie viele Byte nach Beginn der ursprünglichen Fragmentdaten startet er? Gib die Zahl ein.',
-      placeholder: 'Byteposition',
-      expectedInput: '744',
-      acceptedInputs: ['744', '744 byte', '744 bytes'],
+      answerMode: 'mc',
+      prompt: 'In ktn-ipv4-fragmentierung.pcap liegen mehrere IPv4-Fragmente vor. Welche Felder helfen dabei, Fragmente desselben Datagramms zuzuordnen und ihre Position zusammenzusetzen?',
+      options: [
+        'Gleiche Quell- und Ziel-IP, Protokoll und Identification; Fragment Offset für die Position, MF für weitere Fragmente',
+        'Gleiche Ethernet-Quell-MAC und TCP-Port; TTL ordnet die Nutzdatenposition',
+        'Nur gleiche Identification; die Reihenfolge ergibt sich aus der Reihenfolge in der Paketliste',
+        'DNS-ID und UDP-Port; das DF-Flag gibt die Position jedes Fragments an',
+      ],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: Die Kombination aus Quell-/Ziel-IP, Protokoll und Identification ordnet Fragmente zu. Offset gibt die Position, MF signalisiert weitere Fragmente.',
+        'Ethernet-Adressen können sich auf dem Weg ändern, und TCP-Ports sind nicht das Zuordnungsschema für IPv4-Fragmente.',
+        'Identification allein reicht nicht; sie kann in verschiedenen Datagrammen wiederverwendet werden. Die Offset-Felder bestimmen die Position.',
+        'DNS-ID ist hier nicht relevant. DF bedeutet Don’t Fragment und enthält keine Positionsangabe.',
+      ],
+      output: 'Zum Zusammenfügen gleicher Quell- und Zieladresse, IP-Protokoll sowie Identification prüfen; danach mit Fragment Offset ordnen und das letzte Fragment am MF-Flag erkennen.',
+      explanation:
+        'Fragmente gehören zusammen, wenn Quelladresse, Zieladresse, Protocol und Identification übereinstimmen. Fragment Offset gibt die Position im ursprünglichen Datenteil an; MF=1 zeigt an, dass noch weitere Fragmente folgen.',
+    },
+    {
+      answerMode: 'mc',
+      prompt: 'Im zweiten Fragment der Datei ktn-ipv4-fragmentierung.pcap steht im Feld Fragment Offset der Wert 93. An welcher Byteposition der ursprünglichen IP-Nutzdaten beginnt dieses Fragment?',
+      options: ['Bei Byte 744', 'Bei Byte 93', 'Bei Byte 8', 'Bei Byte 93 000'],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: IPv4 zählt Fragment-Offsets in 8-Byte-Einheiten. 93 × 8 = 744 Byte.',
+        '93 ist die Zahl der 8-Byte-Blöcke, nicht die Byteposition.',
+        '8 Byte ist die Größe einer Offset-Einheit; der Feldwert muss damit multipliziert werden.',
+        'Hier wurde der Offset falsch als Dezimalstellenwert interpretiert. Multipliziere 93 mit 8.',
+      ],
       output: '93 × 8 Byte = 744 Byte.',
       explanation:
         'Das Offset-Feld zählt nicht einzelne Byte, sondern 8-Byte-Blöcke. Multipliziere daher den Feldwert mit acht. Für 93 ergibt sich 744 Byte.',
-      commonMistakes: [
-        { contains: '93', feedback: '93 ist der Wert des Offset-Feldes, nicht die Byteposition. Multipliziere 93 × 8 = 744 Byte.' },
-      ],
     },
   ],
   'ab-ndp-dad': [
@@ -307,7 +353,7 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
       prompt: 'Gib einen Wireshark-Filter ein, der Neighbor Solicitations und Advertisements anzeigt.',
       placeholder: 'Wireshark-Anzeigefilter',
       expectedInput: 'icmpv6.type == 135 || icmpv6.type == 136',
-      acceptedInputs: ['icmpv6.type == 135 || icmpv6.type == 136', 'icmpv6.type==135||icmpv6.type==136'],
+      acceptedInputs: ['icmpv6.type == 135 || icmpv6.type == 136', 'icmpv6.type==135||icmpv6.type==136', 'icmpv6.type eq 135 or icmpv6.type eq 136'],
       output: 'Typ 135: Neighbor Solicitation · Typ 136: Neighbor Advertisement',
       explanation:
         'Neighbor Solicitation fragt nach einem Nachbarn oder prüft eine Adresse; Neighbor Advertisement enthält eine Antwort. NDP verwendet ICMPv6 und Multicastgruppen.',
@@ -315,7 +361,7 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'ab-tcp-abbau': [
     {
-      prompt: 'Gib einen Filter ein, der den synthetischen TCP-Stream mit Handshake und Verbindungsabbau zeigt.',
+      prompt: 'Öffne die beigefügte TCP-Beispielaufzeichnung. Dort ist der Verbindungsaufbau und -abbau in Stream 0. Gib den Wireshark-Anzeigefilter ein, der nur diesen Stream zeigt.',
       placeholder: 'Wireshark-Anzeigefilter',
       expectedInput: 'tcp.stream eq 0',
       acceptedInputs: ['tcp.stream eq 0'],
@@ -324,10 +370,21 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
         'FIN beendet eine Richtung geordnet; beide Seiten können ihre Senderichtung getrennt schließen. Daher kann der normale Abbau mehrere FIN- und ACK-Pakete enthalten. RST beendet oder weist eine Verbindung abrupt zurück.',
     },
     {
-      prompt: 'Gib den Unterschied zwischen FIN und RST kurz ein.',
-      placeholder: 'Unterschied eingeben',
-      expectedInput: 'FIN beendet geordnet; RST beendet abrupt',
-      acceptedInputs: ['FIN beendet geordnet; RST beendet abrupt', 'FIN geordnet; RST abrupt'],
+      answerMode: 'mc',
+      prompt: 'Welche Aussage beschreibt FIN und RST beim TCP-Verbindungsabbau korrekt?',
+      options: [
+        'FIN signalisiert ein geordnetes Ende einer Senderichtung; RST setzt die Verbindung abrupt zurück.',
+        'FIN setzt die Verbindung abrupt zurück; RST bestätigt alle ausstehenden Daten geordnet.',
+        'FIN und RST bedeuten beide ausschließlich, dass der Server normal geschlossen hat.',
+        'RST ist die Bestätigung eines FIN und muss bei jedem normalen Abbau folgen.',
+      ],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: FIN schließt eine Senderichtung geordnet; RST ist ein sofortiger Reset oder eine Zurückweisung.',
+        'Die Bedeutungen sind vertauscht. RST ist der abrupte Reset.',
+        'FIN/RST geben nicht zwingend an, dass nur der Server geschlossen hat; FIN schließt eine Richtung.',
+        'Ein normaler TCP-Abbau wird mit FIN/ACK ausgetauscht. RST ist dafür nicht erforderlich.',
+      ],
       output: 'FIN signalisiert das geordnete Ende einer Senderichtung. RST setzt die Verbindung sofort zurück oder weist sie zurück.',
       explanation:
         'TCP-FIN lässt ausstehende Daten und Bestätigungen geordnet abschließen. RST ist ein sofortiger Reset und kann auf eine abgebrochene oder unerwartete Verbindung hinweisen.',
@@ -335,10 +392,10 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'ab-dns-records': [
     {
-      prompt: 'Gib den Befehl ein, der im Beispiel die MX-Einträge einer Domain abfragt.',
+      prompt: 'Gib eine DNS-Abfrage mit dig, nslookup oder host ein, die den MX-Record der Übungszone example.test beim im System konfigurierten Resolver abfragt.',
       placeholder: 'DNS-Abfrage eingeben',
-      expectedInput: 'dig MX example.test',
-      acceptedInputs: ['dig MX example.test', 'dig example.test MX'],
+      expectedInput: 'dig example.test MX',
+      acceptedInputs: ['dig example.test MX', 'dig -t MX example.test', 'nslookup -type=MX example.test', 'host -t MX example.test'],
       output: 'Synthetische Beispielantwort:\nexample.test.  300  IN  MX  10 mail.example.test.',
       explanation:
         'MX nennt Mailserver und eine Präferenzzahl. Bei mehreren MX-Einträgen wird zuerst der kleinere Präferenzwert versucht. example.test ist eine reservierte Beispieldomain; die Ausgabe ist nicht live abgefragt.',
@@ -346,7 +403,7 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'ab-email-rollen': [
     {
-      prompt: 'Starte im Übungsdialog eine SMTP-Verbindung zum reservierten Beispielserver.',
+      prompt: 'Öffne im Übungsdialog eine SMTP-Verbindung zum reservierten Server mail.example.test auf TCP-Port 25.',
       placeholder: 'Befehl eingeben',
       expectedInput: 'telnet mail.example.test 25',
       acceptedInputs: ['telnet mail.example.test 25', 'nc mail.example.test 25'],
@@ -355,7 +412,7 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
         'Ein Mailprogramm (MUA) übergibt eine ausgehende Nachricht per SMTP an einen Mailserver (MTA). Im Trainer wird keine Verbindung aufgebaut; die Antwort ist fest vorgegeben.',
     },
     {
-      prompt: 'Melde den SMTP-Client mit EHLO an.',
+      prompt: 'Melde den SMTP-Client client.example.test mit EHLO beim Server an. Gib die vollständige SMTP-Zeile ein.',
       placeholder: 'SMTP-Zeile',
       expectedInput: 'EHLO client.example.test',
       acceptedInputs: ['EHLO client.example.test', 'HELO client.example.test'],
@@ -364,7 +421,7 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
         'EHLO meldet den Client und kann SMTP-Erweiterungen aushandeln. HELO ist die ältere Grundform. Beide Befehle gehören zum SMTP-Dialog.',
     },
     {
-      prompt: 'Gib den SMTP-Befehl ein, der den Absender des Envelope festlegt.',
+      prompt: 'Setze im SMTP-Envelope sender@example.test als Absender. Gib die vollständige MAIL-FROM-Zeile ein.',
       placeholder: 'SMTP-Zeile',
       expectedInput: 'MAIL FROM:<sender@example.test>',
       acceptedInputs: ['MAIL FROM:<sender@example.test>'],
@@ -373,7 +430,7 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
         'MAIL FROM legt den Envelope-Absender für den Transport fest. Dieser kann vom sichtbaren From-Feld im Nachrichtentext abweichen.',
     },
     {
-      prompt: 'Gib den SMTP-Befehl ein, der den Empfänger festlegt.',
+      prompt: 'Setze im SMTP-Envelope recipient@example.test als Empfänger. Gib die vollständige RCPT-TO-Zeile ein.',
       placeholder: 'SMTP-Zeile',
       expectedInput: 'RCPT TO:<recipient@example.test>',
       acceptedInputs: ['RCPT TO:<recipient@example.test>'],
@@ -382,7 +439,7 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
         'RCPT TO nennt einen Envelope-Empfänger. Der Befehl kann für mehrere Empfänger wiederholt werden. Es wird hier keine echte Mail versendet.',
     },
     {
-      prompt: 'Starte den Nachrichtenteil und beende ihn anschließend mit einer einzelnen Punktzeile.',
+      prompt: 'Beginne nach den Envelope-Befehlen den SMTP-Nachrichtenteil. Verwende den Header Subject: Test, eine Leerzeile, den Text Hallo und anschließend eine einzelne Zeile mit einem Punkt.',
       placeholder: 'SMTP-Zeilen (mit Zeilenumbrüchen)',
       expectedInput: 'DATA\nSubject: Test\n\nHallo\n.',
       acceptedInputs: ['DATA\nSubject: Test\n\nHallo\n.'],
@@ -396,7 +453,7 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'o08-1monayc': [
     {
-      prompt: 'Starte im Übungsdialog einen POP3-Abruf beim reservierten Beispielserver.',
+      prompt: 'Öffne im Übungsdialog eine POP3-Verbindung zum reservierten Server mail.example.test auf TCP-Port 110.',
       placeholder: 'Befehl eingeben',
       expectedInput: 'telnet mail.example.test 110',
       acceptedInputs: ['telnet mail.example.test 110', 'nc mail.example.test 110'],
@@ -405,7 +462,7 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
         'POP3 ist ein Protokoll zum Abruf eines Postfachs. Hier wird keine Verbindung aufgebaut. In einem echten Labor ausschließlich den freigegebenen Server und ein Übungskonto verwenden.',
     },
     {
-      prompt: 'Gib die POP3-Befehle für Anmeldung und Abruf einer Nachricht ein.',
+      prompt: 'Verwende im synthetischen POP3-Dialog den Platzhalterbenutzer student und das Platzhalterkennwort demo-only. Liste die Nachrichten, rufe Nachricht 1 ab und beende die Sitzung. Gib alle Zeilen in dieser Reihenfolge ein.',
       placeholder: 'POP3-Zeilen (mit Zeilenumbrüchen)',
       expectedInput: 'USER student\nPASS demo-only\nLIST\nRETR 1\nQUIT',
       acceptedInputs: ['USER student\nPASS demo-only\nLIST\nRETR 1\nQUIT'],
@@ -434,7 +491,7 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
       prompt: 'Gib danach den Befehl ein, mit dem du Default-Route und verbundene Netze findest.',
       placeholder: 'Befehl eingeben',
       expectedInput: 'ip route',
-      acceptedInputs: ['ip route', 'ip r'],
+      acceptedInputs: ['ip route', 'ip r', 'route -n', 'netstat -rn'],
       output: 'Synthetisches Beispiel:\ndefault via 10.20.0.1 dev enp0s3\n10.20.0.0/24 dev enp0s3 src 10.20.0.10',
       explanation:
         'Die Route zeigt, über welche Schnittstelle und welchen nächsten Hop ein Ziel erreicht wird. Sie ergänzt die Adressliste: Eine Adresse allein erklärt noch nicht, für welchen Verkehr die Schnittstelle verwendet wird.',
@@ -442,26 +499,41 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'o03-1uadk9e': [
     {
-      prompt: 'Gib die vier DHCP-Nachrichten in der richtigen Reihenfolge ein.',
-      placeholder: 'Nachrichtenfolge eingeben',
-      expectedInput: 'Discover → Offer → Request → Acknowledge',
-      acceptedInputs: [
+      answerMode: 'mc',
+      prompt: 'Welche Reihenfolge beschreibt den normalen DHCPv4-Adressvergabeprozess (DORA)?',
+      options: [
         'Discover → Offer → Request → Acknowledge',
-        'DHCPDISCOVER → DHCPOFFER → DHCPREQUEST → DHCPACK',
-        'Discover Offer Request Acknowledge',
+        'Offer → Discover → Acknowledge → Request',
+        'Request → Discover → Offer → Acknowledge',
+        'Discover → Request → Offer → Acknowledge',
+      ],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: Der Client sucht einen Server, erhält ein Angebot, fordert es an und bekommt die Bestätigung.',
+        'Der Client muss zuerst Discover senden; ein Offer kommt erst als Antwort.',
+        'Ein Client kann ein Angebot nicht vor dem Discover anfordern.',
+        'Der Server muss sein Offer senden, bevor der Client mit Request antwortet.',
       ],
       output: 'DORA: Der Client sucht einen Server, erhält ein Angebot, fordert eines an und bekommt die Bestätigung.',
       explanation:
         'DORA ist die Reihenfolge Discover, Offer, Request, Acknowledge. Der Client kann zu Beginn noch keine normale IPv4-Adresse verwenden; die erste Suche wird deshalb typischerweise als Broadcast gesendet.',
-      commonMistakes: [
-        { contains: 'Offer → Discover', feedback: 'Der Client beginnt mit Discover. Erst danach kann der Server ein Offer zurücksenden.' },
-      ],
     },
     {
-      prompt: 'Nenne zwei Alternativen zur dynamischen IPv4-Zuweisung mit DHCP.',
-      placeholder: 'Alternativen eingeben',
-      expectedInput: 'statische Konfiguration; SLAAC',
-      acceptedInputs: ['statische Konfiguration; SLAAC', 'statisch; SLAAC', 'manuelle statische Konfiguration; IPv6-SLAAC'],
+      answerMode: 'mc',
+      prompt: 'Welche Zuordnungen von Adresskonfigurationsverfahren und IP-Version sind korrekt? Wähle beide zutreffenden Antworten.',
+      options: [
+        'IPv4: manuelle statische Konfiguration',
+        'IPv6: SLAAC auf Grundlage von Router Advertisements',
+        'IPv4: SLAAC auf Grundlage von Router Advertisements',
+        'IPv6: DHCPDISCOVER und DHCPOFFER aus DHCPv4',
+      ],
+      correctOptions: [0, 1],
+      optionFeedback: [
+        'Richtig: Bei statischer Konfiguration werden IPv4-Adresse und weitere Werte manuell festgelegt.',
+        'Richtig: SLAAC ist ein IPv6-Verfahren, das Router Advertisements verwendet.',
+        'SLAAC ist die IPv6-Adressautokonfiguration und vergibt keine IPv4-Adresse.',
+        'DHCPDISCOVER und DHCPOFFER gehören zu DHCPv4, nicht zu einer IPv6-Konfiguration.',
+      ],
       output: 'Eine Adresse kann manuell festgelegt werden; IPv6-Hosts können außerdem SLAAC zur selbstständigen Konfiguration verwenden.',
       explanation:
         'Eine statische Konfiguration wird administrativ eingetragen. SLAAC ist ein IPv6-Verfahren, bei dem ein Host aus Router Advertisements und lokalen Regeln eine Adresse bildet. Das sind unterschiedliche Verfahren und Protokollkontexte.',
@@ -478,24 +550,29 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
         'ARP löst eine IPv4-Adresse in eine MAC-Adresse auf dem lokalen Link auf. Der Filter zeigt sowohl Anfragen als auch Antworten; die Beispieladressen und lokal verwaltete MAC-Adresse sind künstlich.',
     },
     {
-      prompt: 'Gib die vier Schritte der ARP-Auflösung in der richtigen Reihenfolge ein.',
-      placeholder: 'Ablauf eingeben',
-      expectedInput: 'Cache prüfen → Broadcast Request → gezielte Reply → Cache aktualisieren',
-      acceptedInputs: [
-        'Cache prüfen → Broadcast Request → gezielte Reply → Cache aktualisieren',
-        'ARP-Cache prüfen → Broadcast-Request → Unicast-Reply → ARP-Cache aktualisieren',
+      answerMode: 'mc',
+      prompt: 'Ein Host muss im selben IPv4-Subnetz die MAC-Adresse für 192.0.2.1 finden. Welche Reihenfolge beschreibt die ARP-Auflösung?',
+      options: [
+        'ARP-Cache prüfen → falls kein Eintrag: Broadcast-Request → gezielte Reply → Zuordnung im Cache speichern',
+        'Broadcast-Request senden → danach Cache prüfen → Router leitet die MAC-Antwort weiter',
+        'DNS-Cache prüfen → Unicast-Request an 192.0.2.1 → IP-Adresse speichern',
+        'ARP-Cache löschen → gezielte Anfrage an alle Geräte → Broadcast-Reply speichern',
+      ],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: Erst wird der Cache geprüft. Fehlt der Eintrag, folgt der Broadcast-Request; das Ziel antwortet üblicherweise gezielt.',
+        'Der Cache wird vor der Anfrage geprüft. ARP-Broadcasts werden nicht über Router weitergeleitet.',
+        'DNS löst Namen auf. ARP ordnet eine lokale IPv4-Adresse einer MAC-Adresse zu.',
+        'Eine Anfrage an alle Geräte ist ein Broadcast; die passende Antwort erfolgt typischerweise gezielt und wird anschließend gespeichert.',
       ],
       output: 'Der Sender fragt im lokalen Netz nach der MAC-Adresse, erhält die Zuordnung und speichert sie zeitlich begrenzt.',
       explanation:
         'Zuerst wird der ARP-Cache geprüft. Fehlt ein Eintrag, geht die Anfrage als Broadcast an alle Geräte des lokalen Links. Das passende Gerät antwortet üblicherweise gezielt; der Sender speichert die Zuordnung für spätere Pakete.',
-      commonMistakes: [
-        { contains: 'unicast request', feedback: 'Die ARP-Anfrage wird lokal als Broadcast gesendet. Typischerweise ist erst die Antwort gezielt.' },
-      ],
     },
   ],
   'o04-1wu20xc': [
     {
-      prompt: 'Gib den Wireshark-Filter ein, der alle Fragmente der IPv4-Beispielaufzeichnung einblendet.',
+      prompt: 'Öffne ktn-ipv4-fragmentierung.pcap. Gib einen Wireshark-Anzeigefilter ein, der IPv4-Datagramme mit gesetztem MF-Flag oder einem Fragment-Offset größer null einblendet.',
       placeholder: 'Anzeigefilter',
       expectedInput: 'ip.flags.mf == 1 || ip.frag_offset > 0',
       acceptedInputs: ['ip.flags.mf == 1 || ip.frag_offset > 0', 'ip.flags.mf==1||ip.frag_offset>0'],
@@ -504,24 +581,35 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
         'MF=1 zeigt an, dass weitere Fragmente folgen; das letzte Fragment hat MF=0. Identification sowie Quell- und Zieladresse helfen, Fragmente desselben Datagramms zuzuordnen. Der Filter verwendet Wireshark-Anzeigefeldnamen.',
     },
     {
-      prompt: 'Das zweite Fragment hat Offset 93. Wie viele Byte nach Beginn der ursprünglichen Fragmentdaten startet es?',
-      placeholder: 'Byteposition eingeben',
-      expectedInput: '744',
-      acceptedInputs: ['744', '744 byte', '93 × 8 = 744 byte'],
+      answerMode: 'mc',
+      prompt: 'Im zweiten Fragment von ktn-ipv4-fragmentierung.pcap steht Fragment Offset 93. Bei welchem Byte-Offset der ursprünglichen IP-Nutzdaten beginnt es?',
+      options: ['744 Byte', '93 Byte', '8 Byte', '1480 Byte'],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: 93 Offset-Einheiten × 8 Byte je Einheit = 744 Byte.',
+        'Der angezeigte Offset zählt 8-Byte-Einheiten statt einzelner Byte.',
+        '8 Byte entsprechen nur einer Offset-Einheit; multipliziere mit dem Feldwert 93.',
+        '1480 Byte wäre ein anderer möglicher Offsetwert, aber nicht das Ergebnis für den Feldwert 93.',
+      ],
       output: '93 × 8 Byte = 744 Byte.',
       explanation:
         'Das IPv4-Fragment-Offset zählt 8-Byte-Blöcke. Multipliziere deshalb den Offset-Wert mit 8, um die Startposition in Byte zu erhalten. Der Offset bezieht sich auf den Datenteil des ursprünglichen IP-Datagramms.',
-      commonMistakes: [
-        { contains: '93', feedback: '93 ist die Zahl der 8-Byte-Blöcke. Multipliziere 93 × 8; die Startposition beträgt 744 Byte.' },
-      ],
     },
     {
-      prompt: 'Gib an, wer bei IPv4 und IPv6 fragmentieren darf.',
-      placeholder: 'Antwort eingeben',
-      expectedInput: 'IPv4: Router dürfen fragmentieren; IPv6: nur der Absender',
-      acceptedInputs: [
-        'IPv4: Router dürfen fragmentieren; IPv6: nur der Absender',
-        'IPv4 Router; IPv6 nur der Quellhost',
+      answerMode: 'mc',
+      prompt: 'Welches Gerät darf auf dem Übertragungsweg ein zu großes IP-Paket fragmentieren?',
+      options: [
+        'Bei IPv4 darf ein Router fragmentieren, wenn DF nicht gesetzt ist; bei IPv6 fragmentiert nur der Quellhost.',
+        'Bei IPv4 und IPv6 fragmentiert immer der nächste Router.',
+        'Bei IPv4 fragmentiert nur der Quellhost; bei IPv6 darf jeder Router fragmentieren.',
+        'Weder bei IPv4 noch bei IPv6 ist Fragmentierung möglich.',
+      ],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: IPv4-Router dürfen ohne DF fragmentieren. IPv6-Router fragmentieren nicht; der Quellhost passt das Paket an.',
+        'IPv6-Router fragmentieren nicht, und bei IPv4 verhindert das gesetzte DF-Flag eine Fragmentierung durch Router.',
+        'Die Regeln sind vertauscht: IPv6-Router dürfen nicht fragmentieren.',
+        'Beide IP-Versionen kennen Fragmentierung, aber mit unterschiedlichen Regeln und Zuständigkeiten.',
       ],
       output: 'IPv4-Router können fragmentieren, sofern DF dies nicht verbietet. Bei IPv6 fragmentiert nur der Quellhost; Router melden eine zu kleine MTU zurück.',
       explanation:
@@ -533,42 +621,58 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
       prompt: 'Gib einen Wireshark-Anzeigefilter ein, der SMTP und TLS im Mitschnitt zeigt.',
       placeholder: 'Anzeigefilter',
       expectedInput: 'smtp || tls',
-      acceptedInputs: ['smtp || tls', 'smtp||tls'],
+      acceptedInputs: ['smtp || tls', 'smtp||tls', 'smtp or tls'],
       output: 'Beispiel: vor STARTTLS kann SMTP lesbare Befehle enthalten; danach erscheinen TLS-Datensätze statt lesbarem Mailtext.',
       explanation:
         'Der Filter zeigt von Wireshark erkannte SMTP- und TLS-Pakete. Bei STARTTLS kann ein Klartextdialog vor dem TLS-Wechsel sichtbar sein. Bei TLS von Verbindungsbeginn an fehlt dieser Klartextanfang. Die Filterung selbst erzeugt keinen Netzverkehr.',
     },
     {
-      prompt: 'Gib kurz ein, was ohne Sitzungsschlüssel in einem TLS-Mitschnitt sichtbar bleibt.',
-      placeholder: 'Sichtbare Informationen eingeben',
-      expectedInput: 'Metadaten sichtbar; Anwendungsinhalt verschlüsselt',
-      acceptedInputs: [
-        'Metadaten sichtbar; Anwendungsinhalt verschlüsselt',
-        'Adressen, Ports und Größen sichtbar; Inhalt verschlüsselt',
+      answerMode: 'mc',
+      prompt: 'Ein TLS-Mitschnitt liegt ohne Sitzungsschlüssel vor. Welche Aussage zu den sichtbaren Informationen trifft am ehesten zu?',
+      options: [
+        'IP-Adressen, Ports, Zeitpunkte und Paketlängen sind meist sichtbar; der geschützte Anwendungsinhalt bleibt verschlüsselt.',
+        'Der gesamte Mitschnitt einschließlich IP-Adressen und Paketlängen ist unsichtbar.',
+        'Der Mailtext ist immer lesbar, weil Wireshark TLS automatisch entschlüsselt.',
+        'Ohne Schlüssel sind nur Ethernet-MAC-Adressen sichtbar; IP-Adressen und Ports sind verschlüsselt.',
+      ],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: TLS schützt den Anwendungsinhalt; die Paket- und Transportmetadaten bleiben häufig beobachtbar.',
+        'Verschlüsselung versteckt nicht den gesamten Netzverkehr. Adressen und äußere Paketmerkmale bleiben sichtbar.',
+        'Wireshark kann TLS nicht ohne passende Sitzungsschlüssel automatisch entschlüsseln.',
+        'IP-Adressen und TCP/UDP-Ports gehören zu äußeren Headern und bleiben üblicherweise sichtbar.',
       ],
       output: 'Sichtbar bleiben häufig Adressen, Ports, Zeitpunkte, Paketlängen und Teile des TLS-Handshakes; der geschützte Anwendungsinhalt bleibt ohne passende Schlüssel verschlüsselt.',
       explanation:
         'Verschlüsselung schützt den Nachrichteninhalt auf dem Übertragungsweg. Sie versteckt nicht automatisch alle Verbindungsmetadaten. Welche Handshake-Details sichtbar sind, hängt unter anderem von TLS-Version und Sitzungsschlüsseln ab.',
-      commonMistakes: [
-        { contains: 'alles unsichtbar', feedback: 'Auch bei verschlüsseltem Inhalt bleiben meist IP-Adressen, Ports, Zeitpunkte und Paketgrößen sichtbar.' },
-      ],
     },
   ],
   'o11-9an03p': [
     {
-      prompt: 'Für eine freigegebene Loopback-Demo: Gib den BPF-Mitschnittfilter für den lokalen Webserver ein.',
+      prompt: 'Für die freigegebene Loopback-Demo auf 127.0.0.1:18080: Gib den BPF-Mitschnittfilter ein, der nur TCP-Verkehr auf Port 18080 aufzeichnet.',
       placeholder: 'Mitschnittfilter',
       expectedInput: 'tcp port 18080',
-      acceptedInputs: ['tcp port 18080'],
+      acceptedInputs: ['tcp port 18080', 'tcp and port 18080'],
       output: 'Der Mitschnitt wird auf den lokalen TCP-Demo-Port 18080 begrenzt.',
       explanation:
         'Ein enger Mitschnittfilter reduziert die gespeicherten Daten schon während der Aufnahme. Die Demo lauscht ausschließlich auf 127.0.0.1. Mitschnitte dürfen nur auf freigegebenen Systemen und nach den geltenden Laborregeln erstellt werden.',
     },
     {
-      prompt: 'Gib die drei Wireshark-Bereiche in der Reihenfolge von oben nach unten ein.',
-      placeholder: 'Bereiche eingeben',
-      expectedInput: 'Paketliste → Paketdetails → Byte-Ansicht',
-      acceptedInputs: ['Paketliste → Paketdetails → Byte-Ansicht', 'Paketliste, Paketdetails, Byte-Ansicht'],
+      answerMode: 'mc',
+      prompt: 'Welche Reihenfolge haben die drei Hauptbereiche der Wireshark-Oberfläche von oben nach unten?',
+      options: [
+        'Paketliste → Paketdetails → Byte-Ansicht',
+        'Byte-Ansicht → Paketliste → Paketdetails',
+        'Paketdetails → Byte-Ansicht → Paketliste',
+        'Paketliste → Byte-Ansicht → Paketdetails',
+      ],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: Oben die Paketliste, darunter die dekodierten Paketdetails, unten die Rohbytes.',
+        'Die Byte-Ansicht befindet sich normalerweise unten, nicht oben.',
+        'Die Paketliste steht oben und hilft beim Auswählen eines Pakets.',
+        'Paketdetails werden vor der Byte-Ansicht angezeigt.',
+      ],
       output: 'Oben: Paketliste · Mitte: dekodierte Paketdetails · Unten: Rohdaten als Bytes.',
       explanation:
         'Die Paketliste hilft, ein Paket über Zeit, Quelle, Ziel und Protokoll zu finden. Die Detailansicht zerlegt es nach Protokollfeldern. Die Byte-Ansicht zeigt den Rohinhalt als Hexadezimal- und Textdarstellung.',
@@ -576,7 +680,7 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'ab-pdu-kapselung': [
     {
-      prompt: 'Gib den Wireshark-Anzeigefilter für den Web-TCP-Stream ein.',
+      prompt: 'Öffne die beigefügte TCP-Beispielaufzeichnung. Der Web-TCP-Stream ist dort Stream 0. Gib den Wireshark-Anzeigefilter ein, der genau diesen Stream anzeigt.',
       placeholder: 'Anzeigefilter',
       expectedInput: 'tcp.stream eq 0',
       acceptedInputs: ['tcp.stream eq 0'],
@@ -585,16 +689,44 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
         'Der Stream-Filter fasst die Pakete einer Verbindung zusammen. Wähle ein Paket aus und klappe die Protokollabschnitte in der Detailansicht auf, um die Kapselung zu untersuchen.',
     },
     {
-      prompt: 'Gib die Kapselungsreihenfolge vom innersten Anwendungsprotokoll bis zum Ethernet-Frame ein.',
-      placeholder: 'Protokollreihenfolge eingeben',
-      expectedInput: 'HTTP → TCP → IPv4 → Ethernet II',
-      acceptedInputs: ['HTTP → TCP → IPv4 → Ethernet II', 'HTTP, TCP, IPv4, Ethernet II'],
+      answerMode: 'mc',
+      prompt: 'Welche Beschreibung der Rollen von HTTP, TCP, IPv4 und Ethernet II passt zu der Beispielverbindung?',
+      options: [
+        'HTTP beschreibt die Webanfrage; TCP transportiert sie zuverlässig; IPv4 adressiert das Netz-Ziel; Ethernet II transportiert den Frame auf dem lokalen Link.',
+        'Ethernet II adressiert den gesamten Internetweg; IPv4 prüft den HTTP-Inhalt; TCP wählt den Webservernamen.',
+        'HTTP stellt die MAC-Adresse bereit; TCP routet zwischen IP-Netzen; IPv4 bestätigt jedes einzelne Byte.',
+        'IPv4 verschlüsselt den Webinhalt; Ethernet II weist Ports Prozessen zu; HTTP stellt IP-Adressen bereit.',
+      ],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: Jede Schicht erfüllt ihre eigene Aufgabe und kapselt die nächsthöhere Schicht.',
+        'Ethernet II gilt nur für den lokalen Link. Namen löst DNS auf; HTTP beschreibt die Anwendungsnachricht.',
+        'Router leiten IP-Pakete weiter; TCP bestätigt Datenströme. MAC-Adressen gehören zur Sicherungsschicht.',
+        'IP und Ethernet verschlüsseln nicht automatisch den Inhalt. Ports sind Bestandteil von TCP oder UDP.',
+      ],
+      output: 'HTTP: Webprotokoll · TCP: zuverlässiger Transport · IPv4: logische Adressierung und Weiterleitung · Ethernet II: Übertragung auf dem lokalen Link.',
+      explanation:
+        'Die Schichten ergänzen einander: HTTP beschreibt die Anwendungskommunikation, TCP ordnet und bestätigt den Bytestrom, IPv4 ermöglicht Weiterleitung zwischen Netzen und Ethernet II transportiert den Frame auf einem einzelnen Link.',
+    },
+    {
+      answerMode: 'mc',
+      prompt: 'In der Paketdetailansicht stehen HTTP, TCP, IPv4 und Ethernet II. Welche Reihenfolge zeigt die Kapselung vom inneren Anwendungsprotokoll nach außen?',
+      options: [
+        'HTTP → TCP → IPv4 → Ethernet II',
+        'Ethernet II → IPv4 → TCP → HTTP',
+        'HTTP → IPv4 → Ethernet II → TCP',
+        'TCP → HTTP → IPv4 → Ethernet II',
+      ],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: HTTP-Nutzdaten liegen in TCP, TCP in IPv4 und IPv4 im Ethernet-Frame.',
+        'Das ist die Leserichtung der äußeren Header zum inneren Inhalt, nicht vom innersten Protokoll nach außen.',
+        'TCP transportiert HTTP und liegt damit zwischen HTTP und IPv4.',
+        'HTTP liegt innerhalb von TCP und nicht umgekehrt.',
+      ],
       output: 'Jede äußere Schicht transportiert die Daten der nächsthöheren Schicht: HTTP liegt in TCP, TCP in IP, IP im Ethernet-Frame.',
       explanation:
         'Beim Senden wandern die Daten von der Anwendung nach unten durch die Schichten. Jede Schicht ergänzt ihren Header; am Empfänger werden die Header wieder schrittweise ausgewertet. Das ist Kapselung.',
-      commonMistakes: [
-        { contains: 'Ethernet II → IPv4', feedback: 'Gefragt war vom innersten Protokoll nach außen. Auf dem Weg nach außen kommt Ethernet II zuletzt hinzu.' },
-      ],
     },
   ],
   'ab-ipv6-typen': [
@@ -608,23 +740,29 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
         'Eine Schnittstelle kann gleichzeitig mehrere IPv6-Adressen mit unterschiedlichen Gültigkeitsbereichen haben. Das Präfix und die Adressart sind nötig, um sie richtig einzuordnen.',
     },
     {
-      prompt: 'Ordne die Präfixe den Adressarten zu: fe80::/10, fc00::/7, 2000::/3, ::1/128 und ff00::/8.',
-      placeholder: 'Zuordnung eingeben',
-      expectedInput: 'fe80::/10 Link-Local; fc00::/7 Unique-Local; 2000::/3 Global-Unicast; ::1/128 Loopback; ff00::/8 Multicast',
-      acceptedInputs: [
+      answerMode: 'mc',
+      prompt: 'Welche Zuordnung aller IPv6-Präfixe zu Adressarten und Gültigkeitsbereichen ist korrekt?',
+      options: [
         'fe80::/10 Link-Local; fc00::/7 Unique-Local; 2000::/3 Global-Unicast; ::1/128 Loopback; ff00::/8 Multicast',
+        'fe80::/10 Global-Unicast; fc00::/7 Link-Local; 2000::/3 Multicast; ::1/128 Loopback; ff00::/8 Unique-Local',
+        'fe80::/10 Unique-Local; fc00::/7 Global-Unicast; 2000::/3 Link-Local; ::1/128 Multicast; ff00::/8 Loopback',
+        'fe80::/10 Link-Local; fc00::/7 Multicast; 2000::/3 Unique-Local; ::1/128 Global-Unicast; ff00::/8 Loopback',
+      ],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: fe80::/10 ist Link-Local, fc00::/7 Unique-Local, 2000::/3 Global-Unicast, ::1 Loopback und ff00::/8 Multicast.',
+        'fe80::/10 ist nicht global routbar; ff00::/8 bezeichnet Multicast.',
+        '2000::/3 ist Global-Unicast und ::1 ist Loopback.',
+        'fc00::/7 ist Unique-Local, ::1 ist Loopback und ff00::/8 ist Multicast.',
       ],
       output: 'Link-Local gilt auf dem lokalen Link; Unique-Local ist für private Netze gedacht; Global-Unicast ist global adressierbar; Loopback führt zum eigenen Host; Multicast adressiert eine Gruppe.',
       explanation:
         'Die Bereiche haben unterschiedliche Gültigkeit. fe80::/10 wird nicht über Router weitergeleitet; fc00::/7 ist lokal organisiert; 2000::/3 ist der Global-Unicast-Bereich. ::1/128 ist die eigene Loopback-Adresse und ff00::/8 bezeichnet Multicast.',
-      commonMistakes: [
-        { contains: 'fe80::/10 global', feedback: 'fe80::/10 ist Link-Local und gilt nur auf dem lokalen Netzwerksegment.' },
-      ],
     },
   ],
   'ab-tls-wireshark': [
     {
-      prompt: 'Gib einen Wireshark-Filter ein, der TLS-Pakete im Beispielmitschnitt anzeigt.',
+      prompt: 'Gib einen Wireshark-Anzeigefilter ein, der in einem geöffneten Mitschnitt alle von Wireshark als TLS dekodierten Pakete zeigt.',
       placeholder: 'Anzeigefilter',
       expectedInput: 'tls',
       acceptedInputs: ['tls'],
@@ -633,12 +771,20 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
         'Der Protokollfilter zeigt von Wireshark erkannte TLS-Pakete. Bei TLS 1.3 sind weitere Handshake-Nachrichten nach ServerHello geschützt; die sichtbaren Details hängen von Version und Schlüsselmaterial ab.',
     },
     {
-      prompt: 'Gib ein, was du ohne Sitzungsschlüssel noch über die Verbindung erkennen kannst.',
-      placeholder: 'Sichtbare Felder eingeben',
-      expectedInput: 'Adressen, Ports, Zeitpunkte und Größen; Anwendungsinhalt verschlüsselt',
-      acceptedInputs: [
-        'Adressen, Ports, Zeitpunkte und Größen; Anwendungsinhalt verschlüsselt',
-        'IP-Adressen, Ports, Zeitpunkte und Paketgrößen; Inhalt verschlüsselt',
+      answerMode: 'mc',
+      prompt: 'Ein TLS-Mitschnitt liegt ohne Sitzungsschlüssel vor. Welche Felder bleiben typischerweise sichtbar?',
+      options: [
+        'IP-Adressen, Ports, Zeitpunkte und Paketlängen; der geschützte Anwendungsinhalt bleibt verschlüsselt.',
+        'Nur der entschlüsselte HTTP- oder Mailtext; Paketlängen werden verborgen.',
+        'Keine Informationen, auch keine IP-Adressen oder Zeitpunkte.',
+        'IP-Adressen werden verschlüsselt, aber alle Anwendungsdaten bleiben lesbar.',
+      ],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: Äußere Netz- und Transportheader sowie Paketmerkmale bleiben häufig sichtbar; TLS schützt den Inhalt.',
+        'Ohne passende Schlüssel bleibt der Anwendungsinhalt nicht lesbar; Paketlängen bleiben sichtbar.',
+        'TLS verschlüsselt nicht die äußeren IP-Header oder Zeitpunkte des Mitschnitts.',
+        'Die IP-Header sind nicht Teil der TLS-Verschlüsselung, und Anwendungsdaten werden gerade geschützt.',
       ],
       output: 'Verbindungsmetadaten bleiben häufig sichtbar; der geschützte Anwendungsinhalt ist ohne passende Schlüssel nicht als Klartext lesbar.',
       explanation:
@@ -647,7 +793,27 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'ab-dhcp-dora': [
     {
-      prompt: 'Gib den Wireshark-Anzeigefilter ein, mit dem du DHCPv4-Nachrichten im Mitschnitt suchst.',
+      answerMode: 'mc',
+      prompt: 'Welche Angaben kann ein DHCPv4-Server typischerweise an einen Client übermitteln?',
+      options: [
+        'IPv4-Adresse, Subnetzmaske, Default-Gateway, DNS-Server und Lease-Dauer',
+        'MAC-Adressen aller Internetrouter, TCP-Sequenznummer und TLS-Privatschlüssel',
+        'Anwendungsprozess, HTTP-Pfad und Wireshark-Anzeigefilter',
+        'Ethernet-CRC, IP-Fragment-Offset und DNS-Zonendatei als Ganzes',
+      ],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: DHCP kann neben der Adresse unter anderem Netzmaske, Router, DNS-Server und Lease-Zeit bereitstellen.',
+        'Diese Werte gehören nicht zu den üblichen DHCP-Konfigurationsoptionen.',
+        'DHCP weist keine Anwendungsprozesse oder Wireshark-Filter zu.',
+        'Ethernet-CRC und IPv4-Fragment-Offset sind keine Client-Konfigurationen, die DHCP üblicherweise verteilt.',
+      ],
+      output: 'Typische Konfigurationswerte: IPv4-Adresse, Subnetzmaske, Router/Default-Gateway, DNS-Server und Lease-Dauer.',
+      explanation:
+        'DHCP kann einem Client mehrere Parameter für den Netzwerkzugang übermitteln. Welche Optionen tatsächlich geliefert werden, hängt von der Serverkonfiguration ab.',
+    },
+    {
+      prompt: 'Gib einen Wireshark-Anzeigefilter ein, der DHCPv4-Nachrichten in einem geöffneten Mitschnitt zeigt. Falls deine Wireshark-Version DHCPv4 noch als BOOTP dekodiert, ist auch dieser Protokollname gültig.',
       placeholder: 'Anzeigefilter',
       expectedInput: 'dhcp',
       acceptedInputs: ['dhcp', 'bootp'],
@@ -656,27 +822,37 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
         'DHCPv4 basiert historisch auf BOOTP. Je nach Wireshark-Version und Dekodierung kann der Filtername dhcp oder bootp verwendet werden.',
     },
     {
-      prompt: 'Gib die vier DHCPv4-Nachrichten in ihrer Reihenfolge ein.',
-      placeholder: 'DORA-Folge',
-      expectedInput: 'Discover → Offer → Request → Acknowledge',
-      acceptedInputs: [
-        'Discover → Offer → Request → Acknowledge',
-        'DHCPDISCOVER → DHCPOFFER → DHCPREQUEST → DHCPACK',
+      answerMode: 'mc',
+      prompt: 'Ein DHCPv4-Client hat DHCPREQUEST gesendet. Welche Servernachricht bestätigt die ausgewählte Konfiguration?',
+      options: ['DHCPACK', 'DHCPOFFER', 'DHCPDISCOVER', 'DHCPNAK in jedem erfolgreichen Fall'],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: DHCPACK bestätigt die Zuweisung, nachdem der Client ein Angebot angefordert hat.',
+        'DHCPOFFER kommt vor DHCPREQUEST und enthält ein Angebot.',
+        'DHCPDISCOVER ist die anfängliche Suche des Clients.',
+        'DHCPNAK weist eine ungültige oder nicht verfügbare Konfiguration zurück; es ist keine Erfolgsbestätigung.',
       ],
-      output: 'DORA ist der Ablauf, mit dem ein Client ein Angebot erhält und die Zuweisung bestätigt bekommt.',
+      output: 'DHCPDISCOVER → DHCPOFFER → DHCPREQUEST → DHCPACK.',
       explanation:
         'Der Client sendet Discover, ein Server antwortet mit Offer, der Client fordert ein Angebot mit Request an und der Server bestätigt es mit Acknowledge. DHCP kann zusätzlich Netzmaske, Gateway, DNS-Server und Lease-Dauer liefern.',
     },
   ],
   'ab-remote-mac': [
     {
-      prompt: 'Ein Ziel liegt außerhalb des eigenen Subnetzes. Welche MAC-Adresse setzt der Host als Ethernet-Ziel ein?',
-      placeholder: 'Ziel-MAC beschreiben',
-      expectedInput: 'MAC-Adresse des Default-Gateways beziehungsweise nächsten Routers',
-      acceptedInputs: [
-        'MAC-Adresse des Default-Gateways beziehungsweise nächsten Routers',
-        'MAC des Default-Gateways',
-        'MAC-Adresse des nächsten Hops',
+      answerMode: 'mc',
+      prompt: 'Ein Host 192.0.2.10/24 sendet an 198.51.100.20. Seine Default-Route ist 192.0.2.1 und die MAC dieses Gateways ist 02:00:5e:10:00:01. Welche Ziel-MAC setzt der Host in den ersten Ethernet-Frame?',
+      options: [
+        '02:00:5e:10:00:01 – MAC-Adresse des lokalen Gateways 192.0.2.1',
+        'Die MAC-Adresse des entfernten Hosts 198.51.100.20',
+        'Die Broadcast-MAC ff:ff:ff:ff:ff:ff bei jedem entfernten Ziel',
+        'Die MAC-Adresse des DNS-Servers, der 198.51.100.20 aufgelöst hat',
+      ],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: Das IP-Ziel bleibt 198.51.100.20, aber der erste Ethernet-Frame geht an die MAC des nächsten Hops 192.0.2.1.',
+        'Eine entfernte MAC-Adresse wird nicht über Router hinweg im lokalen Frame verwendet.',
+        'Broadcast kann bei ARP verwendet werden, um eine lokale IPv4-Adresse aufzulösen; der Ethernet-Datenframe selbst geht an die Gateway-MAC.',
+        'DNS löst Namen auf. Der DNS-Server bestimmt nicht das Ethernet-Ziel des Datenpakets.',
       ],
       output: 'Der Ethernet-Frame geht an die lokale Schnittstelle des nächsten Routers. Die IP-Zieladresse bleibt die Adresse des entfernten Hosts.',
       explanation:
@@ -688,10 +864,10 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
   ],
   'ab-df-mtu': [
     {
-      prompt: 'Gib den Wireshark-Filter ein, mit dem du eine IPv4-ICMP-Meldung „Fragmentation Needed“ findest.',
+      prompt: 'Gib einen Wireshark-Anzeigefilter ein, der ICMPv4 Destination Unreachable, Code 4 („Fragmentation Needed“) im geöffneten Mitschnitt findet.',
       placeholder: 'Anzeigefilter',
       expectedInput: 'icmp.type == 3 && icmp.code == 4',
-      acceptedInputs: ['icmp.type == 3 && icmp.code == 4', 'icmp.type==3&&icmp.code==4'],
+      acceptedInputs: ['icmp.type == 3 && icmp.code == 4', 'icmp.type==3&&icmp.code==4', 'icmp.type eq 3 and icmp.code eq 4'],
       output: 'ICMPv4 Destination Unreachable, Code 4: Fragmentation Needed.',
       explanation:
         'Wenn ein IPv4-Paket zu groß für die nächste MTU ist und DF gesetzt wurde, darf der Router es nicht fragmentieren. Er verwirft es und kann mit ICMP Type 3, Code 4 die benötigte MTU melden.',
@@ -700,12 +876,20 @@ export const abnahmeSteps: Record<string, OpenQuestionStep[]> = {
       ],
     },
     {
-      prompt: 'Gib die Folge für ein zu großes IPv4-Paket mit gesetztem DF kurz ein.',
-      placeholder: 'Folge eingeben',
-      expectedInput: 'Router verwirft das Paket und meldet ICMP Fragmentation Needed',
-      acceptedInputs: [
-        'Router verwirft das Paket und meldet ICMP Fragmentation Needed',
-        'Paket wird verworfen; ICMP Fragmentation Needed',
+      answerMode: 'mc',
+      prompt: 'Ein IPv4-Paket ist 1500 Byte groß. Der nächste Link hat MTU 1400 Byte und das DF-Flag ist gesetzt. Was macht der Router?',
+      options: [
+        'Er verwirft das Paket und sendet üblicherweise ICMPv4 Destination Unreachable, Code 4; der Sender muss die Größe anpassen.',
+        'Er fragmentiert das Paket trotzdem in zwei Teile und setzt DF in beiden Fragmenten zurück.',
+        'Er überträgt das 1500-Byte-Paket unverändert über den Link mit MTU 1400 Byte.',
+        'Er ändert die Ziel-IP-Adresse und sendet das Paket an das Default-Gateway zurück.',
+      ],
+      correctOptions: [0],
+      optionFeedback: [
+        'Richtig: DF verbietet Fragmentierung durch den Router. Wegen der kleineren MTU wird das Paket verworfen und eine ICMP-Meldung kann die nötige Anpassung signalisieren.',
+        'Bei gesetztem DF darf der Router nicht fragmentieren.',
+        'Die Paketlänge überschreitet die MTU des ausgehenden Links.',
+        'Die Ziel-IP-Adresse wird dadurch nicht geändert. Die Fehlermeldung geht an den Absender.',
       ],
       output: 'Der Sender kann danach die Paketgröße verkleinern und erneut senden.',
       explanation:

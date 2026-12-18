@@ -105,7 +105,7 @@
     "id": "ab-remote-mac",
     "chapter": "04",
     "topicId": "04-arp",
-    "question": "Dein Rechner sendet an eine IP-Adresse außerhalb des eigenen Subnetzes. Welche MAC-Adresse steht im ersten Ethernet-Frame als Ziel?",
+    "question": "Ein Host 192.0.2.10/24 sendet an 198.51.100.20. Seine Default-Route zeigt über 192.0.2.1; die MAC des Gateways ist 02:00:5e:10:00:01. Welche Ziel-MAC setzt der Host in den ersten Ethernet-Frame?",
     "answer": "Die MAC-Adresse des nächsten Hops, normalerweise des Default-Gateways. ARP löst für ein entferntes Ziel nicht dessen entfernte MAC-Adresse auf. Auf jedem Router wird der Link-Layer-Frame für die nächste Teilstrecke neu aufgebaut; die IP-Quell- und Zieladressen bleiben grundsätzlich gleich.",
     "sourceType": "ableitung",
     "kind": "konzept",

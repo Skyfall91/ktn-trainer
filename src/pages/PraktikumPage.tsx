@@ -26,7 +26,7 @@ const GROUPS: { title: string; rows: [string, string][] }[] = [
       ['nslookup name', 'Adressen zum Namen'],
       ['nslookup -type=mx domain', 'Mailserver der Domain'],
       ['nslookup -type=soa domain', 'Primary Nameserver, Verwalter, Seriennummer'],
-      ['dig NS domain', 'zuständige Nameserver'],
+      ['dig domain NS', 'zuständige Nameserver'],
       ['dig +trace name', 'Auflösung ab den Root-Servern'],
     ],
   },

@@ -35,7 +35,7 @@ export function AbnahmeList() {
       <a href="#/" className="inline-block py-2 text-sm underline">← Übersicht</a>
       <h1 className="mt-2 text-3xl font-bold">Praktikumsabnahme</h1>
       <p className="mt-2 max-w-2xl text-muted">
-        Kurze Eingaben werden automatisch geprüft; Wissensfragen sind Multiple Choice. Du siehst die Erklärung erst nach deiner Antwort.
+        Befehle und Wireshark-Filter gibst du kurz ein; Wissens-, Rechen- und Ablauffragen sind Multiple Choice. Erklärung und Auswertung erscheinen erst nach deiner Antwort.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button className={btn} onClick={random}>Zufällige Frage</button>
@@ -44,7 +44,11 @@ export function AbnahmeList() {
       </div>
       <ul className="mt-6 grid gap-3 sm:grid-cols-2">
         {tasks.map((task) => {
-          const title = task.kind === 'input' ? `Schritt ${task.stepIndex} von ${task.stepCount}: ${task.step.prompt}` : task.question.question;
+          const title = task.kind === 'input'
+            ? `Schritt ${task.stepIndex} von ${task.stepCount}: ${task.step.prompt}`
+            : task.step
+              ? `Schritt ${task.stepIndex} von ${task.stepCount}: ${task.step.prompt}`
+              : task.question.question;
           return (
             <li key={task.id}>
               <a href={linkFor(task)} className="desktop-hover-border-brand flex h-full flex-col rounded-card border border-line bg-surface p-4 no-underline">
@@ -100,8 +104,14 @@ export function AbnahmePage({ id }: { id: string }) {
   return (
     <>
       <a href="#/abnahme" className="inline-block py-2 text-sm underline">← Praktikumsabnahme</a>
-      <h1 className="mt-2 text-2xl font-bold">{task.kind === 'input' ? task.parent.question : task.question.question}</h1>
+      <h1 className="mt-2 text-2xl font-bold">{task.kind === 'input' || task.step ? task.parent.question : 'Praktikumsabnahme'}</h1>
       <p className="mt-1 text-sm text-muted">{topic?.title}</p>
+      {(task.parent.captureUrl || task.parent.fallbackCaptureUrl) && (
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
+          {task.parent.captureUrl && <a className="underline" href={task.parent.captureUrl} download>{task.parent.captureLabel ?? 'Beispielmitschnitt öffnen oder herunterladen'}</a>}
+          {task.parent.fallbackCaptureUrl && <a className="underline" href={task.parent.fallbackCaptureUrl} download>Synthetischen Übungsmitschnitt öffnen</a>}
+        </div>
+      )}
       <section className="mt-4 rounded-card border border-line bg-surface p-5">
         {task.kind === 'input' ? (
           <>
@@ -140,20 +150,24 @@ export function AbnahmePage({ id }: { id: string }) {
                 <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded bg-bg p-3 font-mono text-sm">{task.step.output}</pre>
                 <p className="mt-2 text-sm"><strong>Erklärung:</strong> {task.step.explanation}</p>
                 {task.parent.sources && <p className="mt-3 text-xs text-muted">Bezug: {task.parent.sources.join(' · ')}</p>}
-                {task.parent.captureUrl && <a className="mt-3 inline-block text-sm font-semibold underline" href={task.parent.captureUrl} download>{task.parent.captureLabel ?? 'Synthetischen Mitschnitt öffnen oder herunterladen'}</a>}
-                {task.parent.fallbackCaptureUrl && <a className="mt-3 ml-4 inline-block text-sm font-semibold underline" href={task.parent.fallbackCaptureUrl} download>Synthetischen Übungsmitschnitt öffnen</a>}
               </div>
             )}
             {!checked && <button className={btn + ' mt-4'} disabled={!text.trim()} onClick={check}>Antwort prüfen</button>}
           </>
         ) : (
           <>
-            {mcItem && <McInput item={mcItem} value={answer} onChange={setAnswer} boxed />}
+            {mcItem && <McInput item={mcItem} value={answer} onChange={setAnswer} boxed disabled={checked} />}
             {!checked && <button className={btn + ' mt-4'} disabled={!answer.length} onClick={check}>Antwort prüfen</button>}
             {checked && mcItem && (
               <div role="status" className={`mt-4 rounded-lg border p-4 ${correct ? 'border-ok bg-ok-bg' : 'border-bad bg-bad-bg'}`}>
                 <strong>{correct ? 'Richtig.' : 'Diese Auswahl ist noch nicht richtig.'}</strong>
                 <div className="mt-3"><McReview item={mcItem} answer={answer} review /></div>
+                {task.kind === 'mc' && task.step && (
+                  <>
+                    <pre className="mt-3 overflow-x-auto whitespace-pre-wrap rounded bg-bg p-3 font-mono text-sm">{task.step.output}</pre>
+                    {task.parent.sources && <p className="mt-3 text-xs text-muted">Bezug: {task.parent.sources.join(' · ')}</p>}
+                  </>
+                )}
               </div>
             )}
           </>

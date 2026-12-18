@@ -59,10 +59,20 @@ describe('Inhalte', () => {
       if (task.kind === 'input') {
         expect(task.step.acceptedInputs.length, task.id).toBeGreaterThan(0);
         expect(task.step.explanation.length, task.id).toBeGreaterThan(20);
+        const firstLine = task.step.expectedInput.split('\n')[0].trim();
+        expect(/^(ip(?:\s|\.)|ifconfig\b|ping\b|traceroute\b|tracepath\b|getent\b|nslookup\b|dig\b|host\b|tcp\.|tcp\s|ip\.|icmpv6\.|icmp\.|arp\b|tls\b|dhcp\b|bootp\b|smtp\b|telnet\b|nc\b|python3\b|curl\b|ehlo\b|helo\b|mail from:|rcpt to:|data\b|user\b)/i.test(firstLine), task.id).toBe(true);
       } else {
-        expect(task.question.multi, task.id).not.toBe(true);
-        expect(task.question.correct).toHaveLength(1);
+        expect(task.question.options.length, task.id).toBeGreaterThan(task.question.correct.length);
+        expect(task.question.correct.length, task.id).toBeGreaterThan(0);
+        expect(new Set(task.question.correct).size, task.id).toBe(task.question.correct.length);
+        expect(task.question.correct.every((index) => index >= 0 && index < task.question.options.length), task.id).toBe(true);
         expect(task.question.optionFeedback).toHaveLength(task.question.options.length);
+        if (task.step) {
+          expect(task.question.options.length, task.id).toBeGreaterThanOrEqual(4);
+          expect(task.step.answerMode, task.id).toBe('mc');
+          expect(task.step.explanation.length, task.id).toBeGreaterThan(20);
+          expect(task.question.question, task.id).toBe(task.step.prompt);
+        }
       }
     }
   });
@@ -71,7 +81,24 @@ describe('Inhalte', () => {
     const expectedAliases = ['ip addr', 'ip address', 'ifconfig'];
     const addressSteps = [abnahmeSteps['ab-ip-zwei-netze'][0], abnahmeSteps['o03-1pqle2w'][0]];
     for (const step of addressSteps) {
+      expect(step.answerMode).not.toBe('mc');
+      if (step.answerMode === 'mc') throw new Error('Adressbefehle müssen kurze Befehls-Eingaben bleiben');
       expect(step.acceptedInputs).toEqual(expect.arrayContaining(expectedAliases));
+    }
+  });
+
+  it('nennt bei DNS-Kurzeingaben Abfragetyp, Zone und Resolver-Rolle', () => {
+    const records = abnahmeSteps['o07-64ruur'];
+    for (const [index, type] of ['SOA', 'NS', 'MX'].entries()) {
+      const step = records[index];
+      expect(step.answerMode).not.toBe('mc');
+      if (step.answerMode === 'mc') throw new Error('DNS-Abfragen müssen Befehls-Eingaben bleiben');
+      expect(step.prompt).toContain('example.test');
+      expect(step.prompt).toContain(type);
+      expect(step.prompt).toContain('Resolver');
+      expect(step.acceptedInputs.some((input) => input.toLowerCase().includes('example.test')), type).toBe(true);
+      expect(step.acceptedInputs).toContain(`dig example.test ${type}`);
+      expect(step.acceptedInputs).not.toContain(`dig ${type} example.test`);
     }
   });
 });

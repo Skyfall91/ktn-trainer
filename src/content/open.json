@@ -45,15 +45,15 @@
   "id": "o11-1001klx",
   "chapter": "11",
   "topicId": "11-befehle",
-  "question": "Wie ermittelst du Hin- und Rückweg zu einem Rechner?",
-  "answer": "Für den Hinweg zeigt traceroute Router, indem es Probes mit schrittweise erhöhter TTL sendet. Für eine Rückweg-Ansicht kann ping -R die IPv4-Record-Route-Option verwenden; sie bietet nur wenige Plätze und wird häufig nicht vollständig unterstützt. Ein gewöhnlicher traceroute beweist keinen Rückweg. Am zuverlässigsten vergleicht man eine Messung aus der Gegenrichtung oder eine im Labor vorgegebene Methode. Timeouts sind kein sicherer Beweis für einen Ausfall."
+  "question": "Welche Informationen liefern traceroute und ping -R für ktdsap1.local, und welche Einschränkung hat ping -R bei der Anzeige des Rückwegs?",
+  "answer": "traceroute untersucht den Hinweg zu ktdsap1.local, indem es Probes mit schrittweise erhöhter TTL sendet. ping -R versucht die IPv4-Record-Route-Option zu verwenden, um Routeradressen im IP-Paket zu sammeln. Die Option hat nur wenige Plätze und wird oft gefiltert oder nicht vollständig unterstützt. Ein gewöhnlicher traceroute zeigt keinen vollständigen Rückweg. Timeouts beweisen keinen Ausfall."
  },
  {
   "id": "o11-18z1ej",
   "chapter": "11",
   "topicId": "11-befehle",
-  "question": "Warum kann die Route zu demselben Rechner je nach verwendetem Namen anders aussehen?",
-  "answer": "Zuerst beide Namen in IP-Adressen auflösen, zum Beispiel mit getent hosts oder nslookup. Danach für jedes Ziel die Route beziehungsweise traceroute-Ausgabe vergleichen. Verschiedene Namen können auf unterschiedliche Schnittstellen oder Netze zeigen. Entscheidend sind die tatsächlich aufgelöste Adresse und die passende Routingtabelle, nicht die Schreibweise des Namens allein."
+  "question": "Wie unterscheiden sich im synthetischen Beispiel die Namensauflösung und Route zum selben Server über ktdsap1.local und ktdsap1.th6?",
+  "answer": "Löse beide Namen getrennt auf und prüfe danach jeweils mit ip route get die gewählte Route. Im Beispiel zeigen ktdsap1.local auf 10.20.0.25 und ktdsap1.th6 auf 192.168.50.25. Beide Adressen gehören zum selben synthetischen Server mit zwei Netzwerkschnittstellen: enp0s3 im 10.20.0.0/24-Netz und enp0s8 im 192.168.50.0/24-Netz. Die Beispielwerte sind erfunden und belegen keine reale Laboradresse."
  },
  {
   "id": "o07-1ay1otw",
@@ -66,8 +66,8 @@
   "id": "o07-64ruur",
   "chapter": "07",
   "topicId": "07-records",
-  "question": "Wie zeigst du Primary Nameserver, Mailserver und letzte Änderung einer Zone?",
-  "answer": "Verwende getrennte Abfragen: 1. dig SOA example.test zeigt unter anderem Primary und Seriennummer. 2. dig NS example.test listet zuständige Nameserver. 3. dig MX example.test nennt Mailserver und Präferenzwerte. Bei mehreren MX-Einträgen wird der kleinere Präferenzwert zuerst versucht. Die Domain ist hier nur ein Beispiel."
+  "question": "Welche dig-Abfragen liefern SOA-, NS- und MX-Records für example.test? Verwende jeweils den im System konfigurierten rekursiven Resolver.",
+  "answer": "Verwende getrennte Abfragen: 1. dig example.test SOA zeigt unter anderem den Primary Nameserver und die SOA-Seriennummer. 2. dig example.test NS listet die zuständigen Nameserver. 3. dig example.test MX nennt Mailserver und Präferenzwerte. Ohne @server-Option verwendet dig den im System konfigurierten Resolver. Bei mehreren MX-Einträgen wird der kleinere Präferenzwert zuerst versucht. example.test ist eine reservierte Übungszone; die Ausgabe im Trainer ist synthetisch."
  },
  {
   "id": "o11-9an03p",
